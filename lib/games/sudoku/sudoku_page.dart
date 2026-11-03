@@ -316,6 +316,7 @@ class _SudokuPageState extends State<SudokuPage> {
         onRestart: _openSetup,
         particles: _particles,
         isGameActive: () => !_loading && !_done,
+        onExit: _saveSession,
         header: Wrap(
           alignment: WrapAlignment.center,
           spacing: 10,

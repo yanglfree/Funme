@@ -54,7 +54,7 @@ class _Merge2048PageState extends State<Merge2048Page> {
   }
 
   void _saveSession() {
-    if (_finishing || _game.score == 0) return;
+    if (_finishing || !_game.canMove || _game.tiles.isEmpty) return;
     AppStore.instance
         .saveSession(GameCatalog.merge2048.id, _game.toJson());
   }
@@ -224,7 +224,8 @@ class _Merge2048PageState extends State<Merge2048Page> {
         rules: GameCatalog.merge2048.rules,
         onRestart: _openSetup,
         particles: _particles,
-        isGameActive: () => !_finishing && _game.score > 0,
+        isGameActive: () => !_finishing && _game.tiles.isNotEmpty,
+        onExit: _saveSession,
         actions: [
           CandyIconButton(
             icon: Icons.undo_rounded,

@@ -74,6 +74,51 @@ class XiangqiController extends DuelController<XqState, XqMove> {
     captureAt.dispose();
     super.dispose();
   }
+
+  @override
+  Map<String, dynamic>? saveSession() {
+    if (!started || outcome != null) return null;
+    return {
+      'setup': setup.toMap(),
+      'board': state.board,
+      'ids': state.ids,
+      'turn': state.turn,
+      'quiet': state.quiet,
+      'history': state.history,
+      'last': lastMove != null ? {'from': lastMove!.from, 'to': lastMove!.to} : null,
+    };
+  }
+
+  @override
+  bool restoreSession(Map<String, dynamic> data) {
+    try {
+      final setupRaw = data['setup'];
+      if (setupRaw is! Map) return false;
+      final restoredSetup =
+          DuelSetup.fromMap(setupRaw.cast<String, dynamic>());
+      final board = (data['board'] as List).cast<int>();
+      final ids = (data['ids'] as List).cast<int>();
+      final turn = data['turn'] as int;
+      final quiet = data['quiet'] as int? ?? 0;
+      final history = (data['history'] as List?)?.cast<int>() ?? const [];
+      final lastRaw = data['last'];
+      XqMove? last;
+      if (lastRaw is Map) {
+        last = XqMove(lastRaw['from'] as int, lastRaw['to'] as int);
+      }
+      final restoredState = XqState(
+        board: board,
+        ids: ids,
+        turn: turn,
+        quiet: quiet,
+        history: history,
+      );
+      restore(restoredSetup, restoredState, lastMove: last);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
 }
 
 class XiangqiPage extends StatefulWidget {

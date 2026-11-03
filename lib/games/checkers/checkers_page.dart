@@ -65,6 +65,54 @@ class CheckersController extends PartyController<CcState, CcMove> {
       });
     }
   }
+
+  @override
+  Map<String, dynamic>? saveSession() {
+    if (!started || outcome != null) return null;
+    return {
+      'setup': {
+        'players': '${setup.seats.length}',
+        'humans': '${setup.humans}',
+        'level': setup.level.name,
+        ...setup.extra,
+      },
+      'cells': state.cells,
+      'ids': state.ids,
+      'camps': state.camps,
+      'turn': state.turn,
+      'moves': state.moves,
+      'last': state.last?.path,
+    };
+  }
+
+  @override
+  bool restoreSession(Map<String, dynamic> data) {
+    try {
+      final setupRaw = data['setup'];
+      if (setupRaw is! Map) return false;
+      final setupMap = setupRaw.map((k, v) => MapEntry('$k', '$v'));
+      final restoredSetup = PartySetup.fromMap(setupMap);
+      final cells = (data['cells'] as List).cast<int>();
+      final ids = (data['ids'] as List).cast<int>();
+      final camps = (data['camps'] as List).cast<int>();
+      final turn = data['turn'] as int;
+      final moves = data['moves'] as int? ?? 0;
+      final lastPath = (data['last'] as List?)?.cast<int>();
+      final last = lastPath != null ? CcMove(lastPath) : null;
+      final restoredState = CcState(
+        cells: cells,
+        ids: ids,
+        camps: camps,
+        turn: turn,
+        moves: moves,
+        last: last,
+      );
+      restore(restoredSetup, restoredState);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
 }
 
 class CheckersPage extends StatefulWidget {

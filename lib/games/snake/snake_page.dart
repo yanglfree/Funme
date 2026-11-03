@@ -12,6 +12,7 @@ import '../../core/storage/app_store.dart';
 import '../../core/theme/palette.dart';
 import '../../core/widgets/candy_button.dart';
 import '../../core/widgets/candy_panel.dart';
+import '../../core/widgets/exit_dialog.dart';
 import '../../core/widgets/game_scaffold.dart';
 import '../../core/widgets/outlined_text.dart';
 import '../../core/widgets/particles.dart';
@@ -266,7 +267,21 @@ class _SnakePageState extends State<SnakePage>
         rules: GameCatalog.snake.rules,
         onRestart: _openSetup,
         particles: _particles,
-        isGameActive: () => _phase == _Phase.playing || _phase == _Phase.paused,
+        isGameActive: () =>
+            _phase == _Phase.playing ||
+            _phase == _Phase.paused ||
+            _phase == _Phase.countdown,
+        onConfirmExit: () async {
+          final wasPlaying = _phase == _Phase.playing;
+          if (wasPlaying) {
+            _pause();
+          }
+          final shouldExit = await showExitGameDialog(context);
+          if (!shouldExit && wasPlaying) {
+            _start();
+          }
+          return shouldExit;
+        },
         actions: [
           CandyIconButton(
             icon: _phase == _Phase.paused

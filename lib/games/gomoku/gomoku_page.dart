@@ -43,6 +43,45 @@ class GomokuController extends DuelController<GomokuState, int> {
   void onMovePlayed(GomokuState before, int move, GomokuState after) {
     Fx.play(Sfx.place, buzz: Buzz.light);
   }
+
+  @override
+  Map<String, dynamic>? saveSession() {
+    if (!started || outcome != null) return null;
+    return {
+      'setup': setup.toMap(),
+      'boardSize': boardSize,
+      'cells': state.cells,
+      'turn': state.turn,
+      'last': state.last,
+      'count': state.count,
+    };
+  }
+
+  @override
+  bool restoreSession(Map<String, dynamic> data) {
+    try {
+      final setupRaw = data['setup'];
+      if (setupRaw is! Map) return false;
+      final restoredSetup =
+          DuelSetup.fromMap(setupRaw.cast<String, dynamic>());
+      boardSize = data['boardSize'] as int? ?? 13;
+      final cells = (data['cells'] as List).cast<int>();
+      final turn = data['turn'] as int;
+      final last = data['last'] as int?;
+      final count = data['count'] as int? ?? 0;
+      final restoredState = GomokuState(
+        size: boardSize,
+        cells: cells,
+        turn: turn,
+        last: last,
+        count: count,
+      );
+      restore(restoredSetup, restoredState, lastMove: last);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
 }
 
 class GomokuPage extends StatefulWidget {

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../theme/palette.dart';
@@ -12,7 +14,7 @@ import 'sky_background.dart';
 
 /// Standard game page frame: animated background, top bar with back /
 /// rules / restart, an optional header, the play area and a footer.
-class GameScaffold extends StatelessWidget {
+class GameScaffold extends StatefulWidget {
   const GameScaffold({
     super.key,
     required this.title,
@@ -27,6 +29,7 @@ class GameScaffold extends StatelessWidget {
     this.hills = false,
     this.isGameActive,
     this.onConfirmExit,
+    this.onExit,
   });
 
   final String title;
@@ -41,19 +44,40 @@ class GameScaffold extends StatelessWidget {
   final bool hills;
   final bool Function()? isGameActive;
   final Future<bool> Function()? onConfirmExit;
+  final FutureOr<void> Function()? onExit;
+
+  @override
+  State<GameScaffold> createState() => _GameScaffoldState();
+}
+
+class _GameScaffoldState extends State<GameScaffold> {
+  bool _isExiting = false;
 
   Future<void> _handleBack(BuildContext context) async {
-    if (isGameActive?.call() == true) {
-      final confirm = onConfirmExit != null
-          ? onConfirmExit!()
-          : showExitGameDialog(context);
-      final shouldExit = await confirm;
-      if (!context.mounted) return;
-      if (shouldExit) {
-        Navigator.of(context).pop();
+    if (_isExiting) return;
+    final active = widget.isGameActive?.call() ?? false;
+    if (active) {
+      _isExiting = true;
+      try {
+        final confirm = widget.onConfirmExit != null
+            ? widget.onConfirmExit!()
+            : showExitGameDialog(context);
+        final shouldExit = await confirm;
+        if (!context.mounted) return;
+        if (shouldExit) {
+          await widget.onExit?.call();
+          if (!context.mounted) return;
+          Navigator.of(context).pop();
+        }
+      } finally {
+        if (mounted) {
+          _isExiting = false;
+        }
       }
     } else {
-      Navigator.of(context).maybePop();
+      await widget.onExit?.call();
+      if (!context.mounted) return;
+      Navigator.of(context).pop();
     }
   }
 
@@ -65,7 +89,7 @@ class GameScaffold extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: 1040),
         child: Row(
           children: [
-            Expanded(child: body),
+            Expanded(child: widget.body),
             const SizedBox(width: 16),
             SizedBox(
               width: 300,
@@ -90,7 +114,7 @@ class GameScaffold extends StatelessWidget {
                                 child: FittedBox(
                                   fit: BoxFit.scaleDown,
                                   alignment: Alignment.centerLeft,
-                                  child: OutlinedText(title, size: 26),
+                                  child: OutlinedText(widget.title, size: 26),
                                 ),
                               ),
                             ],
@@ -100,19 +124,19 @@ class GameScaffold extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: _actionButtons(
                               context,
-                              title: title,
-                              rules: rules,
-                              onRestart: onRestart,
-                              actions: actions,
+                              title: widget.title,
+                              rules: widget.rules,
+                              onRestart: widget.onRestart,
+                              actions: widget.actions,
                             ),
                           ),
-                          if (header != null) ...[
+                          if (widget.header != null) ...[
                             const SizedBox(height: 14),
-                            header!,
+                            widget.header!,
                           ],
-                          if (footer != null) ...[
+                          if (widget.footer != null) ...[
                             const SizedBox(height: 14),
-                            footer!,
+                            widget.footer!,
                           ],
                         ],
                       ),
@@ -138,43 +162,34 @@ class GameScaffold extends StatelessWidget {
             return Column(
               children: [
                 _TopBar(
-                  title: title,
-                  rules: rules,
-                  onRestart: onRestart,
-                  actions: actions,
+                  title: widget.title,
+                  rules: widget.rules,
+                  onRestart: widget.onRestart,
+                  actions: widget.actions,
                   onBack: () => _handleBack(context),
                 ),
-                if (header != null) ...[const SizedBox(height: 8), header!],
+                if (widget.header != null) ...[const SizedBox(height: 8), widget.header!],
                 const SizedBox(height: 8),
-                Expanded(child: body),
-                if (footer != null) ...[const SizedBox(height: 8), footer!],
+                Expanded(child: widget.body),
+                if (widget.footer != null) ...[const SizedBox(height: 8), widget.footer!],
               ],
             );
           },
         ),
       ),
     );
-    if (particles != null) {
-      content = ParticleLayer(controller: particles!, child: content);
+    if (widget.particles != null) {
+      content = ParticleLayer(controller: widget.particles!, child: content);
     }
     return PopScope(
-      canPop: !(isGameActive?.call() ?? false),
-      onPopInvokedWithResult: (didPop, result) async {
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;
-        if (isGameActive?.call() == true) {
-          final confirm = onConfirmExit != null
-              ? onConfirmExit!()
-              : showExitGameDialog(context);
-          final shouldExit = await confirm;
-          if (!context.mounted) return;
-          if (shouldExit) {
-            Navigator.of(context).pop();
-          }
-        }
+        _handleBack(context);
       },
       child: Scaffold(
-        backgroundColor: scenery.gradient.last,
-        body: SkyBackground(scenery: scenery, hills: hills, child: content),
+        backgroundColor: widget.scenery.gradient.last,
+        body: SkyBackground(scenery: widget.scenery, hills: widget.hills, child: content),
       ),
     );
   }

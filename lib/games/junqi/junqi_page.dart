@@ -92,6 +92,51 @@ class JunqiController extends DuelController<JqState, JqAction> {
     eventAt.dispose();
     super.dispose();
   }
+
+  @override
+  Map<String, dynamic>? saveSession() {
+    if (!started || outcome != null) return null;
+    return {
+      'setup': setup.toMap(),
+      'board': state.board,
+      'ids': state.ids,
+      'turn': state.turn,
+      'colors': state.colors,
+      'quiet': state.quiet,
+      'flagTakenBy': state.flagTakenBy,
+      'last': lastMove?.encode(),
+    };
+  }
+
+  @override
+  bool restoreSession(Map<String, dynamic> data) {
+    try {
+      final setupRaw = data['setup'];
+      if (setupRaw is! Map) return false;
+      final restoredSetup =
+          DuelSetup.fromMap(setupRaw.cast<String, dynamic>());
+      final board = (data['board'] as List).cast<int>();
+      final ids = (data['ids'] as List).cast<int>();
+      final turn = data['turn'] as int;
+      final colors = (data['colors'] as List).cast<int>();
+      final quiet = data['quiet'] as int? ?? 0;
+      final flagTakenBy = data['flagTakenBy'] as int?;
+      final lastCode = data['last'] as int?;
+      final last = lastCode != null ? JqAction.decode(lastCode) : null;
+      final restoredState = JqState(
+        board: board,
+        ids: ids,
+        turn: turn,
+        colors: colors,
+        quiet: quiet,
+        flagTakenBy: flagTakenBy,
+      );
+      restore(restoredSetup, restoredState, lastMove: last);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
 }
 
 class JunqiPage extends StatefulWidget {

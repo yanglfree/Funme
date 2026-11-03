@@ -204,7 +204,13 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
       rules: widget.info.rules,
       onRestart: _openSetup,
       particles: widget.particles,
-      isGameActive: () => _c.started && _c.outcome == null && _c.moveCount > 0,
+      isGameActive: () => _c.started && _c.outcome == null,
+      onExit: () {
+        final session = _c.saveSession();
+        if (session != null) {
+          AppStore.instance.saveSession(widget.info.id, session);
+        }
+      },
       header: ListenableBuilder(
         listenable: _c,
         builder: (context, _) =>

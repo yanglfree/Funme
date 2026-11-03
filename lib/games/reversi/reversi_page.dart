@@ -63,6 +63,45 @@ class ReversiController extends DuelController<RvState, int> {
     flash.dispose();
     super.dispose();
   }
+
+  @override
+  Map<String, dynamic>? saveSession() {
+    if (!started || outcome != null) return null;
+    return {
+      'setup': setup.toMap(),
+      'cells': state.cells,
+      'turn': state.turn,
+      'last': state.last,
+      'flipped': state.flipped,
+      'passed': state.passed,
+    };
+  }
+
+  @override
+  bool restoreSession(Map<String, dynamic> data) {
+    try {
+      final setupRaw = data['setup'];
+      if (setupRaw is! Map) return false;
+      final restoredSetup =
+          DuelSetup.fromMap(setupRaw.cast<String, dynamic>());
+      final cells = (data['cells'] as List).cast<int>();
+      final turn = data['turn'] as int;
+      final last = data['last'] as int?;
+      final flipped = (data['flipped'] as List?)?.cast<int>() ?? const [];
+      final passed = data['passed'] as bool? ?? false;
+      final restoredState = RvState(
+        cells: cells,
+        turn: turn,
+        last: last,
+        flipped: flipped,
+        passed: passed,
+      );
+      restore(restoredSetup, restoredState, lastMove: last);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
 }
 
 class ReversiPage extends StatefulWidget {

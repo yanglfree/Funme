@@ -38,6 +38,35 @@ class TicTacToeController extends DuelController<TttState, int> {
   void onMovePlayed(TttState before, int move, TttState after) {
     Fx.play(Sfx.place, buzz: Buzz.light);
   }
+
+  @override
+  Map<String, dynamic>? saveSession() {
+    if (!started || outcome != null) return null;
+    return {
+      'setup': setup.toMap(),
+      'cells': state.cells,
+      'turn': state.turn,
+      'last': lastMove,
+    };
+  }
+
+  @override
+  bool restoreSession(Map<String, dynamic> data) {
+    try {
+      final setupRaw = data['setup'];
+      if (setupRaw is! Map) return false;
+      final restoredSetup =
+          DuelSetup.fromMap(setupRaw.cast<String, dynamic>());
+      final cells = (data['cells'] as List).cast<int>();
+      final turn = data['turn'] as int;
+      final last = data['last'] as int?;
+      final restoredState = TttState(cells, turn);
+      restore(restoredSetup, restoredState, lastMove: last);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
 }
 
 class TicTacToePage extends StatefulWidget {

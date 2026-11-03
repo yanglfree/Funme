@@ -90,6 +90,48 @@ class JungleController extends DuelController<JgState, JgMove> {
     captureAt.dispose();
     super.dispose();
   }
+
+  @override
+  Map<String, dynamic>? saveSession() {
+    if (!started || outcome != null) return null;
+    return {
+      'setup': setup.toMap(),
+      'board': state.board,
+      'ids': state.ids,
+      'turn': state.turn,
+      'quiet': state.quiet,
+      'last': lastMove != null ? {'from': lastMove!.from, 'to': lastMove!.to} : null,
+    };
+  }
+
+  @override
+  bool restoreSession(Map<String, dynamic> data) {
+    try {
+      final setupRaw = data['setup'];
+      if (setupRaw is! Map) return false;
+      final restoredSetup =
+          DuelSetup.fromMap(setupRaw.cast<String, dynamic>());
+      final board = (data['board'] as List).cast<int>();
+      final ids = (data['ids'] as List).cast<int>();
+      final turn = data['turn'] as int;
+      final quiet = data['quiet'] as int? ?? 0;
+      final lastRaw = data['last'];
+      JgMove? last;
+      if (lastRaw is Map) {
+        last = JgMove(lastRaw['from'] as int, lastRaw['to'] as int);
+      }
+      final restoredState = JgState(
+        board: board,
+        ids: ids,
+        turn: turn,
+        quiet: quiet,
+      );
+      restore(restoredSetup, restoredState, lastMove: last);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
 }
 
 class JunglePage extends StatefulWidget {

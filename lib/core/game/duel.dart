@@ -136,6 +136,26 @@ abstract class DuelController<S, M> extends ChangeNotifier {
   Map<String, dynamic>? saveSession() => null;
   bool restoreSession(Map<String, dynamic> data) => false;
 
+  /// Restores a previously saved match session.
+  void restore(DuelSetup setup, S state, {M? lastMove, List<(S, M?)>? history}) {
+    _setup = setup;
+    _generation++;
+    _state = state;
+    _history.clear();
+    if (history != null) {
+      _history.addAll(history);
+    }
+    _lastMove = lastMove;
+    _hint = null;
+    _outcome = judge(_state);
+    _thinking = false;
+    _started = true;
+    notifyListeners();
+    if (_outcome == null) {
+      _scheduleAi();
+    }
+  }
+
   /// Minimum time an AI turn takes, so its move reads as a reply.
   Duration get aiPacing => const Duration(milliseconds: 520);
 

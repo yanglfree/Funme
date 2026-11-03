@@ -11,6 +11,7 @@ import '../../core/theme/palette.dart';
 import '../../core/widgets/rules_sheet.dart';
 import '../../core/widgets/candy_button.dart';
 import '../../core/widgets/candy_panel.dart';
+import '../../core/widgets/exit_dialog.dart';
 import '../../core/widgets/game_scaffold.dart';
 import '../../core/widgets/particles.dart';
 import '../../core/widgets/result_overlay.dart';
@@ -300,7 +301,18 @@ class _PusherPageState extends State<PusherPage>
         ],
         onRestart: _openSetup,
         particles: _particles,
-        isGameActive: () => _running && _coins > 0,
+        isGameActive: () => _running && !_finishing,
+        onConfirmExit: () async {
+          final wasPaused = _paused;
+          if (!wasPaused) {
+            _togglePause();
+          }
+          final shouldExit = await showExitGameDialog(context);
+          if (!shouldExit && !wasPaused) {
+            _togglePause();
+          }
+          return shouldExit;
+        },
         header: ValueListenableBuilder<int>(
           valueListenable: _frame,
           builder: (context, _, __) => Wrap(
