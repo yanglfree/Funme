@@ -136,6 +136,34 @@ abstract final class GameIcons {
     }
   }
 
+  static void weiqi(Canvas canvas, Size size, double t) {
+    final s = size.width;
+    final board = Rect.fromLTWH(s * 0.1, s * 0.1, s * 0.8, s * 0.8);
+    _roundRect(canvas, board, s * 0.1, Candy.wood.face, s * 0.03);
+    final grid = inkStroke(s * 0.012, color: Candy.wood.shade);
+    for (var i = 1; i < 4; i++) {
+      final d = board.left + board.width * i / 4;
+      canvas.drawLine(Offset(d, board.top + s * 0.06),
+          Offset(d, board.bottom - s * 0.06), grid);
+      final e = board.top + board.height * i / 4;
+      canvas.drawLine(Offset(board.left + s * 0.06, e),
+          Offset(board.right - s * 0.06, e), grid);
+    }
+    Offset at(int x, int y) => Offset(
+          board.left + board.width * x / 4,
+          board.top + board.height * y / 4,
+        );
+    // White stone in atari surrounded by black stones.
+    _disc(canvas, at(2, 2), s * 0.085, Colors.white, outline: 0.06);
+    for (final (x, y) in const [(2, 1), (1, 2), (3, 2)]) {
+      _disc(canvas, at(x, y), s * 0.085, const Color(0xFF3A3F5C),
+          outline: 0.06);
+    }
+    final pulse = 1 + _wave(t, 2) * 0.08;
+    _disc(canvas, at(2, 3), s * 0.085 * pulse, const Color(0xFF3A3F5C),
+        outline: 0.06);
+  }
+
   static void checkers(Canvas canvas, Size size, double t) {
     final s = size.width;
     final c = Offset(s * 0.5, s * 0.52);

@@ -43,6 +43,7 @@ class DuelGameFrame<S, M> extends StatefulWidget {
     this.particles,
     this.setupGroups,
     this.onSetup,
+    this.extraFooterButtons,
   });
 
   final GameInfo info;
@@ -60,6 +61,9 @@ class DuelGameFrame<S, M> extends StatefulWidget {
   /// Receives the raw setup map before the match starts (for game-specific
   /// options beyond [DuelSetup]).
   final void Function(Map<String, String> values)? onSetup;
+
+  /// Optional extra buttons placed after undo / hint in the footer.
+  final List<Widget> Function()? extraFooterButtons;
 
   @override
   State<DuelGameFrame<S, M>> createState() => _DuelGameFrameState<S, M>();
@@ -219,36 +223,84 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
       body: Center(child: widget.board),
       footer: ListenableBuilder(
         listenable: _c,
-        builder: (context, _) => Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            _footerButton(
-              label: '悔棋',
-              icon: Icons.undo_rounded,
-              candy: Candy.ocean,
-              onTap: _c.canUndo
-                  ? () {
-                      Fx.play(Sfx.undo, buzz: Buzz.light);
-                      _c.undo();
-                    }
-                  : null,
-            ),
-            if (widget.hintEnabled) ...[
-              const SizedBox(width: 14),
-              _footerButton(
-                label: '提示',
-                icon: Icons.lightbulb_rounded,
-                candy: Candy.sun,
-                onTap: _c.canHumanAct
-                    ? () {
-                        Fx.play(Sfx.hint, buzz: Buzz.light);
-                        _c.requestHint();
-                      }
-                    : null,
+        builder: (context, _) {
+          final extras = widget.extraFooterButtons?.call() ?? const <Widget>[];
+          if (extras.isEmpty) {
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _footerButton(
+                  label: '悔棋',
+                  icon: Icons.undo_rounded,
+                  candy: Candy.ocean,
+                  onTap: _c.canUndo
+                      ? () {
+                          Fx.play(Sfx.undo, buzz: Buzz.light);
+                          _c.undo();
+                        }
+                      : null,
+                ),
+                if (widget.hintEnabled) ...[
+                  const SizedBox(width: 14),
+                  _footerButton(
+                    label: '提示',
+                    icon: Icons.lightbulb_rounded,
+                    candy: Candy.sun,
+                    onTap: _c.canHumanAct
+                        ? () {
+                            Fx.play(Sfx.hint, buzz: Buzz.light);
+                            _c.requestHint();
+                          }
+                        : null,
+                  ),
+                ],
+              ],
+            );
+          }
+          return Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              SizedBox(
+                width: 100,
+                child: CandyButton(
+                  label: '悔棋',
+                  icon: Icons.undo_rounded,
+                  candy: Candy.ocean,
+                  width: double.infinity,
+                  fontSize: 16,
+                  sound: false,
+                  onTap: _c.canUndo
+                      ? () {
+                          Fx.play(Sfx.undo, buzz: Buzz.light);
+                          _c.undo();
+                        }
+                      : null,
+                ),
               ),
+              if (widget.hintEnabled)
+                SizedBox(
+                  width: 100,
+                  child: CandyButton(
+                    label: '提示',
+                    icon: Icons.lightbulb_rounded,
+                    candy: Candy.sun,
+                    width: double.infinity,
+                    fontSize: 16,
+                    sound: false,
+                    onTap: _c.canHumanAct
+                        ? () {
+                            Fx.play(Sfx.hint, buzz: Buzz.light);
+                            _c.requestHint();
+                          }
+                        : null,
+                  ),
+                ),
+              ...extras,
             ],
-          ],
-        ),
+          );
+        },
       ),
     );
   }

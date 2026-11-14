@@ -13,6 +13,7 @@ import 'reversi/reversi_page.dart';
 import 'snake/snake_page.dart';
 import 'sudoku/sudoku_page.dart';
 import 'tictactoe/tictactoe_page.dart';
+import 'weiqi/weiqi_page.dart';
 import 'xiangqi/xiangqi_page.dart';
 
 /// Every game in the app, in home-screen order.
@@ -50,6 +51,26 @@ abstract final class GameCatalog {
       '谁先把五颗自己的棋子连成一条线（横、竖、斜）就赢啦！',
       '按住棋盘可以预览位置，松开手指才会落子。',
       '要一边连自己的棋，一边堵住对方快连成的线哦。',
+      '小朋友可以先选 9×9 的小棋盘练习。',
+    ],
+  );
+
+  static const weiqi = GameInfo(
+    id: 'weiqi',
+    name: '围棋',
+    tagline: '围地吃子 · 棋逢对手',
+    category: GameCategory.board,
+    candy: Candy.mint,
+    icon: GameIcons.weiqi,
+    builder: WeiqiPage.create,
+    players: '1-2人',
+    age: '6岁+',
+    rules: [
+      '黑棋先下，两人轮流把棋子放在交叉点上，落子后不能移动。',
+      '棋子上下左右相连的空点叫“气”。把对方棋子的气全部堵住，就可以把它们提掉！',
+      '不能下在没有气的地方（自杀），除非这一步正好能提掉对方的棋子。',
+      '打劫规则：刚被对方提掉一颗子时，不能立刻在同一位置回提，要先去别处下一手。',
+      '觉得没地方好下时，可以点“停一手”。双方连续停一手就结束，按棋子和围住的空地数子算胜负！',
       '小朋友可以先选 9×9 的小棋盘练习。',
     ],
   );
@@ -278,6 +299,7 @@ abstract final class GameCatalog {
     junqi,
     jungle,
     gomoku,
+    weiqi,
     reversi,
     connect4,
     tictactoe,
