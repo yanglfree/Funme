@@ -65,6 +65,7 @@ class SoundService with WidgetsBindingObserver {
   AudioPlayer? _music;
   bool _musicPlaying = false;
   bool _foreground = true;
+  bool _musicSuppressed = false;
   bool _ready = false;
 
   Future<void> init() async {
@@ -167,10 +168,17 @@ class SoundService with WidgetsBindingObserver {
     }
   }
 
+  /// Temporarily pauses global BGM while a game plays its own loop (e.g. danzhu).
+  void setMusicSuppressed(bool value) {
+    if (_musicSuppressed == value) return;
+    _musicSuppressed = value;
+    _syncMusic();
+  }
+
   void _syncMusic() {
     if (!_ready) return;
     if (_musicPlaying) unawaited(_applyMusicVolume());
-    final want = AppStore.instance.musicOn && _foreground;
+    final want = AppStore.instance.musicOn && _foreground && !_musicSuppressed;
     if (want == _musicPlaying) return;
     _musicPlaying = want;
     unawaited(want ? _startMusic() : _stopMusic());

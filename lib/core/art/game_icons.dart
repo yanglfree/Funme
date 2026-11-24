@@ -622,6 +622,52 @@ abstract final class GameIcons {
         outline: 0.1);
   }
 
+  static void danzhu(Canvas canvas, Size size, double t) {
+    final s = size.width;
+    final body = Rect.fromLTWH(s * 0.14, s * 0.1, s * 0.72, s * 0.8);
+    _roundRect(canvas, body, s * 0.12, Candy.berry.face, s * 0.03);
+    final glass = Rect.fromLTWH(s * 0.21, s * 0.17, s * 0.58, s * 0.52);
+    _roundRect(
+        canvas, glass, s * 0.08, const Color(0xFF2D376E), s * 0.025);
+    // Staggered pegs inside the glass.
+    for (final p in const [
+      (0.35, 0.31),
+      (0.50, 0.31),
+      (0.65, 0.31),
+      (0.42, 0.44),
+      (0.58, 0.44),
+      (0.35, 0.57),
+      (0.50, 0.57),
+      (0.65, 0.57),
+    ]) {
+      canvas.drawCircle(
+        Offset(s * p.$1, s * p.$2),
+        s * 0.032,
+        _fill(Candy.sun.face),
+      );
+    }
+    // Bottom prize slots.
+    final slotColors = [
+      Candy.ocean.face,
+      Candy.mint.face,
+      Candy.sun.face,
+      Candy.cherry.face,
+    ];
+    for (var i = 0; i < 4; i++) {
+      final r = Rect.fromLTWH(
+        s * (0.24 + i * 0.135),
+        s * 0.74,
+        s * 0.105,
+        s * 0.09,
+      );
+      _roundRect(canvas, r, s * 0.025, slotColors[i], s * 0.015);
+    }
+    // Bouncing silver-cyan marble.
+    final bx = s * (0.36 + 0.28 * (math.sin(t * math.pi * 2) * 0.5 + 0.5));
+    final by = s * (0.28 + 0.24 * (math.cos(t * math.pi * 4) * 0.5 + 0.5));
+    _disc(canvas, Offset(bx, by), s * 0.075, Candy.ocean.light, outline: 0.1);
+  }
+
   static void whack(Canvas canvas, Size size, double t) {
     final s = size.width;
     final hole = Rect.fromCenter(

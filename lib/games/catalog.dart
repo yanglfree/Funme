@@ -3,6 +3,7 @@ import '../core/game/game_info.dart';
 import '../core/theme/palette.dart';
 import 'checkers/checkers_page.dart';
 import 'connect4/connect4_page.dart';
+import 'danzhu/danzhu_page.dart';
 import 'gomoku/gomoku_page.dart';
 import 'jungle/jungle_page.dart';
 import 'junqi/junqi_page.dart';
@@ -293,6 +294,25 @@ abstract final class GameCatalog {
     ],
   );
 
+  static const danzhu = GameInfo(
+    id: 'danzhu',
+    name: '弹珠机',
+    tagline: '拉杆发射 赢大奖',
+    category: GameCategory.arcade,
+    candy: Candy.orange,
+    icon: GameIcons.danzhu,
+    builder: DanzhuPage.create,
+    players: '1人',
+    age: '5岁+',
+    rules: [
+      '先点 +1、+5 或 +10 投入至少 5 颗弹珠；出发前点“退珠”可以随时取回。',
+      '点“开始”抽取本轮幸运倍率，对应颜色的奖孔灯会全部点亮。',
+      '向下拖动（或轻点）右侧拉杆蓄力，松手把钢珠发射进钉阵！',
+      '钢珠落进亮灯的奖孔，就能赢得“投入数 × 倍率”的弹珠，还有机会掉出幸运积分卡。',
+      '随时可以点下方的“结算领奖”看看本次收获和星星评价，中途退出也会自动保存进度。',
+    ],
+  );
+
   static const all = <GameInfo>[
     ludo,
     checkers,
@@ -308,6 +328,7 @@ abstract final class GameCatalog {
     sudoku,
     snake,
     pusher,
+    danzhu,
   ];
 }
 
