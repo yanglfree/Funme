@@ -86,6 +86,22 @@ class WeiqiState {
     return _groupIn(cells, size, index);
   }
 
+  /// Returns a list of liberty counts per cell (0 for empty intersections).
+  List<int> libertyCounts() {
+    final counts = List<int>.filled(cells.length, 0);
+    final visited = List<bool>.filled(cells.length, false);
+    for (var i = 0; i < cells.length; i++) {
+      if (cells[i] < 0 || visited[i]) continue;
+      final g = _groupIn(cells, size, i);
+      final libs = g.liberties.length;
+      for (final s in g.stones) {
+        visited[s] = true;
+        counts[s] = libs;
+      }
+    }
+    return counts;
+  }
+
   static ({Set<int> stones, Set<int> liberties}) _groupIn(
       List<int> board, int size, int index) {
     final color = board[index];

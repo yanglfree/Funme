@@ -6,6 +6,7 @@ import '../../core/art/stones.dart';
 import '../../core/audio/sound_service.dart';
 import '../../core/feedback/fx.dart';
 import '../../core/game/duel.dart';
+import '../../core/storage/app_store.dart';
 import '../../core/theme/palette.dart';
 import '../../core/widgets/candy_button.dart';
 import '../../core/widgets/duel_frame.dart';
@@ -17,7 +18,18 @@ import 'weiqi_rules.dart';
 
 class WeiqiController extends DuelController<WeiqiState, int> {
   int boardSize = 9;
+  bool _showLiberties = false;
   final flash = FlashController();
+
+  bool get showLiberties => _showLiberties;
+
+  void setShowLiberties(bool value) {
+    if (_showLiberties == value) return;
+    _showLiberties = value;
+    notifyListeners();
+  }
+
+  void toggleShowLiberties() => setShowLiberties(!_showLiberties);
 
   @override
   WeiqiState initialState() => WeiqiState.initial(boardSize);
@@ -104,6 +116,7 @@ class WeiqiController extends DuelController<WeiqiState, int> {
       'consecutivePasses': state.consecutivePasses,
       'koPoint': state.koPoint,
       'moveNumber': state.moveNumber,
+      'showLiberties': _showLiberties,
     };
   }
 
@@ -115,6 +128,7 @@ class WeiqiController extends DuelController<WeiqiState, int> {
       final restoredSetup =
           DuelSetup.fromMap(setupRaw.cast<String, dynamic>());
       boardSize = data['boardSize'] as int? ?? 9;
+      _showLiberties = data['showLiberties'] as bool? ?? false;
       final cells = (data['cells'] as List).cast<int>();
       if (cells.length != boardSize * boardSize) return false;
       final turn = data['turn'] as int;
@@ -159,6 +173,24 @@ class _WeiqiPageState extends State<WeiqiPage> {
     super.dispose();
   }
 
+  void _toggleLiberties() {
+    Fx.tap();
+    _controller.toggleShowLiberties();
+    final raw = AppStore.instance.setup(GameCatalog.weiqi.id);
+    final updated = <String, String>{
+      if (raw != null)
+        for (final e in raw.entries) e.key: '${e.value}',
+    };
+    updated['liberties'] = _controller.showLiberties ? 'on' : 'off';
+    AppStore.instance.saveSetup(GameCatalog.weiqi.id, updated);
+    if (_controller.started && _controller.outcome == null) {
+      final session = _controller.saveSession();
+      if (session != null) {
+        AppStore.instance.saveSession(GameCatalog.weiqi.id, session);
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return DuelGameFrame<WeiqiState, int>(
@@ -180,9 +212,19 @@ class _WeiqiPageState extends State<WeiqiPage> {
             SetupChoice('19', '标准 19×19', candy: Candy.orange),
           ],
         ),
+        const SetupGroup(
+          key: 'liberties',
+          title: '显示气数',
+          choices: [
+            SetupChoice('off', '关闭', candy: Candy.slate),
+            SetupChoice('on', '开启', candy: Candy.mint),
+          ],
+        ),
       ],
-      onSetup: (values) =>
-          _controller.boardSize = int.tryParse(values['size'] ?? '') ?? 9,
+      onSetup: (values) {
+        _controller.boardSize = int.tryParse(values['size'] ?? '') ?? 9;
+        _controller.setShowLiberties(values['liberties'] == 'on');
+      },
       extraFooterButtons: () => [
         SizedBox(
           width: 100,
@@ -204,7 +246,19 @@ class _WeiqiPageState extends State<WeiqiPage> {
         builder: (context, _) => Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _WeiqiStatusBar(state: _controller.state),
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                _WeiqiStatusBar(state: _controller.state),
+                _LibertiesToggle(
+                  enabled: _controller.showLiberties,
+                  onTap: _toggleLiberties,
+                ),
+              ],
+            ),
             const SizedBox(height: 8),
             Flexible(
               child: ConstrainedBox(
@@ -272,6 +326,61 @@ class _WeiqiStatusBar extends StatelessWidget {
   }
 }
 
+class _LibertiesToggle extends StatelessWidget {
+  const _LibertiesToggle({required this.enabled, required this.onTap});
+
+  final bool enabled;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      toggled: enabled,
+      label: '显示气数',
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          decoration: BoxDecoration(
+            color: enabled ? Candy.sun.face : Colors.white.withOpacity(0.85),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: Palette.ink, width: 2),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                enabled
+                    ? Icons.visibility_rounded
+                    : Icons.visibility_off_rounded,
+                size: 16,
+                color: Palette.ink,
+              ),
+              const SizedBox(width: 4),
+              Text('气数', style: FunText.body(size: 13)),
+              const SizedBox(width: 5),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                decoration: BoxDecoration(
+                  color: enabled ? Candy.mint.face : Candy.slate.light,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: Palette.ink, width: 1.5),
+                ),
+                child: Text(
+                  enabled ? '开' : '关',
+                  style: FunText.caption(size: 11, color: Palette.ink),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _WeiqiBoard extends StatefulWidget {
   const _WeiqiBoard({required this.controller});
 
@@ -293,6 +402,8 @@ class _WeiqiBoardState extends State<_WeiqiBoard>
     duration: const Duration(milliseconds: 900),
   )..repeat(reverse: true);
   int? _animatedFor;
+  WeiqiState? _libertiesForState;
+  List<int>? _cachedLiberties;
 
   @override
   void dispose() {
@@ -347,6 +458,16 @@ class _WeiqiBoardState extends State<_WeiqiBoard>
       if (last != null && last >= 0) _drop.forward(from: 0);
     }
     final territory = _state.over ? _state.score().territoryMap : null;
+    final showLiberties = widget.controller.showLiberties;
+    if (showLiberties) {
+      if (_libertiesForState != _state) {
+        _libertiesForState = _state;
+        _cachedLiberties = _state.libertyCounts();
+      }
+    } else {
+      _libertiesForState = null;
+      _cachedLiberties = null;
+    }
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(26),
@@ -377,6 +498,8 @@ class _WeiqiBoardState extends State<_WeiqiBoard>
                 ghostSide: _state.turn,
                 hint: widget.controller.hint,
                 territoryMap: territory,
+                showLiberties: showLiberties,
+                liberties: _cachedLiberties,
                 drop: _drop,
                 pulse: _pulse,
               ),
@@ -395,6 +518,8 @@ class _WeiqiPainter extends CustomPainter {
     required this.ghostSide,
     required this.hint,
     required this.territoryMap,
+    required this.showLiberties,
+    required this.liberties,
     required this.drop,
     required this.pulse,
   }) : super(repaint: Listenable.merge([drop, pulse]));
@@ -404,6 +529,8 @@ class _WeiqiPainter extends CustomPainter {
   final int ghostSide;
   final int? hint;
   final List<int>? territoryMap;
+  final bool showLiberties;
+  final List<int>? liberties;
   final Animation<double> drop;
   final Animation<double> pulse;
 
@@ -479,7 +606,45 @@ class _WeiqiPainter extends CustomPainter {
         c = c.translate(0, -cell * 0.35 * (1 - t));
       }
       paintStone(canvas, c, radius, v);
-      if (i == state.lastMove) {
+      if (showLiberties && liberties != null) {
+        if (i == state.lastMove) {
+          canvas.drawCircle(
+            c,
+            radius * 0.84,
+            inkStroke((r * 0.16).clamp(1.2, 3.0), color: Candy.cherry.face),
+          );
+        }
+        final libs = liberties![i];
+        if (libs > 0) {
+          final text = '$libs';
+          final fontSize = radius *
+              (text.length == 1
+                  ? 1.05
+                  : (text.length == 2 ? 0.82 : 0.65));
+          final Color textColor;
+          if (libs == 1) {
+            textColor =
+                v == 0 ? const Color(0xFFFF6B70) : Candy.cherry.shade;
+          } else if (libs == 2) {
+            textColor = v == 0 ? Candy.sun.face : const Color(0xFFD97706);
+          } else {
+            textColor = v == 0 ? Colors.white : Palette.ink;
+          }
+          final tp = TextPainter(
+            text: TextSpan(
+              text: text,
+              style: TextStyle(
+                fontSize: fontSize,
+                fontWeight: FontWeight.w900,
+                color: textColor,
+                height: 1.0,
+              ),
+            ),
+            textDirection: TextDirection.ltr,
+          )..layout();
+          tp.paint(canvas, c - Offset(tp.width / 2, tp.height / 2));
+        }
+      } else if (i == state.lastMove) {
         canvas.drawCircle(c, r * 0.22, Paint()..color = Candy.cherry.face);
       }
     }
@@ -542,5 +707,9 @@ class _WeiqiPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_WeiqiPainter old) =>
-      old.state != state || old.ghost != ghost || old.hint != hint;
+      old.state != state ||
+      old.ghost != ghost ||
+      old.hint != hint ||
+      old.showLiberties != showLiberties ||
+      old.liberties != liberties;
 }

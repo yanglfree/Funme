@@ -165,4 +165,44 @@ void main() {
       expect(s.isLegal(move), isTrue);
     }
   });
+
+  test(
+      'libertyCounts computes liberties for single stones, groups, atari and captures',
+      () {
+    // Empty board -> all 0.
+    final empty = WeiqiState.initial(9);
+    expect(empty.libertyCounts().every((c) => c == 0), isTrue);
+
+    // Single stones: corner (0,0) -> 2, edge (4,0) -> 3, center (4,4) -> 4.
+    var s = _play(9, [
+      (0, 0), // B corner
+      (4, 0), // W edge
+      (4, 4), // B center
+    ]);
+    var libs = s.libertyCounts();
+    expect(libs[0], 2);
+    expect(libs[4], 3);
+    expect(libs[4 * 9 + 4], 4);
+    expect(libs[1], 0);
+
+    // Connected 2-stone black group at (4,4) and (4,5) -> both have 6 liberties.
+    s = s.play(8 * 9 + 8); // W away
+    s = s.play(5 * 9 + 4); // B connects at (4,5)
+    libs = s.libertyCounts();
+    expect(libs[4 * 9 + 4], 6);
+    expect(libs[5 * 9 + 4], 6);
+
+    // Stone in atari -> 1 liberty; after capture, captured cell is 0 and
+    // capturing stones have updated liberties.
+    var atari = _play(9, [
+      (1, 0), // B
+      (0, 0), // W in corner with 1 liberty at (0,1)
+    ]);
+    expect(atari.libertyCounts()[0], 1);
+    atari = atari.play(1 * 9 + 0); // B captures W(0,0) at (0,1)
+    final afterLibs = atari.libertyCounts();
+    expect(afterLibs[0], 0);
+    expect(afterLibs[1], 3);
+    expect(afterLibs[9], 3);
+  });
 }
