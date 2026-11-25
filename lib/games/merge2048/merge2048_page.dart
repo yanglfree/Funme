@@ -31,8 +31,7 @@ class _Merge2048PageState extends State<Merge2048Page> {
   final _boardKey = GlobalKey();
 
   Merge2048 _game = Merge2048();
-  Merge2048? _undo;
-  Merge2048? _redo;
+  final List<Merge2048> _undoStack = [];
   int _size = 4;
   bool _celebrated = false;
   bool _finishing = false;
@@ -56,8 +55,10 @@ class _Merge2048PageState extends State<Merge2048Page> {
 
   void _saveSession() {
     if (_finishing || !_game.canMove || _game.tiles.isEmpty) return;
-    AppStore.instance
-        .saveSession(GameCatalog.merge2048.id, _game.toJson());
+    AppStore.instance.saveSession(GameCatalog.merge2048.id, {
+      ..._game.toJson(),
+      'undo': [for (final u in _undoStack) u.toJson()],
+    });
   }
 
   Future<void> _checkSessionOrSetup() async {
@@ -66,11 +67,24 @@ class _Merge2048PageState extends State<Merge2048Page> {
       try {
         final restored = Merge2048.fromJson(saved);
         if (restored.tiles.isNotEmpty) {
+          final undoRaw = saved['undo'];
+          final restoredUndo = <Merge2048>[];
+          if (undoRaw is List) {
+            for (final item in undoRaw) {
+              if (item is Map<String, dynamic>) {
+                restoredUndo.add(Merge2048.fromJson(item));
+              } else if (item is Map) {
+                restoredUndo
+                    .add(Merge2048.fromJson(item.cast<String, dynamic>()));
+              }
+            }
+          }
           setState(() {
             _game = restored;
             _size = restored.size;
-            _undo = null;
-            _redo = null;
+            _undoStack
+              ..clear()
+              ..addAll(restoredUndo);
             _celebrated = false;
             _finishing = false;
           });
@@ -108,8 +122,7 @@ class _Merge2048PageState extends State<Merge2048Page> {
   void _newGame() {
     setState(() {
       _game = Merge2048(size: _size);
-      _undo = null;
-      _redo = null;
+      _undoStack.clear();
       _celebrated = false;
       _finishing = false;
     });
@@ -123,8 +136,8 @@ class _Merge2048PageState extends State<Merge2048Page> {
       Fx.play(Sfx.error, volume: 0.4);
       return;
     }
-    _undo = before;
-    _redo = null;
+    if (_undoStack.length >= 40) _undoStack.removeAt(0);
+    _undoStack.add(before);
     final merged = _game.tiles.where((t) => t.merged).toList();
     if (merged.isEmpty) {
       Fx.play(Sfx.slide, volume: 0.6, buzz: Buzz.tap);
@@ -154,25 +167,10 @@ class _Merge2048PageState extends State<Merge2048Page> {
   }
 
   void _undoMove() {
-    final u = _undo;
-    if (u == null || _finishing) return;
+    if (_undoStack.isEmpty || _finishing) return;
     Fx.play(Sfx.undo, buzz: Buzz.light);
     setState(() {
-      _redo = _game.clone();
-      _game = u;
-      _undo = null;
-    });
-    _saveSession();
-  }
-
-  void _redoMove() {
-    final r = _redo;
-    if (r == null || _finishing) return;
-    Fx.play(Sfx.move, buzz: Buzz.light);
-    setState(() {
-      _undo = _game.clone();
-      _game = r;
-      _redo = null;
+      _game = _undoStack.removeLast();
     });
     _saveSession();
   }
@@ -212,6 +210,12 @@ class _Merge2048PageState extends State<Merge2048Page> {
 
   KeyEventResult _onKey(FocusNode node, KeyEvent e) {
     if (e is! KeyDownEvent) return KeyEventResult.ignored;
+    final hasModifier = HardwareKeyboard.instance.isControlPressed ||
+        HardwareKeyboard.instance.isMetaPressed;
+    if (hasModifier && e.logicalKey == LogicalKeyboardKey.keyZ) {
+      _undoMove();
+      return KeyEventResult.handled;
+    }
     final dir = {
       LogicalKeyboardKey.arrowUp: MergeDir.up,
       LogicalKeyboardKey.keyW: MergeDir.up,
@@ -246,15 +250,8 @@ class _Merge2048PageState extends State<Merge2048Page> {
         actions: [
           CandyIconButton(
             icon: Icons.undo_rounded,
-            size: 44,
             candy: Candy.ocean,
-            onTap: _undo == null || _finishing ? null : _undoMove,
-          ),
-          CandyIconButton(
-            icon: Icons.redo_rounded,
-            size: 44,
-            candy: Candy.grape,
-            onTap: _redo == null || _finishing ? null : _redoMove,
+            onTap: _undoStack.isEmpty || _finishing ? null : _undoMove,
           ),
         ],
         header: Wrap(

@@ -47,6 +47,9 @@ class GomokuController extends DuelController<GomokuState, int> {
   @override
   Map<String, dynamic>? saveSession() {
     if (!started || outcome != null) return null;
+    final hist = history.length > 40
+        ? history.sublist(history.length - 40)
+        : history;
     return {
       'setup': setup.toMap(),
       'boardSize': boardSize,
@@ -54,6 +57,16 @@ class GomokuController extends DuelController<GomokuState, int> {
       'turn': state.turn,
       'last': state.last,
       'count': state.count,
+      'history': [
+        for (final (s, m) in hist)
+          {
+            'cells': s.cells,
+            'turn': s.turn,
+            'last': s.last,
+            'count': s.count,
+            'prevLast': m,
+          },
+      ],
     };
   }
 
@@ -76,7 +89,34 @@ class GomokuController extends DuelController<GomokuState, int> {
         last: last,
         count: count,
       );
-      restore(restoredSetup, restoredState, lastMove: last);
+      final histRaw = data['history'];
+      final restoredHistory = <(GomokuState, int?)>[];
+      if (histRaw is List) {
+        for (final item in histRaw) {
+          if (item is! Map) continue;
+          final c = (item['cells'] as List?)?.cast<int>();
+          final t = item['turn'] as int?;
+          if (c == null || c.length != boardSize * boardSize || t == null) {
+            continue;
+          }
+          restoredHistory.add((
+            GomokuState(
+              size: boardSize,
+              cells: c,
+              turn: t,
+              last: item['last'] as int?,
+              count: item['count'] as int? ?? 0,
+            ),
+            item['prevLast'] as int?,
+          ));
+        }
+      }
+      restore(
+        restoredSetup,
+        restoredState,
+        lastMove: last,
+        history: restoredHistory,
+      );
       return true;
     } catch (_) {
       return false;

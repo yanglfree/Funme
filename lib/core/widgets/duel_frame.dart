@@ -123,10 +123,14 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
     final outcome = _c.outcome;
     if (outcome == null) {
       _resultPending = false;
-      if (_c.started && _c.moveCount > 0) {
-        final session = _c.saveSession();
-        if (session != null) {
-          AppStore.instance.saveSession(widget.info.id, session);
+      if (_c.started) {
+        if (_c.moveCount > 0) {
+          final session = _c.saveSession();
+          if (session != null) {
+            AppStore.instance.saveSession(widget.info.id, session);
+          }
+        } else {
+          AppStore.instance.clearSession(widget.info.id);
         }
       }
       return;
@@ -177,22 +181,43 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
     }
   }
 
+  /// Shrinks below 128 so two buttons still fit the 300-wide side panel.
+  Widget _footerButton({
+    required String label,
+    required IconData icon,
+    required Candy candy,
+    required VoidCallback? onTap,
+  }) {
+    return Flexible(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 128),
+        child: CandyButton(
+          label: label,
+          icon: icon,
+          candy: candy,
+          width: double.infinity,
+          fontSize: 18,
+          sound: false,
+          onTap: onTap,
+        ),
+      ),
+    );
+  }
+
   Widget _compactFooterButton({
     required String label,
     required IconData icon,
     required Candy candy,
-    required double width,
-    required double height,
     required VoidCallback? onTap,
   }) {
     return SizedBox(
-      width: width,
+      width: 102,
       child: CandyButton(
         label: label,
         icon: icon,
         candy: candy,
         width: double.infinity,
-        height: height,
+        height: 50,
         lip: 5,
         fontSize: 15,
         horizontalPadding: 10,
@@ -227,10 +252,38 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
         listenable: _c,
         builder: (context, _) {
           final extras = widget.extraFooterButtons?.call() ?? const <Widget>[];
-          final totalCount = 2 + (widget.hintEnabled ? 1 : 0) + extras.length;
-          final btnWidth =
-              totalCount <= 2 ? 120.0 : (totalCount == 3 ? 104.0 : 116.0);
-          final btnHeight = totalCount >= 4 ? 48.0 : 50.0;
+          if (extras.isEmpty) {
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _footerButton(
+                  label: '悔棋',
+                  icon: Icons.undo_rounded,
+                  candy: Candy.ocean,
+                  onTap: _c.canUndo
+                      ? () {
+                          Fx.play(Sfx.undo, buzz: Buzz.light);
+                          _c.undo();
+                        }
+                      : null,
+                ),
+                if (widget.hintEnabled) ...[
+                  const SizedBox(width: 14),
+                  _footerButton(
+                    label: '提示',
+                    icon: Icons.lightbulb_rounded,
+                    candy: Candy.sun,
+                    onTap: _c.canHumanAct
+                        ? () {
+                            Fx.play(Sfx.hint, buzz: Buzz.light);
+                            _c.requestHint();
+                          }
+                        : null,
+                  ),
+                ],
+              ],
+            );
+          }
           return Wrap(
             alignment: WrapAlignment.center,
             spacing: 8,
@@ -240,25 +293,10 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
                 label: '悔棋',
                 icon: Icons.undo_rounded,
                 candy: Candy.ocean,
-                width: btnWidth,
-                height: btnHeight,
                 onTap: _c.canUndo
                     ? () {
                         Fx.play(Sfx.undo, buzz: Buzz.light);
                         _c.undo();
-                      }
-                    : null,
-              ),
-              _compactFooterButton(
-                label: '下一步',
-                icon: Icons.redo_rounded,
-                candy: Candy.grape,
-                width: btnWidth,
-                height: btnHeight,
-                onTap: _c.canRedo
-                    ? () {
-                        Fx.play(Sfx.move, buzz: Buzz.light);
-                        _c.redo();
                       }
                     : null,
               ),
@@ -267,8 +305,6 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
                   label: '提示',
                   icon: Icons.lightbulb_rounded,
                   candy: Candy.sun,
-                  width: btnWidth,
-                  height: btnHeight,
                   onTap: _c.canHumanAct
                       ? () {
                           Fx.play(Sfx.hint, buzz: Buzz.light);

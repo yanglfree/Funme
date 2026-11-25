@@ -9,6 +9,7 @@ import '../../core/feedback/fx.dart';
 import '../../core/game/duel.dart';
 import '../../core/game/party.dart';
 import '../../core/theme/palette.dart';
+import '../../core/widgets/candy_button.dart';
 import '../../core/widgets/party_frame.dart';
 import '../../core/widgets/sky_background.dart';
 import '../catalog.dart';
@@ -160,6 +161,33 @@ class _CheckersPageState extends State<CheckersPage> {
           child: _CheckersBoard(controller: _controller),
         ),
       ),
+      footer: ListenableBuilder(
+        listenable: _controller,
+        builder: (context, _) => Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Flexible(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 128),
+                child: CandyButton(
+                  label: '悔棋',
+                  icon: Icons.undo_rounded,
+                  candy: Candy.ocean,
+                  width: double.infinity,
+                  fontSize: 18,
+                  sound: false,
+                  onTap: _controller.canUndo
+                      ? () {
+                          Fx.play(Sfx.undo, buzz: Buzz.light);
+                          _controller.undo();
+                        }
+                      : null,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -223,6 +251,7 @@ class _CheckersBoardState extends State<_CheckersBoard>
   int? _selected;
   Map<int, CcMove> _targets = const {};
   CcMove? _animating;
+  CcState? _lastState;
   late final AnimationController _hop = AnimationController(vsync: this);
   late final AnimationController _pulse = AnimationController(
     vsync: this,
@@ -236,6 +265,7 @@ class _CheckersBoardState extends State<_CheckersBoard>
   @override
   void initState() {
     super.initState();
+    _lastState = _c.state;
     _c.addListener(_onState);
   }
 
@@ -255,7 +285,8 @@ class _CheckersBoardState extends State<_CheckersBoard>
       _hop.forward(from: 0);
     }
     if (last == null) _animating = null;
-    if (!_c.canHumanAct) {
+    if (!identical(_lastState, _c.state) || !_c.canHumanAct) {
+      _lastState = _c.state;
       _selected = null;
       _targets = const {};
     }

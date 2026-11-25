@@ -106,6 +106,9 @@ class WeiqiController extends DuelController<WeiqiState, int> {
   @override
   Map<String, dynamic>? saveSession() {
     if (!started || outcome != null) return null;
+    final hist = history.length > 40
+        ? history.sublist(history.length - 40)
+        : history;
     return {
       'setup': setup.toMap(),
       'boardSize': boardSize,
@@ -117,6 +120,19 @@ class WeiqiController extends DuelController<WeiqiState, int> {
       'koPoint': state.koPoint,
       'moveNumber': state.moveNumber,
       'showLiberties': _showLiberties,
+      'history': [
+        for (final (s, m) in hist)
+          {
+            'cells': s.cells,
+            'turn': s.turn,
+            'lastMove': s.lastMove,
+            'captures': s.captures,
+            'consecutivePasses': s.consecutivePasses,
+            'koPoint': s.koPoint,
+            'moveNumber': s.moveNumber,
+            'prevLast': m,
+          },
+      ],
     };
   }
 
@@ -147,7 +163,38 @@ class WeiqiController extends DuelController<WeiqiState, int> {
         koPoint: koPoint,
         moveNumber: moveNumber,
       );
-      restore(restoredSetup, restoredState, lastMove: lastMove);
+      final histRaw = data['history'];
+      final restoredHistory = <(WeiqiState, int?)>[];
+      if (histRaw is List) {
+        for (final item in histRaw) {
+          if (item is! Map) continue;
+          final c = (item['cells'] as List?)?.cast<int>();
+          final t = item['turn'] as int?;
+          if (c == null || c.length != boardSize * boardSize || t == null) {
+            continue;
+          }
+          restoredHistory.add((
+            WeiqiState(
+              size: boardSize,
+              cells: c,
+              turn: t,
+              lastMove: item['lastMove'] as int?,
+              captures:
+                  (item['captures'] as List?)?.cast<int>() ?? const [0, 0],
+              consecutivePasses: item['consecutivePasses'] as int? ?? 0,
+              koPoint: item['koPoint'] as int?,
+              moveNumber: item['moveNumber'] as int? ?? 0,
+            ),
+            item['prevLast'] as int?,
+          ));
+        }
+      }
+      restore(
+        restoredSetup,
+        restoredState,
+        lastMove: lastMove,
+        history: restoredHistory,
+      );
       return true;
     } catch (_) {
       return false;
@@ -227,13 +274,13 @@ class _WeiqiPageState extends State<WeiqiPage> {
       },
       extraFooterButtons: () => [
         SizedBox(
-          width: 116,
+          width: 102,
           child: CandyButton(
             label: '停一手',
             icon: Icons.skip_next_rounded,
             candy: Candy.mint,
             width: double.infinity,
-            height: 48,
+            height: 50,
             lip: 5,
             fontSize: 15,
             horizontalPadding: 10,

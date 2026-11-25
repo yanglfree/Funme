@@ -37,7 +37,6 @@ class _SudokuPageState extends State<SudokuPage> {
   List<int> _grid = List.filled(81, 0);
   List<int> _notes = List.filled(81, 0); // bit d set = pencil mark d
   final List<_SudokuStep> _undoStack = [];
-  final List<_SudokuStep> _redoStack = [];
   int? _selected;
   bool _noteMode = false;
   bool _loading = true;
@@ -48,11 +47,10 @@ class _SudokuPageState extends State<SudokuPage> {
   int _seed = DateTime.now().millisecondsSinceEpoch;
 
   bool get _canUndo => !_loading && !_done && _undoStack.isNotEmpty;
-  bool get _canRedo => !_loading && !_done && _redoStack.isNotEmpty;
 
   void _recordStep() {
+    if (_undoStack.length >= 60) _undoStack.removeAt(0);
     _undoStack.add(_SudokuStep(List.of(_grid), List.of(_notes), _selected));
-    _redoStack.clear();
   }
 
   @override
@@ -80,6 +78,10 @@ class _SudokuPageState extends State<SudokuPage> {
       'notes': _notes,
       'hints': _hints,
       'seconds': _seconds,
+      'undo': [
+        for (final s in _undoStack)
+          {'g': s.grid, 'n': s.notes, 's': s.selected},
+      ],
     });
   }
 
@@ -94,6 +96,18 @@ class _SudokuPageState extends State<SudokuPage> {
         final level = saved['level'] as String? ?? 'easy';
         final hints = saved['hints'] as int? ?? 0;
         final seconds = saved['seconds'] as int? ?? 0;
+        final undoRaw = saved['undo'];
+        final restoredUndo = <_SudokuStep>[];
+        if (undoRaw is List) {
+          for (final item in undoRaw) {
+            if (item is! Map) continue;
+            final g = (item['g'] as List?)?.cast<int>();
+            final n = (item['n'] as List?)?.cast<int>();
+            if (g != null && g.length == 81 && n != null && n.length == 81) {
+              restoredUndo.add(_SudokuStep(g, n, item['s'] as int?));
+            }
+          }
+        }
         if (given.length == 81 && solution.length == 81 && grid.length == 81) {
           _timer?.cancel();
           setState(() {
@@ -102,8 +116,9 @@ class _SudokuPageState extends State<SudokuPage> {
             _solution = solution;
             _grid = grid;
             _notes = notes.length == 81 ? notes : List.filled(81, 0);
-            _undoStack.clear();
-            _redoStack.clear();
+            _undoStack
+              ..clear()
+              ..addAll(restoredUndo);
             _hints = hints;
             _seconds = seconds;
             _done = false;
@@ -163,7 +178,6 @@ class _SudokuPageState extends State<SudokuPage> {
       _grid = List.of(_given);
       _notes = List.filled(81, 0);
       _undoStack.clear();
-      _redoStack.clear();
       _selected = null;
       _noteMode = false;
       _hints = 0;
@@ -262,27 +276,12 @@ class _SudokuPageState extends State<SudokuPage> {
     if (!_canUndo) return;
     Fx.play(Sfx.undo, buzz: Buzz.light);
     final prev = _undoStack.removeLast();
-    _redoStack.add(_SudokuStep(List.of(_grid), List.of(_notes), _selected));
     setState(() {
       _grid = List.of(prev.grid);
       _notes = List.of(prev.notes);
       _selected = prev.selected;
     });
     _saveSession();
-  }
-
-  void _redo() {
-    if (!_canRedo) return;
-    Fx.play(Sfx.move, buzz: Buzz.light);
-    final next = _redoStack.removeLast();
-    _undoStack.add(_SudokuStep(List.of(_grid), List.of(_notes), _selected));
-    setState(() {
-      _grid = List.of(next.grid);
-      _notes = List.of(next.notes);
-      _selected = next.selected;
-    });
-    _saveSession();
-    _checkDone();
   }
 
   void _checkDone() {
@@ -323,19 +322,9 @@ class _SudokuPageState extends State<SudokuPage> {
     final k = e.logicalKey;
     final hasModifier = HardwareKeyboard.instance.isControlPressed ||
         HardwareKeyboard.instance.isMetaPressed;
-    if (hasModifier) {
-      if (k == LogicalKeyboardKey.keyZ) {
-        if (HardwareKeyboard.instance.isShiftPressed) {
-          _redo();
-        } else {
-          _undo();
-        }
-        return KeyEventResult.handled;
-      }
-      if (k == LogicalKeyboardKey.keyY) {
-        _redo();
-        return KeyEventResult.handled;
-      }
+    if (hasModifier && k == LogicalKeyboardKey.keyZ) {
+      _undo();
+      return KeyEventResult.handled;
     }
     final label = k.keyLabel;
     if (label.length == 1 && '123456789'.contains(label)) {
@@ -425,36 +414,26 @@ class _SudokuPageState extends State<SudokuPage> {
           children: [
             Wrap(
               alignment: WrapAlignment.center,
-              spacing: 8,
+              spacing: 10,
               runSpacing: 8,
               children: [
                 CandyIconButton(
                   icon: Icons.undo_rounded,
-                  size: 46,
                   candy: Candy.ocean,
                   onTap: _canUndo ? _undo : null,
                 ),
                 CandyIconButton(
-                  icon: Icons.redo_rounded,
-                  size: 46,
-                  candy: Candy.grape,
-                  onTap: _canRedo ? _redo : null,
-                ),
-                CandyIconButton(
                   icon: Icons.edit_rounded,
-                  size: 46,
                   candy: _noteMode ? Candy.sun : Candy.cream,
                   onTap: () => setState(() => _noteMode = !_noteMode),
                 ),
                 CandyIconButton(
                   icon: Icons.backspace_rounded,
-                  size: 46,
                   candy: Candy.berry,
                   onTap: _erase,
                 ),
                 CandyIconButton(
                   icon: Icons.lightbulb_rounded,
-                  size: 46,
                   candy: Candy.mint,
                   onTap: _hint,
                 ),

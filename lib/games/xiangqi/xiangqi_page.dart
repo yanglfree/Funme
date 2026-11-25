@@ -78,6 +78,9 @@ class XiangqiController extends DuelController<XqState, XqMove> {
   @override
   Map<String, dynamic>? saveSession() {
     if (!started || outcome != null) return null;
+    final hist = history.length > 40
+        ? history.sublist(history.length - 40)
+        : history;
     return {
       'setup': setup.toMap(),
       'board': state.board,
@@ -86,6 +89,17 @@ class XiangqiController extends DuelController<XqState, XqMove> {
       'quiet': state.quiet,
       'history': state.history,
       'last': lastMove != null ? {'from': lastMove!.from, 'to': lastMove!.to} : null,
+      'undoHistory': [
+        for (final (s, m) in hist)
+          {
+            'board': s.board,
+            'ids': s.ids,
+            'turn': s.turn,
+            'quiet': s.quiet,
+            'history': s.history,
+            'prevLast': m != null ? {'from': m.from, 'to': m.to} : null,
+          },
+      ],
     };
   }
 
@@ -100,7 +114,7 @@ class XiangqiController extends DuelController<XqState, XqMove> {
       final ids = (data['ids'] as List).cast<int>();
       final turn = data['turn'] as int;
       final quiet = data['quiet'] as int? ?? 0;
-      final history = (data['history'] as List?)?.cast<int>() ?? const [];
+      final repHistory = (data['history'] as List?)?.cast<int>() ?? const [];
       final lastRaw = data['last'];
       XqMove? last;
       if (lastRaw is Map) {
@@ -111,9 +125,40 @@ class XiangqiController extends DuelController<XqState, XqMove> {
         ids: ids,
         turn: turn,
         quiet: quiet,
-        history: history,
+        history: repHistory,
       );
-      restore(restoredSetup, restoredState, lastMove: last);
+      final undoRaw = data['undoHistory'];
+      final restoredHistory = <(XqState, XqMove?)>[];
+      if (undoRaw is List) {
+        for (final item in undoRaw) {
+          if (item is! Map) continue;
+          final b = (item['board'] as List?)?.cast<int>();
+          final idList = (item['ids'] as List?)?.cast<int>();
+          final t = item['turn'] as int?;
+          if (b == null || idList == null || t == null) continue;
+          final plRaw = item['prevLast'];
+          XqMove? pl;
+          if (plRaw is Map) {
+            pl = XqMove(plRaw['from'] as int, plRaw['to'] as int);
+          }
+          restoredHistory.add((
+            XqState(
+              board: b,
+              ids: idList,
+              turn: t,
+              quiet: item['quiet'] as int? ?? 0,
+              history: (item['history'] as List?)?.cast<int>() ?? const [],
+            ),
+            pl,
+          ));
+        }
+      }
+      restore(
+        restoredSetup,
+        restoredState,
+        lastMove: last,
+        history: restoredHistory,
+      );
       return true;
     } catch (_) {
       return false;

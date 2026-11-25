@@ -72,50 +72,42 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('sudoku and 2048 support undo and redo', (tester) async {
+  testWidgets('sudoku and 2048 support multi-step undo without redo',
+      (tester) async {
     CandyIconButton iconBtn(IconData icon) => tester.widget<CandyIconButton>(
         find.widgetWithIcon(CandyIconButton, icon));
 
-    // Sudoku: hint records a step -> undo disables redo=off? No, enables redo -> redo restores.
+    // Sudoku: two hints record two steps -> two undos disable undo; no redo button.
     await _open(tester, const SudokuPage());
     await tester
         .runAsync(() => Future<void>.delayed(const Duration(seconds: 2)));
     await tester.pump(const Duration(milliseconds: 100));
 
+    expect(find.byIcon(Icons.redo_rounded), findsNothing);
     expect(iconBtn(Icons.undo_rounded).onTap, isNull);
-    expect(iconBtn(Icons.redo_rounded).onTap, isNull);
 
     await tester.tap(find.byIcon(Icons.lightbulb_rounded));
     await tester.pump(const Duration(milliseconds: 200));
+    await tester.tap(find.byIcon(Icons.lightbulb_rounded));
+    await tester.pump(const Duration(milliseconds: 200));
     expect(iconBtn(Icons.undo_rounded).onTap, isNotNull);
-    expect(iconBtn(Icons.redo_rounded).onTap, isNull);
+
+    await tester.tap(find.byIcon(Icons.undo_rounded));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(iconBtn(Icons.undo_rounded).onTap, isNotNull);
 
     await tester.tap(find.byIcon(Icons.undo_rounded));
     await tester.pump(const Duration(milliseconds: 200));
     expect(iconBtn(Icons.undo_rounded).onTap, isNull);
-    expect(iconBtn(Icons.redo_rounded).onTap, isNotNull);
-
-    await tester.tap(find.byIcon(Icons.redo_rounded));
-    await tester.pump(const Duration(milliseconds: 200));
-    expect(iconBtn(Icons.undo_rounded).onTap, isNotNull);
-    expect(iconBtn(Icons.redo_rounded).onTap, isNull);
-
-    // Branching with a new hint after undo clears redo.
-    await tester.tap(find.byIcon(Icons.undo_rounded));
-    await tester.pump(const Duration(milliseconds: 200));
-    expect(iconBtn(Icons.redo_rounded).onTap, isNotNull);
-    await tester.tap(find.byIcon(Icons.lightbulb_rounded));
-    await tester.pump(const Duration(milliseconds: 200));
-    expect(iconBtn(Icons.redo_rounded).onTap, isNull);
     expect(tester.takeException(), isNull);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 1));
 
-    // 2048: slide -> undo -> redo.
+    // 2048: multiple slides -> multi-step undo; no redo button.
     await _open(tester, const Merge2048Page());
+    expect(find.byIcon(Icons.redo_rounded), findsNothing);
     expect(iconBtn(Icons.undo_rounded).onTap, isNull);
-    expect(iconBtn(Icons.redo_rounded).onTap, isNull);
 
     for (final k in [
       LogicalKeyboardKey.arrowLeft,
@@ -123,21 +115,19 @@ void main() {
       LogicalKeyboardKey.arrowRight,
       LogicalKeyboardKey.arrowDown,
     ]) {
-      if (iconBtn(Icons.undo_rounded).onTap != null) break;
       await tester.sendKeyEvent(k);
-      await tester.pump(const Duration(milliseconds: 250));
+      await tester.pump(const Duration(milliseconds: 200));
     }
     expect(iconBtn(Icons.undo_rounded).onTap, isNotNull);
 
-    await tester.tap(find.byIcon(Icons.undo_rounded));
-    await tester.pump(const Duration(milliseconds: 200));
+    var undone = 0;
+    while (iconBtn(Icons.undo_rounded).onTap != null && undone < 10) {
+      await tester.tap(find.byIcon(Icons.undo_rounded));
+      await tester.pump(const Duration(milliseconds: 200));
+      undone++;
+    }
+    expect(undone, greaterThanOrEqualTo(2));
     expect(iconBtn(Icons.undo_rounded).onTap, isNull);
-    expect(iconBtn(Icons.redo_rounded).onTap, isNotNull);
-
-    await tester.tap(find.byIcon(Icons.redo_rounded));
-    await tester.pump(const Duration(milliseconds: 200));
-    expect(iconBtn(Icons.undo_rounded).onTap, isNotNull);
-    expect(iconBtn(Icons.redo_rounded).onTap, isNull);
     expect(tester.takeException(), isNull);
   });
 }

@@ -53,6 +53,7 @@ class PartyOutcome {
 abstract class PartyController<S, M> extends ChangeNotifier {
   PartySetup _setup = const PartySetup(seats: [SeatKind.human, SeatKind.ai]);
   late S _state = initialState(_setup);
+  final List<S> _history = [];
   PartyOutcome? _outcome;
   bool _thinking = false;
   bool _started = false;
@@ -62,6 +63,7 @@ abstract class PartyController<S, M> extends ChangeNotifier {
 
   PartySetup get setup => _setup;
   S get state => _state;
+  List<S> get history => List.unmodifiable(_history);
   PartyOutcome? get outcome => _outcome;
   bool get thinking => _thinking;
   bool get started => _started;
@@ -72,6 +74,11 @@ abstract class PartyController<S, M> extends ChangeNotifier {
 
   bool get canHumanAct =>
       _started && _outcome == null && !_thinking && !isAi(turn);
+
+  bool get canUndo =>
+      !_thinking &&
+      _outcome == null &&
+      _history.any((s) => !isAi(seatToMove(s)));
 
   // ---- Rules hooks -------------------------------------------------------
 
@@ -98,6 +105,7 @@ abstract class PartyController<S, M> extends ChangeNotifier {
     _generation++;
     _autoTimer?.cancel();
     _state = initialState(setup);
+    _history.clear();
     _outcome = null;
     _thinking = false;
     _started = true;
@@ -105,11 +113,13 @@ abstract class PartyController<S, M> extends ChangeNotifier {
     _scheduleNext(const Duration(milliseconds: 500));
   }
 
-  void restore(PartySetup setup, S state) {
+  void restore(PartySetup setup, S state, {List<S>? history}) {
     _setup = setup;
     _generation++;
     _autoTimer?.cancel();
     _state = state;
+    _history.clear();
+    if (history != null) _history.addAll(history);
     _outcome = judge(state);
     _thinking = false;
     _started = true;
@@ -125,11 +135,24 @@ abstract class PartyController<S, M> extends ChangeNotifier {
   void play(M move) {
     if (!_started || _outcome != null) return;
     final before = _state;
+    _history.add(before);
     _state = apply(before, move);
     _outcome = judge(_state);
     onMovePlayed(before, move, _state);
     notifyListeners();
     _scheduleNext(settleTime(_state));
+  }
+
+  void undo() {
+    if (!canUndo) return;
+    _generation++;
+    _autoTimer?.cancel();
+    _thinking = false;
+    do {
+      _state = _history.removeLast();
+    } while (_history.isNotEmpty && isAi(seatToMove(_state)));
+    _outcome = null;
+    notifyListeners();
   }
 
   void _scheduleNext(Duration delay) {
