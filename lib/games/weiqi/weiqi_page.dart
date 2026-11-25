@@ -227,13 +227,16 @@ class _WeiqiPageState extends State<WeiqiPage> {
       },
       extraFooterButtons: () => [
         SizedBox(
-          width: 100,
+          width: 116,
           child: CandyButton(
             label: '停一手',
             icon: Icons.skip_next_rounded,
             candy: Candy.mint,
             width: double.infinity,
-            fontSize: 16,
+            height: 48,
+            lip: 5,
+            fontSize: 15,
+            horizontalPadding: 10,
             sound: false,
             onTap: _controller.canHumanAct
                 ? () => _controller.play(WeiqiState.passMove)

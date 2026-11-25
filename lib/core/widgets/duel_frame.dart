@@ -177,25 +177,27 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
     }
   }
 
-  /// Shrinks below 128 so two buttons still fit the 300-wide side panel.
-  Widget _footerButton({
+  Widget _compactFooterButton({
     required String label,
     required IconData icon,
     required Candy candy,
+    required double width,
+    required double height,
     required VoidCallback? onTap,
   }) {
-    return Flexible(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 128),
-        child: CandyButton(
-          label: label,
-          icon: icon,
-          candy: candy,
-          width: double.infinity,
-          fontSize: 18,
-          sound: false,
-          onTap: onTap,
-        ),
+    return SizedBox(
+      width: width,
+      child: CandyButton(
+        label: label,
+        icon: icon,
+        candy: candy,
+        width: double.infinity,
+        height: height,
+        lip: 5,
+        fontSize: 15,
+        horizontalPadding: 10,
+        sound: false,
+        onTap: onTap,
       ),
     );
   }
@@ -225,77 +227,54 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
         listenable: _c,
         builder: (context, _) {
           final extras = widget.extraFooterButtons?.call() ?? const <Widget>[];
-          if (extras.isEmpty) {
-            return Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _footerButton(
-                  label: '悔棋',
-                  icon: Icons.undo_rounded,
-                  candy: Candy.ocean,
-                  onTap: _c.canUndo
-                      ? () {
-                          Fx.play(Sfx.undo, buzz: Buzz.light);
-                          _c.undo();
-                        }
-                      : null,
-                ),
-                if (widget.hintEnabled) ...[
-                  const SizedBox(width: 14),
-                  _footerButton(
-                    label: '提示',
-                    icon: Icons.lightbulb_rounded,
-                    candy: Candy.sun,
-                    onTap: _c.canHumanAct
-                        ? () {
-                            Fx.play(Sfx.hint, buzz: Buzz.light);
-                            _c.requestHint();
-                          }
-                        : null,
-                  ),
-                ],
-              ],
-            );
-          }
+          final totalCount = 2 + (widget.hintEnabled ? 1 : 0) + extras.length;
+          final btnWidth =
+              totalCount <= 2 ? 120.0 : (totalCount == 3 ? 104.0 : 116.0);
+          final btnHeight = totalCount >= 4 ? 48.0 : 50.0;
           return Wrap(
             alignment: WrapAlignment.center,
-            spacing: 10,
-            runSpacing: 10,
+            spacing: 8,
+            runSpacing: 8,
             children: [
-              SizedBox(
-                width: 100,
-                child: CandyButton(
-                  label: '悔棋',
-                  icon: Icons.undo_rounded,
-                  candy: Candy.ocean,
-                  width: double.infinity,
-                  fontSize: 16,
-                  sound: false,
-                  onTap: _c.canUndo
-                      ? () {
-                          Fx.play(Sfx.undo, buzz: Buzz.light);
-                          _c.undo();
-                        }
-                      : null,
-                ),
+              _compactFooterButton(
+                label: '悔棋',
+                icon: Icons.undo_rounded,
+                candy: Candy.ocean,
+                width: btnWidth,
+                height: btnHeight,
+                onTap: _c.canUndo
+                    ? () {
+                        Fx.play(Sfx.undo, buzz: Buzz.light);
+                        _c.undo();
+                      }
+                    : null,
+              ),
+              _compactFooterButton(
+                label: '下一步',
+                icon: Icons.redo_rounded,
+                candy: Candy.grape,
+                width: btnWidth,
+                height: btnHeight,
+                onTap: _c.canRedo
+                    ? () {
+                        Fx.play(Sfx.move, buzz: Buzz.light);
+                        _c.redo();
+                      }
+                    : null,
               ),
               if (widget.hintEnabled)
-                SizedBox(
-                  width: 100,
-                  child: CandyButton(
-                    label: '提示',
-                    icon: Icons.lightbulb_rounded,
-                    candy: Candy.sun,
-                    width: double.infinity,
-                    fontSize: 16,
-                    sound: false,
-                    onTap: _c.canHumanAct
-                        ? () {
-                            Fx.play(Sfx.hint, buzz: Buzz.light);
-                            _c.requestHint();
-                          }
-                        : null,
-                  ),
+                _compactFooterButton(
+                  label: '提示',
+                  icon: Icons.lightbulb_rounded,
+                  candy: Candy.sun,
+                  width: btnWidth,
+                  height: btnHeight,
+                  onTap: _c.canHumanAct
+                      ? () {
+                          Fx.play(Sfx.hint, buzz: Buzz.light);
+                          _c.requestHint();
+                        }
+                      : null,
                 ),
               ...extras,
             ],

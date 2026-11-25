@@ -21,6 +21,7 @@ class CandyButton extends StatefulWidget {
     this.foreground = Palette.ink,
     this.outlined = true,
     this.sound = true,
+    this.horizontalPadding = 14,
   });
 
   final String? label;
@@ -36,6 +37,7 @@ class CandyButton extends StatefulWidget {
   final Color foreground;
   final bool outlined;
   final bool sound;
+  final double horizontalPadding;
 
   @override
   State<CandyButton> createState() => _CandyButtonState();
@@ -155,7 +157,8 @@ class _CandyButtonState extends State<CandyButton>
                         Center(
                           child: Padding(
                             padding: EdgeInsets.symmetric(
-                              horizontal: widget.child == null ? 14 : 0,
+                              horizontal:
+                                  widget.child == null ? widget.horizontalPadding : 0,
                             ),
                             child: child,
                           ),

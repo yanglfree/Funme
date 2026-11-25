@@ -36,6 +36,8 @@ class _SudokuPageState extends State<SudokuPage> {
   List<int> _solution = List.filled(81, 0);
   List<int> _grid = List.filled(81, 0);
   List<int> _notes = List.filled(81, 0); // bit d set = pencil mark d
+  final List<_SudokuStep> _undoStack = [];
+  final List<_SudokuStep> _redoStack = [];
   int? _selected;
   bool _noteMode = false;
   bool _loading = true;
@@ -44,6 +46,14 @@ class _SudokuPageState extends State<SudokuPage> {
   int _seconds = 0;
   Timer? _timer;
   int _seed = DateTime.now().millisecondsSinceEpoch;
+
+  bool get _canUndo => !_loading && !_done && _undoStack.isNotEmpty;
+  bool get _canRedo => !_loading && !_done && _redoStack.isNotEmpty;
+
+  void _recordStep() {
+    _undoStack.add(_SudokuStep(List.of(_grid), List.of(_notes), _selected));
+    _redoStack.clear();
+  }
 
   @override
   void initState() {
@@ -92,6 +102,8 @@ class _SudokuPageState extends State<SudokuPage> {
             _solution = solution;
             _grid = grid;
             _notes = notes.length == 81 ? notes : List.filled(81, 0);
+            _undoStack.clear();
+            _redoStack.clear();
             _hints = hints;
             _seconds = seconds;
             _done = false;
@@ -150,6 +162,8 @@ class _SudokuPageState extends State<SudokuPage> {
       _solution = out.sublist(81);
       _grid = List.of(_given);
       _notes = List.filled(81, 0);
+      _undoStack.clear();
+      _redoStack.clear();
       _selected = null;
       _noteMode = false;
       _hints = 0;
@@ -177,9 +191,12 @@ class _SudokuPageState extends State<SudokuPage> {
     if (_noteMode) {
       if (_grid[i] != 0) return;
       Fx.play(Sfx.tap, volume: 0.4);
+      _recordStep();
       setState(() => _notes[i] ^= 1 << digit);
+      _saveSession();
       return;
     }
+    _recordStep();
     setState(() {
       _grid[i] = _grid[i] == digit ? 0 : digit;
       _notes[i] = 0;
@@ -207,7 +224,9 @@ class _SudokuPageState extends State<SudokuPage> {
   void _erase() {
     final i = _selected;
     if (i == null || _fixed(i) || _done) return;
+    if (_grid[i] == 0 && _notes[i] == 0) return;
     Fx.tap();
+    _recordStep();
     setState(() {
       _grid[i] = 0;
       _notes[i] = 0;
@@ -226,6 +245,7 @@ class _SudokuPageState extends State<SudokuPage> {
       if (wrong.isEmpty) return;
       i = wrong.first;
     }
+    _recordStep();
     Fx.play(Sfx.star, buzz: Buzz.light);
     setState(() {
       _selected = i;
@@ -233,6 +253,33 @@ class _SudokuPageState extends State<SudokuPage> {
       _notes[i] = 0;
       _clearNotesAround(i, _solution[i]);
       _hints++;
+    });
+    _saveSession();
+    _checkDone();
+  }
+
+  void _undo() {
+    if (!_canUndo) return;
+    Fx.play(Sfx.undo, buzz: Buzz.light);
+    final prev = _undoStack.removeLast();
+    _redoStack.add(_SudokuStep(List.of(_grid), List.of(_notes), _selected));
+    setState(() {
+      _grid = List.of(prev.grid);
+      _notes = List.of(prev.notes);
+      _selected = prev.selected;
+    });
+    _saveSession();
+  }
+
+  void _redo() {
+    if (!_canRedo) return;
+    Fx.play(Sfx.move, buzz: Buzz.light);
+    final next = _redoStack.removeLast();
+    _undoStack.add(_SudokuStep(List.of(_grid), List.of(_notes), _selected));
+    setState(() {
+      _grid = List.of(next.grid);
+      _notes = List.of(next.notes);
+      _selected = next.selected;
     });
     _saveSession();
     _checkDone();
@@ -274,6 +321,22 @@ class _SudokuPageState extends State<SudokuPage> {
   KeyEventResult _onKey(FocusNode node, KeyEvent e) {
     if (e is! KeyDownEvent) return KeyEventResult.ignored;
     final k = e.logicalKey;
+    final hasModifier = HardwareKeyboard.instance.isControlPressed ||
+        HardwareKeyboard.instance.isMetaPressed;
+    if (hasModifier) {
+      if (k == LogicalKeyboardKey.keyZ) {
+        if (HardwareKeyboard.instance.isShiftPressed) {
+          _redo();
+        } else {
+          _undo();
+        }
+        return KeyEventResult.handled;
+      }
+      if (k == LogicalKeyboardKey.keyY) {
+        _redo();
+        return KeyEventResult.handled;
+      }
+    }
     final label = k.keyLabel;
     if (label.length == 1 && '123456789'.contains(label)) {
       _enter(int.parse(label));
@@ -360,24 +423,41 @@ class _SudokuPageState extends State<SudokuPage> {
         footer: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              runSpacing: 8,
               children: [
                 CandyIconButton(
+                  icon: Icons.undo_rounded,
+                  size: 46,
+                  candy: Candy.ocean,
+                  onTap: _canUndo ? _undo : null,
+                ),
+                CandyIconButton(
+                  icon: Icons.redo_rounded,
+                  size: 46,
+                  candy: Candy.grape,
+                  onTap: _canRedo ? _redo : null,
+                ),
+                CandyIconButton(
                   icon: Icons.edit_rounded,
+                  size: 46,
                   candy: _noteMode ? Candy.sun : Candy.cream,
                   onTap: () => setState(() => _noteMode = !_noteMode),
                 ),
-                const SizedBox(width: 12),
                 CandyIconButton(
-                    icon: Icons.backspace_rounded,
-                    candy: Candy.berry,
-                    onTap: _erase),
-                const SizedBox(width: 12),
+                  icon: Icons.backspace_rounded,
+                  size: 46,
+                  candy: Candy.berry,
+                  onTap: _erase,
+                ),
                 CandyIconButton(
-                    icon: Icons.lightbulb_rounded,
-                    candy: Candy.mint,
-                    onTap: _hint),
+                  icon: Icons.lightbulb_rounded,
+                  size: 46,
+                  candy: Candy.mint,
+                  onTap: _hint,
+                ),
               ],
             ),
             const SizedBox(height: 10),
@@ -515,4 +595,13 @@ class _SudokuPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_SudokuPainter old) => true;
+}
+
+@immutable
+class _SudokuStep {
+  const _SudokuStep(this.grid, this.notes, this.selected);
+
+  final List<int> grid;
+  final List<int> notes;
+  final int? selected;
 }

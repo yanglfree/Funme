@@ -190,6 +190,7 @@ class _JungleBoardState extends State<_JungleBoard> {
   int? _selected;
   List<JgMove> _targets = const [];
   double _cell = 0;
+  JgState? _lastState;
 
   JungleController get _c => widget.controller;
   bool get _flipped => _c.vsAi && _c.humanSide == 1;
@@ -197,6 +198,7 @@ class _JungleBoardState extends State<_JungleBoard> {
   @override
   void initState() {
     super.initState();
+    _lastState = _c.state;
     _c.addListener(_onState);
     _c.captureAt.addListener(_onCapture);
   }
@@ -209,7 +211,8 @@ class _JungleBoardState extends State<_JungleBoard> {
   }
 
   void _onState() {
-    if (_selected != null && !_c.canHumanAct) {
+    if (!identical(_lastState, _c.state) || (_selected != null && !_c.canHumanAct)) {
+      _lastState = _c.state;
       _selected = null;
       _targets = const [];
     }

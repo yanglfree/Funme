@@ -32,6 +32,7 @@ class _Merge2048PageState extends State<Merge2048Page> {
 
   Merge2048 _game = Merge2048();
   Merge2048? _undo;
+  Merge2048? _redo;
   int _size = 4;
   bool _celebrated = false;
   bool _finishing = false;
@@ -69,6 +70,7 @@ class _Merge2048PageState extends State<Merge2048Page> {
             _game = restored;
             _size = restored.size;
             _undo = null;
+            _redo = null;
             _celebrated = false;
             _finishing = false;
           });
@@ -107,6 +109,7 @@ class _Merge2048PageState extends State<Merge2048Page> {
     setState(() {
       _game = Merge2048(size: _size);
       _undo = null;
+      _redo = null;
       _celebrated = false;
       _finishing = false;
     });
@@ -121,6 +124,7 @@ class _Merge2048PageState extends State<Merge2048Page> {
       return;
     }
     _undo = before;
+    _redo = null;
     final merged = _game.tiles.where((t) => t.merged).toList();
     if (merged.isEmpty) {
       Fx.play(Sfx.slide, volume: 0.6, buzz: Buzz.tap);
@@ -152,10 +156,23 @@ class _Merge2048PageState extends State<Merge2048Page> {
   void _undoMove() {
     final u = _undo;
     if (u == null || _finishing) return;
-    Fx.tap();
+    Fx.play(Sfx.undo, buzz: Buzz.light);
     setState(() {
+      _redo = _game.clone();
       _game = u;
       _undo = null;
+    });
+    _saveSession();
+  }
+
+  void _redoMove() {
+    final r = _redo;
+    if (r == null || _finishing) return;
+    Fx.play(Sfx.move, buzz: Buzz.light);
+    setState(() {
+      _undo = _game.clone();
+      _game = r;
+      _redo = null;
     });
     _saveSession();
   }
@@ -229,8 +246,15 @@ class _Merge2048PageState extends State<Merge2048Page> {
         actions: [
           CandyIconButton(
             icon: Icons.undo_rounded,
+            size: 44,
             candy: Candy.ocean,
-            onTap: _undo == null ? null : _undoMove,
+            onTap: _undo == null || _finishing ? null : _undoMove,
+          ),
+          CandyIconButton(
+            icon: Icons.redo_rounded,
+            size: 44,
+            candy: Candy.grape,
+            onTap: _redo == null || _finishing ? null : _redoMove,
           ),
         ],
         header: Wrap(

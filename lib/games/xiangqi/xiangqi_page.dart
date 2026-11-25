@@ -176,6 +176,7 @@ class _XiangqiBoardState extends State<_XiangqiBoard> {
   int? _selected;
   List<XqMove> _targets = const [];
   double _cell = 0;
+  XqState? _lastState;
 
   XiangqiController get _c => widget.controller;
 
@@ -185,6 +186,7 @@ class _XiangqiBoardState extends State<_XiangqiBoard> {
   @override
   void initState() {
     super.initState();
+    _lastState = _c.state;
     _c.addListener(_onState);
     _c.captureAt.addListener(_onCapture);
   }
@@ -197,7 +199,8 @@ class _XiangqiBoardState extends State<_XiangqiBoard> {
   }
 
   void _onState() {
-    if (_selected != null && !_c.canHumanAct) {
+    if (!identical(_lastState, _c.state) || (_selected != null && !_c.canHumanAct)) {
+      _lastState = _c.state;
       _selected = null;
       _targets = const [];
     }

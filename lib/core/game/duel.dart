@@ -81,6 +81,7 @@ abstract class DuelController<S, M> extends ChangeNotifier {
   DuelSetup _setup = const DuelSetup();
   late S _state;
   final List<(S, M?)> _history = [];
+  final List<(S, M?)> _redo = [];
   M? _lastMove;
   M? _hint;
   DuelOutcome? _outcome;
@@ -100,6 +101,7 @@ abstract class DuelController<S, M> extends ChangeNotifier {
   int get humanSide => _setup.humanFirst ? 0 : 1;
   int get turn => sideToMove(_state);
   int get moveCount => _history.length;
+  int get redoCount => _redo.length;
 
   bool isAiSide(int side) => vsAi && side != humanSide;
 
@@ -113,6 +115,8 @@ abstract class DuelController<S, M> extends ChangeNotifier {
     // Undo must land on a human turn; an AI-first opening has nothing to undo.
     return _history.any((entry) => !isAiSide(sideToMove(entry.$1)));
   }
+
+  bool get canRedo => !_thinking && _outcome == null && _redo.isNotEmpty;
 
   // ---- Rules hooks -------------------------------------------------------
 
@@ -142,6 +146,7 @@ abstract class DuelController<S, M> extends ChangeNotifier {
     _generation++;
     _state = state;
     _history.clear();
+    _redo.clear();
     if (history != null) {
       _history.addAll(history);
     }
@@ -166,6 +171,7 @@ abstract class DuelController<S, M> extends ChangeNotifier {
     _generation++;
     _state = initialState();
     _history.clear();
+    _redo.clear();
     _lastMove = null;
     _hint = null;
     _outcome = null;
@@ -180,6 +186,7 @@ abstract class DuelController<S, M> extends ChangeNotifier {
     if (!_started || _outcome != null) return;
     final before = _state;
     _history.add((before, _lastMove));
+    _redo.clear();
     _state = apply(before, move);
     _lastMove = move;
     _hint = null;
@@ -194,6 +201,7 @@ abstract class DuelController<S, M> extends ChangeNotifier {
     _generation++;
     _thinking = false;
     do {
+      _redo.add((_state, _lastMove));
       final (state, last) = _history.removeLast();
       _state = state;
       _lastMove = last;
@@ -202,6 +210,24 @@ abstract class DuelController<S, M> extends ChangeNotifier {
     _hint = null;
     notifyListeners();
     _scheduleAi();
+  }
+
+  void redo() {
+    if (!canRedo) return;
+    _generation++;
+    _thinking = false;
+    do {
+      final (nextState, nextLast) = _redo.removeLast();
+      _history.add((_state, _lastMove));
+      _state = nextState;
+      _lastMove = nextLast;
+    } while (vsAi && _redo.isNotEmpty && isAiSide(sideToMove(_state)));
+    _hint = null;
+    _outcome = judge(_state);
+    notifyListeners();
+    if (_outcome == null) {
+      _scheduleAi();
+    }
   }
 
   Future<void> requestHint() async {

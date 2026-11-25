@@ -210,6 +210,7 @@ class _JunqiBoardState extends State<_JunqiBoard> {
   int? _selected;
   Set<int> _targets = const {};
   double _cw = 0;
+  JqState? _lastState;
 
   JunqiController get _c => widget.controller;
 
@@ -222,6 +223,7 @@ class _JunqiBoardState extends State<_JunqiBoard> {
   @override
   void initState() {
     super.initState();
+    _lastState = _c.state;
     _c.addListener(_onState);
     _c.eventAt.addListener(_onEvent);
   }
@@ -234,7 +236,8 @@ class _JunqiBoardState extends State<_JunqiBoard> {
   }
 
   void _onState() {
-    if (_selected != null && !_c.canHumanAct) {
+    if (!identical(_lastState, _c.state) || (_selected != null && !_c.canHumanAct)) {
+      _lastState = _c.state;
       _selected = null;
       _targets = const {};
     }
