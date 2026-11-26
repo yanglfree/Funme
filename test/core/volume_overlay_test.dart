@@ -110,6 +110,57 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
   });
 
+  testWidgets('overlay displays 15-step ohos volume and recovers at end-stop',
+      (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: VolumeOverlay(child: SizedBox.expand()),
+    ));
+
+    // Step 1/15 -> 7%, Step 2/15 -> 13%.
+    await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .handlePlatformMessage(
+      'funme/volume_keys',
+      const StandardMethodCodec().encodeMethodCall(
+        const MethodCall('systemVolume', {'volume': 1 / 15, 'showUi': true}),
+      ),
+      (_) {},
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('7'), findsOneWidget);
+
+    await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .handlePlatformMessage(
+      'funme/volume_keys',
+      const StandardMethodCodec().encodeMethodCall(
+        const MethodCall('systemVolume', {'volume': 2 / 15, 'showUi': true}),
+      ),
+      (_) {},
+    );
+    await tester.pump();
+    expect(find.text('13'), findsOneWidget);
+
+    // End-stop up press at 100% recovers muted AppStore.volume and displays 100.
+    AppStore.instance.volume = 0.0;
+    await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .handlePlatformMessage(
+      'funme/volume_keys',
+      const StandardMethodCodec().encodeMethodCall(
+        const MethodCall(
+          'systemVolume',
+          {'volume': 1.0, 'showUi': true, 'direction': 'up'},
+        ),
+      ),
+      (_) {},
+    );
+    await tester.pump();
+    expect(AppStore.instance.volume, 1.0);
+    expect(find.text('100'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pump(const Duration(milliseconds: 400));
+  });
+
   testWidgets('overlay shows 已关 when both sound and music are switched off',
       (tester) async {
     AppStore.instance.soundOn = false;

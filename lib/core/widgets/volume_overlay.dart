@@ -111,10 +111,14 @@ class _VolumePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final level = switchedOff ? 0 : (volume * _notches).round().clamp(0, _notches);
-    final candy = level >= 8
+    final percent = switchedOff ? 0 : (volume * 100).round().clamp(0, 100);
+    final exactNotches =
+        switchedOff ? 0.0 : (volume * _notches).clamp(0.0, _notches.toDouble());
+    final speakerLevel =
+        percent == 0 ? 0 : ((percent * _notches) / 100).ceil().clamp(1, _notches);
+    final candy = percent >= 80
         ? Candy.cherry
-        : level >= 4
+        : percent >= 40
             ? Candy.sun
             : Candy.mint;
     return DecoratedBox(
@@ -133,13 +137,14 @@ class _VolumePanel extends StatelessWidget {
           children: [
             SizedBox.square(
               dimension: 30,
-              child: CustomPaint(painter: _SpeakerPainter(level, candy)),
+              child: CustomPaint(painter: _SpeakerPainter(speakerLevel, candy)),
             ),
             const SizedBox(width: 8),
             SizedBox(
               width: 124,
               height: 22,
-              child: CustomPaint(painter: _NotchesPainter(level, candy)),
+              child:
+                  CustomPaint(painter: _NotchesPainter(exactNotches, candy)),
             ),
             const SizedBox(width: 8),
             SizedBox(
@@ -147,7 +152,7 @@ class _VolumePanel extends StatelessWidget {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
-                  switchedOff ? '已关' : '${level * 10}',
+                  switchedOff ? '已关' : '$percent',
                   textAlign: TextAlign.center,
                   style: FunText.title(
                     size: 16,
@@ -210,9 +215,9 @@ class _SpeakerPainter extends CustomPainter {
 }
 
 class _NotchesPainter extends CustomPainter {
-  _NotchesPainter(this.level, this.candy);
+  _NotchesPainter(this.exactLevel, this.candy);
 
-  final int level;
+  final double exactLevel;
   final Candy candy;
 
   @override
@@ -221,31 +226,36 @@ class _NotchesPainter extends CustomPainter {
     const gap = 3.0;
     final w = (size.width - gap * (n - 1)) / n;
     for (var i = 0; i < n; i++) {
-      final on = i < level;
+      final fill = (exactLevel - i).clamp(0.0, 1.0);
+      final on = fill > 0.0;
       // Notches grow taller towards the loud end, like a signal meter.
       final h = size.height * (0.45 + 0.55 * (i + 1) / n);
-      final rect = RRect.fromRectAndRadius(
-        Rect.fromLTWH(i * (w + gap), size.height - h, w, h),
-        const Radius.circular(3),
-      );
-      canvas.drawRRect(
-          rect, Paint()..color = on ? candy.face : const Color(0xFFE9E1D2));
-      canvas.drawRRect(rect,
-          inkStroke(1.8, color: on ? Palette.ink : const Color(0xFFCFC5B1)));
+      final box = Rect.fromLTWH(i * (w + gap), size.height - h, w, h);
+      final rect = RRect.fromRectAndRadius(box, const Radius.circular(3));
+      canvas.drawRRect(rect, Paint()..color = const Color(0xFFE9E1D2));
       if (on) {
+        canvas.save();
+        if (fill < 1.0) {
+          canvas.clipRect(Rect.fromLTWH(box.left, box.top, w * fill, h));
+        }
+        canvas.drawRRect(rect, Paint()..color = candy.face);
         canvas.drawRRect(
           RRect.fromRectAndRadius(
-            Rect.fromLTWH(
-                i * (w + gap) + 2.5, size.height - h + 3, w * 0.35, h * 0.4),
+            Rect.fromLTWH(box.left + 2.5, box.top + 3, w * 0.35, h * 0.4),
             const Radius.circular(3),
           ),
           Paint()..color = Colors.white.withOpacity(0.55),
         );
+        canvas.restore();
       }
+      canvas.drawRRect(
+        rect,
+        inkStroke(1.8, color: on ? Palette.ink : const Color(0xFFCFC5B1)),
+      );
     }
   }
 
   @override
   bool shouldRepaint(_NotchesPainter old) =>
-      old.level != level || old.candy != candy;
+      old.exactLevel != exactLevel || old.candy != candy;
 }

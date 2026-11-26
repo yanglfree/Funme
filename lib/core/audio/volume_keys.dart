@@ -71,10 +71,13 @@ class VolumeKeys extends ChangeNotifier {
     final nextSys = raw.toDouble().clamp(0.0, 1.0);
     final prevSys = _systemVolume;
     final showUi = arguments['showUi'] != false;
+    final direction = arguments['direction'];
 
     // Raising hardware volume recovers sound if in-app volume was left at 0.
     final store = AppStore.instance;
-    if (prevSys != null && nextSys > prevSys + 1e-4 && store.volume <= 0.0) {
+    final raised = (prevSys != null && nextSys > prevSys + 1e-4) ||
+        (direction == 'up' && nextSys > 0.0);
+    if (raised && store.volume <= 0.0) {
       store.volume = 1.0;
     }
 

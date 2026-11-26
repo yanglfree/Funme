@@ -16,22 +16,27 @@ const CHANNEL = 'funme/volume_keys';
  * real OS MEDIA stream (hidden off-screen via AVVolumePanel in Index.ets).
  */
 export default class VolumeKeysPlugin implements FlutterPlugin {
+  static readonly instance: VolumeKeysPlugin = new VolumeKeysPlugin();
+
   private channel: MethodChannel | null = null;
   private volumeManager: audio.AudioVolumeManager | null = null;
   private minMediaVolume: number = 0;
   private maxMediaVolume: number = 15;
   private active = false;
+  private isForeground = true;
+  private lastEmitMs = 0;
+  private endStopTimer: number = -1;
 
   private readonly onVolumeChange = (event: audio.VolumeEvent): void => {
     if (event.volumeType !== audio.AudioVolumeType.MEDIA) {
       return;
     }
+    this.clearEndStopTimer();
+    this.lastEmitMs = Date.now();
     this.refreshMediaBounds();
     const fraction = this.normalize(event.volume);
-    const payload = new Map<string, Object>();
-    payload.set('volume', fraction);
-    payload.set('showUi', Boolean(event.updateUi));
-    this.channel?.invokeMethod('systemVolume', payload);
+    Log.i(TAG, `MEDIA volumeChange raw=${event.volume} fraction=${fraction.toFixed(3)} fg=${this.isForeground}`);
+    this.emitSystemVolume(fraction, this.isForeground);
   };
 
   getUniqueClassName(): string {
@@ -63,6 +68,57 @@ export default class VolumeKeysPlugin implements FlutterPlugin {
     this.channel = null;
   }
 
+  setForeground(foreground: boolean): void {
+    this.isForeground = foreground;
+    if (foreground && this.active) {
+      const current = this.readMediaVolume();
+      if (current != null) {
+        this.emitSystemVolume(current, false);
+      }
+    }
+  }
+
+  /**
+   * Fallback for hardware volume key presses at an end stop (0% or 100%),
+   * where HarmonyOS may not emit a new volumeChange event. Never consumes keys.
+   */
+  onHardwareVolumeKey(isUp: boolean): void {
+    if (!this.isForeground || !this.active) {
+      return;
+    }
+    this.clearEndStopTimer();
+    this.endStopTimer = setTimeout(() => {
+      this.endStopTimer = -1;
+      if (!this.isForeground || !this.active) {
+        return;
+      }
+      if (Date.now() - this.lastEmitMs >= 40) {
+        const current = this.readMediaVolume();
+        const fraction = current ?? (isUp ? 1.0 : 0.0);
+        this.lastEmitMs = Date.now();
+        Log.i(TAG, `End-stop volume key dir=${isUp ? 'up' : 'down'} fraction=${fraction.toFixed(3)}`);
+        this.emitSystemVolume(fraction, true, isUp ? 'up' : 'down');
+      }
+    }, 45);
+  }
+
+  private emitSystemVolume(fraction: number, showUi: boolean, direction?: string): void {
+    const payload = new Map<string, Object>();
+    payload.set('volume', fraction);
+    payload.set('showUi', showUi);
+    if (direction !== undefined) {
+      payload.set('direction', direction);
+    }
+    this.channel?.invokeMethod('systemVolume', payload);
+  }
+
+  private clearEndStopTimer(): void {
+    if (this.endStopTimer !== -1) {
+      clearTimeout(this.endStopTimer);
+      this.endStopTimer = -1;
+    }
+  }
+
   private enable(): number | null {
     const initial = this.readMediaVolume();
     if (this.active) {
@@ -73,6 +129,7 @@ export default class VolumeKeysPlugin implements FlutterPlugin {
       this.volumeManager = vm;
       vm.on('volumeChange', this.onVolumeChange);
       this.active = true;
+      Log.i(TAG, `Volume observer enabled, initial=${initial}`);
     } catch (e) {
       Log.e(TAG, 'Could not observe system volume changes: ' + JSON.stringify(e));
       this.disable();
@@ -81,6 +138,7 @@ export default class VolumeKeysPlugin implements FlutterPlugin {
   }
 
   private disable(): void {
+    this.clearEndStopTimer();
     try {
       if (this.active && this.volumeManager != null) {
         this.volumeManager.off('volumeChange', this.onVolumeChange);
