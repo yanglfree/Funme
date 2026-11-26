@@ -54,7 +54,8 @@ class AppStore extends ChangeNotifier {
     _soundOn = _prefs.getBool(_kSound) ?? true;
     _musicOn = _prefs.getBool(_kMusic) ?? true;
     _hapticsOn = _prefs.getBool(_kHaptics) ?? true;
-    _volume = (_prefs.getDouble(_kVolume) ?? 1.0).clamp(0.0, 1.0);
+    final rawVolume = _prefs.getDouble(_kVolume) ?? 1.0;
+    _volume = rawVolume.isFinite ? rawVolume.clamp(0.0, 1.0).toDouble() : 1.0;
     _playLimitMinutes = _prefs.getInt(_kPlayLimit) ?? 0;
     _days = _decodeNested(_prefs.getString(_kPlayTime));
     _totals = _decodeFlat(_prefs.getString(_kPlayTimeTotal));
@@ -74,7 +75,9 @@ class AppStore extends ChangeNotifier {
   static const _kSound = 'settings.sound';
   static const _kMusic = 'settings.music';
   static const _kHaptics = 'settings.haptics';
-  static const _kVolume = 'settings.volume';
+  // Migrated from 'settings.volume' so devices previously stuck at 0.0 by
+  // hardware-key interception recover cleanly on upgrade.
+  static const _kVolume = 'settings.appVolume';
   static const _kPlayLimit = 'settings.playLimitMinutes';
   static const _kPlayTime = 'playtime.days';
   static const _kPlayTimeTotal = 'playtime.total';
@@ -129,8 +132,8 @@ class AppStore extends ChangeNotifier {
       _setBool(_kHaptics, value, () => _hapticsOn = value);
 
   set volume(double value) {
-    final next = value.clamp(0.0, 1.0);
-    if (next == _volume) return;
+    final next = value.isFinite ? value.clamp(0.0, 1.0).toDouble() : 1.0;
+    if ((next - _volume).abs() < 1e-6) return;
     _volume = next;
     _prefs.setDouble(_kVolume, next);
     notifyListeners();

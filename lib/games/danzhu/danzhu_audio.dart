@@ -43,12 +43,19 @@ abstract interface class AudioBackend {
   Future<void> dispose() async {}
 }
 
-/// Bridges Danzhu audio cues to [audioplayers], recycling one-shot players
-/// and disposing pooled players when the game page exits.
-class FunmeDanzhuAudioBackend implements AudioBackend {
-  static const _maxPooledPlayers = 6;
+class _PooledEntry {
+  _PooledEntry(this.player, this.loadedAsset);
 
-  final List<AudioPlayer> _idlePlayers = <AudioPlayer>[];
+  final AudioPlayer player;
+  String? loadedAsset;
+}
+
+/// Bridges Danzhu audio cues to [audioplayers], recycling one-shot players
+/// with asset affinity and capping concurrent native players for ohos limits.
+class FunmeDanzhuAudioBackend implements AudioBackend {
+  static const _maxPooledPlayers = 4;
+
+  final List<_PooledEntry> _idlePlayers = <_PooledEntry>[];
   bool _disposed = false;
 
   @override
@@ -63,15 +70,27 @@ class FunmeDanzhuAudioBackend implements AudioBackend {
   }) async {
     if (_disposed) return _NoopAudioChannel();
     try {
-      final pooled = !loop && _idlePlayers.isNotEmpty;
-      final player = pooled ? _idlePlayers.removeLast() : AudioPlayer();
-      await player.setReleaseMode(loop ? ReleaseMode.loop : ReleaseMode.stop);
+      _PooledEntry? entry;
+      if (!loop && _idlePlayers.isNotEmpty) {
+        final matchIndex =
+            _idlePlayers.indexWhere((e) => e.loadedAsset == asset);
+        entry = matchIndex >= 0
+            ? _idlePlayers.removeAt(matchIndex)
+            : _idlePlayers.removeLast();
+      }
+      final player = entry?.player ?? AudioPlayer();
+      final preparedAsset = entry?.loadedAsset;
+      if (entry == null) {
+        await player.setReleaseMode(loop ? ReleaseMode.loop : ReleaseMode.stop);
+      }
       final subscription = onComplete == null
           ? null
           : player.onPlayerComplete.listen((_) => onComplete());
       return _AudioplayersChannel(
         player,
         AssetSource(asset),
+        asset,
+        preparedAsset == asset,
         volume,
         subscription,
         recycle: loop ? null : _recycle,
@@ -82,27 +101,27 @@ class FunmeDanzhuAudioBackend implements AudioBackend {
     }
   }
 
-  Future<void> _recycle(AudioPlayer player) async {
+  Future<void> _recycle(_PooledEntry entry) async {
     if (_disposed || _idlePlayers.length >= _maxPooledPlayers) {
       try {
-        await player.dispose();
+        await entry.player.dispose();
       } catch (error) {
         debugPrint('DanzhuAudioBackend: dispose failed: $error');
       }
       return;
     }
-    _idlePlayers.add(player);
+    _idlePlayers.add(entry);
   }
 
   @override
   Future<void> dispose() async {
     if (_disposed) return;
     _disposed = true;
-    final players = _idlePlayers.toList();
+    final entries = _idlePlayers.toList();
     _idlePlayers.clear();
-    for (final player in players) {
+    for (final entry in entries) {
       try {
-        await player.dispose();
+        await entry.player.dispose();
       } catch (error) {
         debugPrint('DanzhuAudioBackend: pool dispose failed: $error');
       }
@@ -128,24 +147,38 @@ class _AudioplayersChannel implements AudioChannel {
   _AudioplayersChannel(
     this._player,
     this._source,
+    this._asset,
+    this._sourcePrepared,
     this._volume,
     this._subscription, {
-    Future<void> Function(AudioPlayer)? recycle,
+    Future<void> Function(_PooledEntry)? recycle,
   }) : _recycle = recycle;
 
   final AudioPlayer _player;
   final AssetSource _source;
+  final String _asset;
+  bool _sourcePrepared;
   double _volume;
   final StreamSubscription<void>? _subscription;
-  final Future<void> Function(AudioPlayer)? _recycle;
+  final Future<void> Function(_PooledEntry)? _recycle;
   bool _disposed = false;
 
   @override
   Future<void> play() async {
     if (_disposed) return;
     try {
-      await _player.play(_source, volume: _volume.clamp(0.0, 1.0));
+      if (!_sourcePrepared) {
+        // Set source BEFORE setVolume so ohos AVPlayer reset() does not wipe
+        // the requested volume back to 1.0.
+        await _player.setSource(_source);
+        _sourcePrepared = true;
+      } else {
+        await _player.seek(Duration.zero);
+      }
+      await _player.setVolume(_volume.clamp(0.0, 1.0));
+      await _player.resume();
     } catch (error) {
+      _sourcePrepared = false;
       debugPrint('DanzhuAudioBackend: play failed: $error');
     }
   }
@@ -190,7 +223,7 @@ class _AudioplayersChannel implements AudioChannel {
     } catch (error) {
       debugPrint('DanzhuAudioBackend: stop before recycle failed: $error');
     }
-    await recycle(_player);
+    await recycle(_PooledEntry(_player, _sourcePrepared ? _asset : null));
   }
 }
 
@@ -216,6 +249,7 @@ class SoundEffects {
   };
 
   static const double _attractBaseVolume = 0.14;
+  static const int _maxActivePlayers = 4;
 
   SoundEffects({AudioBackend? backend, this.requiresWebUnlock = false})
       : _backend = backend ?? FunmeDanzhuAudioBackend();
@@ -223,6 +257,7 @@ class SoundEffects {
   final AudioBackend _backend;
   final bool requiresWebUnlock;
   final Set<AudioChannel> _activePlayers = {};
+  final Map<AudioChannel, double> _activeBaseVolumes = {};
   AudioChannel? _attractPlayer;
   bool _attractOpening = false;
   bool _muted = false;
@@ -252,7 +287,10 @@ class SoundEffects {
       for (final player in _activePlayers.toList()) {
         unawaited(_disposePlayer(player));
       }
-    } else if (_attractRequested && _musicEnabled && !_suspended) {
+    } else if (_attractRequested &&
+        _musicEnabled &&
+        !_suspended &&
+        _volumeScale > 0) {
       unawaited(_startAttractPlayback());
     }
   }
@@ -272,17 +310,21 @@ class SoundEffects {
     _musicEnabled = musicEnabled;
     _volumeScale = nextVolume;
 
-    if (wasSoundEnabled && !soundEnabled) {
+    if ((wasSoundEnabled && !soundEnabled) || !soundEnabled || nextVolume <= 0) {
       _generation++;
       for (final player in _activePlayers.toList()) {
         unawaited(_disposePlayer(player));
       }
+    } else {
+      for (final entry in _activeBaseVolumes.entries.toList()) {
+        unawaited(
+          entry.key.setVolume((entry.value * _volumeScale).clamp(0.0, 1.0)),
+        );
+      }
     }
 
-    if (wasMusicEnabled && !musicEnabled) {
+    if ((wasMusicEnabled && !musicEnabled) || !musicEnabled || nextVolume <= 0) {
       _generation++;
-      unawaited(_stopAttractPlayback());
-    } else if (!musicEnabled) {
       unawaited(_stopAttractPlayback());
     } else if (_attractRequested &&
         !_muted &&
@@ -294,7 +336,7 @@ class SoundEffects {
             (_attractBaseVolume * _volumeScale).clamp(0.0, 1.0),
           ),
         );
-      } else {
+      } else if (!_attractOpening) {
         unawaited(_startAttractPlayback());
       }
     }
@@ -309,7 +351,11 @@ class SoundEffects {
     }
     final scaled = (volume * _volumeScale).clamp(0.0, 1.0);
     if (scaled <= 0) return;
-    unawaited(_play(_assets[cue]!, scaled));
+    if (_activePlayers.length >= _maxActivePlayers) {
+      final oldest = _activePlayers.first;
+      unawaited(_disposePlayer(oldest));
+    }
+    unawaited(_play(_assets[cue]!, volume, scaled));
   }
 
   void startAttract() {
@@ -317,6 +363,7 @@ class SoundEffects {
     if (!_muted &&
         _musicEnabled &&
         !_suspended &&
+        _volumeScale > 0 &&
         (!requiresWebUnlock || _webAudioUnlocked)) {
       unawaited(_startAttractPlayback());
     }
@@ -332,7 +379,11 @@ class SoundEffects {
     if (_disposeFuture != null) return;
     _webAudioUnlocked = true;
     await _backend.unlock();
-    if (_attractRequested && !_muted && _musicEnabled && !_suspended) {
+    if (_attractRequested &&
+        !_muted &&
+        _musicEnabled &&
+        !_suspended &&
+        _volumeScale > 0) {
       await _startAttractPlayback();
     }
   }
@@ -344,6 +395,7 @@ class SoundEffects {
         !_musicEnabled ||
         _suspended ||
         !_attractRequested ||
+        _volumeScale <= 0 ||
         (requiresWebUnlock && !_webAudioUnlocked)) {
       return;
     }
@@ -363,11 +415,13 @@ class SoundEffects {
           _muted ||
           !_musicEnabled ||
           _suspended ||
+          _volumeScale <= 0 ||
           _disposeFuture != null) {
         await player.dispose();
         return;
       }
       _attractPlayer = player;
+      await player.setVolume((_attractBaseVolume * _volumeScale).clamp(0.0, 1.0));
       await player.play();
     } catch (error, stackTrace) {
       debugPrint('Attract audio playback failed: $error\n$stackTrace');
@@ -385,7 +439,7 @@ class SoundEffects {
     await player.dispose();
   }
 
-  Future<void> _play(String asset, double volume) async {
+  Future<void> _play(String asset, double baseVolume, double volume) async {
     if (_disposeFuture != null) return;
     final generation = _generation;
     AudioChannel? player;
@@ -404,11 +458,14 @@ class SoundEffects {
           _disposeFuture != null ||
           _muted ||
           !_soundEnabled ||
-          _suspended) {
+          _suspended ||
+          _volumeScale <= 0) {
         await player.dispose();
         return;
       }
       _activePlayers.add(player);
+      _activeBaseVolumes[player] = baseVolume;
+      await player.setVolume((baseVolume * _volumeScale).clamp(0.0, 1.0));
       await player.play();
     } catch (error, stackTrace) {
       debugPrint('Audio playback failed for $asset: $error\n$stackTrace');
@@ -417,6 +474,7 @@ class SoundEffects {
   }
 
   Future<void> _disposePlayer(AudioChannel player) async {
+    _activeBaseVolumes.remove(player);
     if (!_activePlayers.remove(player)) return;
     await player.stop();
     await player.dispose();
@@ -438,6 +496,7 @@ class SoundEffects {
     if (_attractRequested &&
         !_muted &&
         _musicEnabled &&
+        _volumeScale > 0 &&
         (!requiresWebUnlock || _webAudioUnlocked)) {
       unawaited(_startAttractPlayback());
     }

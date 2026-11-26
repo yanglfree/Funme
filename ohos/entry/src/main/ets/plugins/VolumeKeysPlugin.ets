@@ -4,22 +4,35 @@ import {
 } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/plugins/FlutterPlugin';
 import MethodChannel, { MethodResult } from '@ohos/flutter_ohos/src/main/ets/plugin/common/MethodChannel';
 import MethodCall from '@ohos/flutter_ohos/src/main/ets/plugin/common/MethodCall';
-import { inputConsumer, KeyCode, KeyEvent } from '@kit.InputKit';
+import audio from '@ohos.multimedia.audio';
 import { Log } from '@ohos/flutter_ohos';
 
 const TAG = 'VolumeKeysPlugin';
 const CHANNEL = 'funme/volume_keys';
 
 /**
- * Consumes the hardware volume keys while the app is in the foreground so the
- * system volume panel stays hidden; Dart receives each press and draws its own
- * panel and applies the app volume.
+ * Observes HarmonyOS system MEDIA volume changes so Flutter can display its
+ * cartoon volume overlay while hardware volume keys continue adjusting the
+ * real OS MEDIA stream (hidden off-screen via AVVolumePanel in Index.ets).
  */
 export default class VolumeKeysPlugin implements FlutterPlugin {
   private channel: MethodChannel | null = null;
+  private volumeManager: audio.AudioVolumeManager | null = null;
+  private minMediaVolume: number = 0;
+  private maxMediaVolume: number = 15;
   private active = false;
-  private readonly onUp = (_event: KeyEvent): void => this.emit('up');
-  private readonly onDown = (_event: KeyEvent): void => this.emit('down');
+
+  private readonly onVolumeChange = (event: audio.VolumeEvent): void => {
+    if (event.volumeType !== audio.AudioVolumeType.MEDIA) {
+      return;
+    }
+    this.refreshMediaBounds();
+    const fraction = this.normalize(event.volume);
+    const payload = new Map<string, Object>();
+    payload.set('volume', fraction);
+    payload.set('showUi', Boolean(event.updateUi));
+    this.channel?.invokeMethod('systemVolume', payload);
+  };
 
   getUniqueClassName(): string {
     return TAG;
@@ -44,40 +57,78 @@ export default class VolumeKeysPlugin implements FlutterPlugin {
     });
   }
 
-  onDetachedFromEngine(binding: FlutterPluginBinding): void {
+  onDetachedFromEngine(_binding: FlutterPluginBinding): void {
     this.disable();
     this.channel?.setMethodCallHandler(null);
     this.channel = null;
   }
 
-  private emit(direction: string): void {
-    this.channel?.invokeMethod('press', direction);
-  }
-
-  private enable(): boolean {
+  private enable(): number | null {
+    const initial = this.readMediaVolume();
     if (this.active) {
-      return true;
+      return initial;
     }
     try {
-      inputConsumer.on('keyPressed',
-        { key: KeyCode.KEYCODE_VOLUME_UP, action: 1, isRepeat: true }, this.onUp);
-      inputConsumer.on('keyPressed',
-        { key: KeyCode.KEYCODE_VOLUME_DOWN, action: 1, isRepeat: true }, this.onDown);
+      const vm = this.volumeManager ?? audio.getAudioManager().getVolumeManager();
+      this.volumeManager = vm;
+      vm.on('volumeChange', this.onVolumeChange);
       this.active = true;
     } catch (e) {
-      Log.e(TAG, 'Could not take over the volume keys: ' + JSON.stringify(e));
+      Log.e(TAG, 'Could not observe system volume changes: ' + JSON.stringify(e));
       this.disable();
     }
-    return this.active;
+    return initial;
   }
 
   private disable(): void {
     try {
-      inputConsumer.off('keyPressed', this.onUp);
-      inputConsumer.off('keyPressed', this.onDown);
+      if (this.active && this.volumeManager != null) {
+        this.volumeManager.off('volumeChange', this.onVolumeChange);
+      }
     } catch (e) {
-      Log.e(TAG, 'Could not release the volume keys: ' + JSON.stringify(e));
+      Log.e(TAG, 'Could not unsubscribe system volume changes: ' + JSON.stringify(e));
     }
     this.active = false;
+  }
+
+  private refreshMediaBounds(): audio.AudioVolumeGroupManager | null {
+    try {
+      const vm = this.volumeManager ?? audio.getAudioManager().getVolumeManager();
+      this.volumeManager = vm;
+      const group = vm.getVolumeGroupManagerSync(audio.DEFAULT_VOLUME_GROUP_ID);
+      const min = group.getMinVolumeSync(audio.AudioVolumeType.MEDIA);
+      const max = group.getMaxVolumeSync(audio.AudioVolumeType.MEDIA);
+      if (max > min) {
+        this.minMediaVolume = min;
+        this.maxMediaVolume = max;
+      }
+      return group;
+    } catch (e) {
+      Log.e(TAG, 'Could not read MEDIA volume bounds: ' + JSON.stringify(e));
+      return null;
+    }
+  }
+
+  private readMediaVolume(): number | null {
+    try {
+      const group = this.refreshMediaBounds();
+      if (group == null) {
+        return null;
+      }
+      const current = group.getVolumeSync(audio.AudioVolumeType.MEDIA);
+      return this.normalize(current);
+    } catch (e) {
+      Log.e(TAG, 'Could not read MEDIA volume: ' + JSON.stringify(e));
+      return null;
+    }
+  }
+
+  private normalize(raw: number): number {
+    const span = this.maxMediaVolume - this.minMediaVolume;
+    if (span <= 0) {
+      return 1.0;
+    }
+    const ratio = (raw - this.minMediaVolume) / span;
+    return Math.max(0, Math.min(1, ratio));
   }
 }

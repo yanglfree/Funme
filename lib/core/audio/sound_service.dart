@@ -47,8 +47,19 @@ enum Sfx {
   String get asset => 'audio/$name.wav';
 }
 
-/// Plays short cues through a small round-robin pool of players plus one
-/// looping background-music player.
+class _SfxSlot {
+  _SfxSlot(this.player);
+
+  AudioPlayer player;
+  Sfx? loadedCue;
+  double baseVolume = 1.0;
+  double appliedVolume = -1.0;
+  bool busy = false;
+  int lastUsedTick = 0;
+}
+
+/// Plays short cues through a bounded cue-affinity pool plus one serialized,
+/// self-healing looping background-music player.
 ///
 /// Audio is decorative: every failure is swallowed so a broken audio backend
 /// can never break a game.
@@ -57,68 +68,103 @@ class SoundService with WidgetsBindingObserver {
 
   static final SoundService instance = SoundService._();
 
-  static const _poolSize = 6;
+  static const _poolSize = 5;
   static const _musicVolume = 0.28;
 
-  final List<AudioPlayer> _pool = [];
-  int _next = 0;
+  final List<_SfxSlot> _slots = [];
+  int _tick = 0;
   AudioPlayer? _music;
+  bool _musicPrepared = false;
   bool _musicPlaying = false;
+  bool _musicSyncing = false;
+  bool _musicDirty = false;
   bool _foreground = true;
   bool _musicSuppressed = false;
   bool _ready = false;
+  bool _observerAdded = false;
+  AppStore? _observedStore;
+
+  static const AudioContext _audioContext = AudioContext(
+    // Playback + mixWithOthers stays audible even when the hardware Silent
+    // switch is engaged while mixing politely with other audio apps.
+    iOS: AudioContextIOS(
+      category: AVAudioSessionCategory.playback,
+      options: [AVAudioSessionOptions.mixWithOthers],
+    ),
+    // The ohos default is a music stream that keeps the screen awake and
+    // takes exclusive audio focus, so every new cue cut off the previous
+    // one and the BGM. Game-usage streams are mixed instead.
+    ohos: AudioContextOhos(
+      isSpeakerphoneOn: false,
+      stayAwake: false,
+      usageType: OhosUsageType.game,
+    ),
+    android: AudioContextAndroid(
+      isSpeakerphoneOn: false,
+      stayAwake: false,
+      contentType: AndroidContentType.sonification,
+      usageType: AndroidUsageType.game,
+      audioFocus: AndroidAudioFocus.none,
+    ),
+  );
+
+  bool get _isOhos =>
+      !kIsWeb && defaultTargetPlatform.toString() == 'TargetPlatform.ohos';
 
   Future<void> init() async {
-    WidgetsBinding.instance.addObserver(this);
-    AppStore.instance.addListener(_syncMusic);
+    if (!_observerAdded) {
+      WidgetsBinding.instance.addObserver(this);
+      _observerAdded = true;
+    }
+    _attachStoreListener();
+
+    if (!_ready) {
+      await _configureAudioContext(awaitOnNonOhos: true);
+      try {
+        for (var i = 0; i < _poolSize; i++) {
+          final player = AudioPlayer();
+          await player.setReleaseMode(ReleaseMode.stop);
+          _slots.add(_SfxSlot(player));
+        }
+        // Playing works without preload (it only avoids first-play lag), so a
+        // preload failure must never silence the whole app.
+        _ready = true;
+      } catch (error) {
+        debugPrint('SoundService: init failed: $error');
+      }
+      if (_ready && !kIsWeb) unawaited(_preload());
+    }
+    _syncMusic();
+  }
+
+  void _attachStoreListener() {
+    final store = AppStore.instance;
+    if (identical(_observedStore, store)) return;
+    _observedStore?.removeListener(_onStoreChanged);
+    _observedStore = store;
+    store.addListener(_onStoreChanged);
+  }
+
+  Future<void> _configureAudioContext({required bool awaitOnNonOhos}) async {
     try {
-      // Never awaited: the ohos plugin applies the context but never replies
-      // to this call, so awaiting it would hang init forever and leave every
-      // cue silent.
-      unawaited(AudioPlayer.global
-          .setAudioContext(
-        const AudioContext(
-          iOS: AudioContextIOS(
-            category: AVAudioSessionCategory.ambient,
-            options: [AVAudioSessionOptions.mixWithOthers],
-          ),
-          // The ohos default is a music stream that keeps the screen awake and
-          // takes exclusive audio focus, so every new cue cut off the previous
-          // one and the BGM. Game-usage streams are mixed instead.
-          ohos: AudioContextOhos(
-            isSpeakerphoneOn: false,
-            stayAwake: false,
-            usageType: OhosUsageType.game,
-          ),
-          android: AudioContextAndroid(
-            isSpeakerphoneOn: false,
-            stayAwake: false,
-            contentType: AndroidContentType.sonification,
-            usageType: AndroidUsageType.game,
-            audioFocus: AndroidAudioFocus.none,
-          ),
-        ),
-      )
-          .catchError((Object error) {
-        debugPrint('SoundService: audio context unavailable: $error');
-      }));
+      // Never awaited on ohos: the ohos plugin applies the context but omits
+      // result.success(), so awaiting it would hang init forever.
+      final future = AudioPlayer.global.setAudioContext(_audioContext).catchError(
+        (Object error) {
+          debugPrint('SoundService: audio context unavailable: $error');
+        },
+      );
+      if (awaitOnNonOhos && !_isOhos) {
+        await future.timeout(
+          const Duration(milliseconds: 400),
+          onTimeout: () {},
+        );
+      } else {
+        unawaited(future);
+      }
     } catch (error) {
       debugPrint('SoundService: audio context unavailable: $error');
     }
-    try {
-      for (var i = 0; i < _poolSize; i++) {
-        final player = AudioPlayer();
-        await player.setReleaseMode(ReleaseMode.stop);
-        _pool.add(player);
-      }
-      // Playing works without the preload (it only avoids first-play lag), so
-      // a preload failure must never silence the whole app.
-      _ready = true;
-    } catch (error) {
-      debugPrint('SoundService: init failed: $error');
-    }
-    if (_ready && !kIsWeb) unawaited(_preload());
-    _syncMusic();
   }
 
   Future<void> _preload() async {
@@ -137,34 +183,132 @@ class SoundService with WidgetsBindingObserver {
   }
 
   void play(Sfx cue, {double volume = 1.0}) {
-    if (!_ready || !AppStore.instance.soundOn) return;
-    final player = _pool[_next];
-    _next = (_next + 1) % _pool.length;
-    unawaited(_start(player, cue, volume));
+    if (!_ready || !_foreground || !AppStore.instance.soundOn) return;
+    final master = AppStore.instance.volume;
+    final effective = (volume * master).clamp(0.0, 1.0).toDouble();
+    if (effective <= 0.0) return;
+
+    final slot = _pickSlot(cue);
+    if (slot == null) return;
+
+    slot.busy = true;
+    slot.baseVolume = volume;
+    slot.lastUsedTick = ++_tick;
+    unawaited(_playOnSlot(slot, cue, effective));
   }
 
-  Future<void> _start(AudioPlayer player, Sfx cue, double volume) async {
+  _SfxSlot? _pickSlot(Sfx cue) {
+    _SfxSlot? idleSame;
+    _SfxSlot? idleEmpty;
+    _SfxSlot? idleLru;
+    _SfxSlot? playingSameLru;
+    _SfxSlot? playingLru;
+
+    for (final slot in _slots) {
+      if (slot.busy) continue;
+      final isPlaying = slot.player.state == PlayerState.playing;
+      if (!isPlaying) {
+        if (slot.loadedCue == cue &&
+            (idleSame == null || slot.lastUsedTick < idleSame.lastUsedTick)) {
+          idleSame = slot;
+        }
+        if (slot.loadedCue == null && idleEmpty == null) {
+          idleEmpty = slot;
+        }
+        if (idleLru == null || slot.lastUsedTick < idleLru.lastUsedTick) {
+          idleLru = slot;
+        }
+      } else {
+        if (slot.loadedCue == cue &&
+            (playingSameLru == null ||
+                slot.lastUsedTick < playingSameLru.lastUsedTick)) {
+          playingSameLru = slot;
+        }
+        if (playingLru == null || slot.lastUsedTick < playingLru.lastUsedTick) {
+          playingLru = slot;
+        }
+      }
+    }
+
+    return idleSame ?? idleEmpty ?? idleLru ?? playingSameLru ?? playingLru;
+  }
+
+  Future<void> _playOnSlot(_SfxSlot slot, Sfx cue, double initialVolume) async {
     try {
-      await player.play(AssetSource(cue.asset),
-          volume: volume * AppStore.instance.volume);
+      final reusingCue = slot.loadedCue == cue;
+      if (!reusingCue) {
+        if (slot.loadedCue != null &&
+            slot.player.state == PlayerState.playing) {
+          await slot.player.stop();
+        }
+        await slot.player.setSource(AssetSource(cue.asset));
+        slot.loadedCue = cue;
+        // setSource() on ohos resets the native AVPlayer, so setVolume must
+        // always run AFTER setSource completes.
+        slot.appliedVolume = -1.0;
+      } else {
+        if (slot.player.state == PlayerState.playing) {
+          await slot.player.stop();
+        }
+        await slot.player.seek(Duration.zero);
+      }
+
+      // Re-read the latest master volume in case it changed while preparing.
+      final store = AppStore.instance;
+      if (!store.soundOn || !_foreground) return;
+      final latestVolume =
+          (slot.baseVolume * store.volume).clamp(0.0, 1.0).toDouble();
+      if (latestVolume <= 0.0) return;
+
+      if ((slot.appliedVolume - latestVolume).abs() > 1e-4) {
+        await slot.player.setVolume(latestVolume);
+        slot.appliedVolume = latestVolume;
+      }
+      await slot.player.resume();
     } catch (error) {
       debugPrint('SoundService: failed to play ${cue.name}: $error');
-      await _replace(player);
+      await _replaceSlot(slot);
+    } finally {
+      slot.busy = false;
     }
   }
 
   /// A player stuck in a bad native state would stay silent forever; swap it
   /// for a fresh one.
-  Future<void> _replace(AudioPlayer broken) async {
-    final index = _pool.indexOf(broken);
-    if (index < 0) return;
+  Future<void> _replaceSlot(_SfxSlot slot) async {
+    final broken = slot.player;
+    slot.loadedCue = null;
+    slot.appliedVolume = -1.0;
     try {
       final fresh = AudioPlayer();
       await fresh.setReleaseMode(ReleaseMode.stop);
-      _pool[index] = fresh;
+      slot.player = fresh;
       unawaited(broken.dispose());
     } catch (error) {
       debugPrint('SoundService: could not replace player: $error');
+    }
+  }
+
+  void _onStoreChanged() {
+    _syncSfxVoices();
+    _syncMusic();
+  }
+
+  void _syncSfxVoices() {
+    if (!_ready) return;
+    final store = AppStore.instance;
+    final audible = _foreground && store.soundOn && store.volume > 0.0;
+    for (final slot in _slots) {
+      if (slot.busy || slot.player.state != PlayerState.playing) continue;
+      if (!audible) {
+        unawaited(slot.player.stop().catchError((_) {}));
+      } else {
+        final next = (slot.baseVolume * store.volume).clamp(0.0, 1.0).toDouble();
+        if ((slot.appliedVolume - next).abs() > 1e-4) {
+          slot.appliedVolume = next;
+          unawaited(slot.player.setVolume(next).catchError((_) {}));
+        }
+      }
     }
   }
 
@@ -177,43 +321,97 @@ class SoundService with WidgetsBindingObserver {
 
   void _syncMusic() {
     if (!_ready) return;
-    if (_musicPlaying) unawaited(_applyMusicVolume());
-    final want = AppStore.instance.musicOn && _foreground && !_musicSuppressed;
-    if (want == _musicPlaying) return;
-    _musicPlaying = want;
-    unawaited(want ? _startMusic() : _stopMusic());
-  }
-
-  Future<void> _startMusic() async {
-    try {
-      final music = _music ??= AudioPlayer();
-      await music.setReleaseMode(ReleaseMode.loop);
-      await music.play(AssetSource('audio/bgm.wav'),
-          volume: _musicVolume * AppStore.instance.volume);
-    } catch (error) {
-      debugPrint('SoundService: music failed: $error');
+    _musicDirty = true;
+    if (!_musicSyncing) {
+      unawaited(_runMusicSync());
     }
   }
 
-  Future<void> _applyMusicVolume() async {
+  Future<void> _runMusicSync() async {
+    if (_musicSyncing) return;
+    _musicSyncing = true;
     try {
-      await _music?.setVolume(_musicVolume * AppStore.instance.volume);
-    } catch (error) {
-      debugPrint('SoundService: music volume failed: $error');
-    }
-  }
+      while (_musicDirty) {
+        _musicDirty = false;
+        final store = AppStore.instance;
+        final targetVol = (_musicVolume * store.volume).clamp(0.0, 1.0).toDouble();
+        final want = _ready &&
+            store.musicOn &&
+            _foreground &&
+            !_musicSuppressed &&
+            targetVol > 0.0;
+        if (!want) {
+          if (_musicPlaying) {
+            try {
+              await _music?.pause();
+            } catch (error) {
+              debugPrint('SoundService: music pause failed: $error');
+            }
+            _musicPlaying = false;
+          }
+          continue;
+        }
 
-  Future<void> _stopMusic() async {
-    try {
-      await _music?.pause();
-    } catch (error) {
-      debugPrint('SoundService: music pause failed: $error');
+        try {
+          final music = _music ??= AudioPlayer();
+          if (!_musicPrepared) {
+            await music.setReleaseMode(ReleaseMode.loop);
+            await music.setSource(AssetSource('audio/bgm.wav'));
+            _musicPrepared = true;
+          }
+          await music.setVolume(targetVol);
+          if (!_musicPlaying) {
+            await music.resume();
+            _musicPlaying = true;
+          }
+        } catch (error) {
+          debugPrint('SoundService: music failed: $error');
+          _musicPlaying = false;
+          _musicPrepared = false;
+          final broken = _music;
+          _music = null;
+          if (broken != null) unawaited(broken.dispose());
+        }
+      }
+    } finally {
+      _musicSyncing = false;
     }
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    _foreground = state == AppLifecycleState.resumed;
+    final nextForeground = state == AppLifecycleState.resumed;
+    if (nextForeground == _foreground) return;
+    _foreground = nextForeground;
+    if (_foreground && !_isOhos) {
+      unawaited(_configureAudioContext(awaitOnNonOhos: false));
+    }
+    _syncSfxVoices();
     _syncMusic();
+  }
+
+  @visibleForTesting
+  Future<void> resetForTest() async {
+    _observedStore?.removeListener(_onStoreChanged);
+    _observedStore = null;
+    _ready = false;
+    _foreground = true;
+    _musicSuppressed = false;
+    _musicPlaying = false;
+    _musicPrepared = false;
+    _musicDirty = false;
+    for (final slot in _slots) {
+      try {
+        await slot.player.dispose();
+      } catch (_) {}
+    }
+    _slots.clear();
+    final music = _music;
+    _music = null;
+    if (music != null) {
+      try {
+        await music.dispose();
+      } catch (_) {}
+    }
   }
 }

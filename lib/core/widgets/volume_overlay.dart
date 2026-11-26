@@ -8,8 +8,7 @@ import '../audio/volume_keys.dart';
 import '../storage/app_store.dart';
 import '../theme/palette.dart';
 
-/// Draws the cartoon volume panel over the whole app whenever the volume keys
-/// are pressed.
+/// Draws the cartoon volume panel over the whole app whenever volume changes.
 class VolumeOverlay extends StatefulWidget {
   const VolumeOverlay({super.key, required this.child});
 
@@ -29,19 +28,28 @@ class _VolumeOverlayState extends State<VolumeOverlay>
     reverseDuration: const Duration(milliseconds: 200),
   );
   Timer? _hide;
+  int _lastPopCounter = 0;
 
   @override
   void initState() {
     super.initState();
-    VolumeKeys.instance.changes.addListener(_show);
+    _lastPopCounter = VolumeKeys.instance.changes.value;
+    VolumeKeys.instance.changes.addListener(_onVolumeSignal);
   }
 
   @override
   void dispose() {
-    VolumeKeys.instance.changes.removeListener(_show);
+    VolumeKeys.instance.changes.removeListener(_onVolumeSignal);
     _hide?.cancel();
     _pop.dispose();
     super.dispose();
+  }
+
+  void _onVolumeSignal() {
+    final current = VolumeKeys.instance.changes.value;
+    if (current == _lastPopCounter) return;
+    _lastPopCounter = current;
+    _show();
   }
 
   void _show() {
@@ -64,7 +72,9 @@ class _VolumeOverlayState extends State<VolumeOverlay>
           right: math.max(pad.right, 0) + 12,
           child: IgnorePointer(
             child: AnimatedBuilder(
-              animation: Listenable.merge([_pop, AppStore.instance]),
+              animation: Listenable.merge(
+                [_pop, AppStore.instance, VolumeKeys.instance],
+              ),
               builder: (context, _) {
                 if (_pop.isDismissed) return const SizedBox.shrink();
                 final t = Curves.easeOutBack.transform(_pop.value);
@@ -75,7 +85,10 @@ class _VolumeOverlayState extends State<VolumeOverlay>
                     child: Transform.scale(
                       scale: 0.7 + 0.3 * t,
                       alignment: Alignment.topRight,
-                      child: _VolumePanel(volume: AppStore.instance.volume),
+                      child: _VolumePanel(
+                        volume: VolumeKeys.instance.displayVolume,
+                        switchedOff: VolumeKeys.instance.isAudioSwitchedOff,
+                      ),
                     ),
                   ),
                 );
@@ -89,15 +102,16 @@ class _VolumeOverlayState extends State<VolumeOverlay>
 }
 
 class _VolumePanel extends StatelessWidget {
-  const _VolumePanel({required this.volume});
+  const _VolumePanel({required this.volume, required this.switchedOff});
 
   final double volume;
+  final bool switchedOff;
 
   static const _notches = 10;
 
   @override
   Widget build(BuildContext context) {
-    final level = (volume * _notches).round();
+    final level = switchedOff ? 0 : (volume * _notches).round().clamp(0, _notches);
     final candy = level >= 8
         ? Candy.cherry
         : level >= 4
@@ -129,11 +143,17 @@ class _VolumePanel extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             SizedBox(
-              width: 30,
-              child: Text(
-                '${level * 10}',
-                textAlign: TextAlign.center,
-                style: FunText.title(size: 16, color: Palette.ink),
+              width: 34,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  switchedOff ? '已关' : '${level * 10}',
+                  textAlign: TextAlign.center,
+                  style: FunText.title(
+                    size: 16,
+                    color: switchedOff ? Candy.cherry.shade : Palette.ink,
+                  ),
+                ),
               ),
             ),
           ],

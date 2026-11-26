@@ -1,16 +1,16 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 
 import '../storage/app_store.dart';
 import 'sound_service.dart';
 
-/// Hardware volume keys, taken over from the system on ohos so the app can
-/// show its own volume panel. The native side consumes the key presses while
-/// the app is in the foreground; every press adjusts the app volume.
+/// Bridges OS volume changes (on HarmonyOS via `AVVolumePanel` +
+/// `AudioVolumeManager`) and in-app volume adjustments to [VolumeOverlay].
 ///
-/// Other platforms keep the system behaviour: the channel does not exist and
-/// the app volume is only changed from within the app.
-class VolumeKeys {
+/// Hardware volume keys always drive the real OS media stream rather than being
+/// swallowed, preventing dual-volume deadlocks where the overlay shows 100%
+/// while OS media volume is 0.
+class VolumeKeys extends ChangeNotifier {
   VolumeKeys._();
 
   static final VolumeKeys instance = VolumeKeys._();
@@ -24,26 +24,83 @@ class VolumeKeys {
   /// already at an end stop.
   final ValueNotifier<int> changes = ValueNotifier(0);
 
+  double? _systemVolume;
+
+  /// Latest normalized OS media volume (0–1) reported by the native side, or
+  /// `null` on platforms where the OS controls volume directly.
+  double? get systemVolume => _systemVolume;
+
+  /// True when both SFX and BGM are switched off in the parent center.
+  bool get isAudioSwitchedOff =>
+      !AppStore.instance.soundOn && !AppStore.instance.musicOn;
+
+  /// Effective normalized level (0–1) shown in [VolumeOverlay].
+  double get displayVolume => isAudioSwitchedOff
+      ? 0.0
+      : ((_systemVolume ?? 1.0) * AppStore.instance.volume).clamp(0.0, 1.0);
+
+  bool get _isForeground {
+    final state = WidgetsBinding.instance.lifecycleState;
+    return state == null || state == AppLifecycleState.resumed;
+  }
+
   void install() {
     _channel.setMethodCallHandler((call) async {
       if (call.method == 'press') {
         nudge(call.arguments == 'up' ? step : -step);
+      } else if (call.method == 'systemVolume') {
+        _handleSystemVolume(call.arguments);
       }
       return null;
     });
-    _channel.invokeMethod<bool>('enable').catchError((Object error) {
+    _channel.invokeMethod<Object?>('enable').then((initial) {
+      if (initial is num && initial.isFinite) {
+        _systemVolume = initial.toDouble().clamp(0.0, 1.0);
+        notifyListeners();
+      }
+    }).catchError((Object error) {
       // No native side (iOS, Android, tests): the system keys keep working.
-      debugPrint('VolumeKeys: not taking over the keys: $error');
-      return false;
+      debugPrint('VolumeKeys: not observing system volume: $error');
     });
+  }
+
+  void _handleSystemVolume(Object? arguments) {
+    if (arguments is! Map) return;
+    final raw = arguments['volume'];
+    if (raw is! num || !raw.isFinite) return;
+    final nextSys = raw.toDouble().clamp(0.0, 1.0);
+    final prevSys = _systemVolume;
+    final showUi = arguments['showUi'] != false;
+
+    // Raising hardware volume recovers sound if in-app volume was left at 0.
+    final store = AppStore.instance;
+    if (prevSys != null && nextSys > prevSys + 1e-4 && store.volume <= 0.0) {
+      store.volume = 1.0;
+    }
+
+    _systemVolume = nextSys;
+    notifyListeners();
+    if (showUi && _isForeground) {
+      changes.value++;
+      if (displayVolume > 0 && store.soundOn) {
+        SoundService.instance.play(Sfx.tap, volume: 0.8);
+      }
+    }
   }
 
   /// Moves the app volume by [delta], snapped to the panel's notches.
   void nudge(double delta) {
     final store = AppStore.instance;
-    final next = ((store.volume + delta) / step).round() * step;
-    store.volume = next.clamp(0.0, 1.0);
+    final nextSteps = ((store.volume + delta) / step).round().clamp(0, 10);
+    store.volume = nextSteps / 10.0;
     changes.value++;
-    SoundService.instance.play(Sfx.tap, volume: 0.8);
+    if (store.volume > 0 && store.soundOn) {
+      SoundService.instance.play(Sfx.tap, volume: 0.8);
+    }
+  }
+
+  @visibleForTesting
+  void resetForTest() {
+    _systemVolume = null;
   }
 }

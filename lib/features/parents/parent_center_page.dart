@@ -32,17 +32,25 @@ class ParentCenterPage extends StatelessWidget {
                 _Section(
                   title: '声音与震动',
                   children: [
+                    _VolumeControlRow(store: store),
+                    const SizedBox(height: 6),
                     _ToggleRow(
                       icon: Icons.volume_up_rounded,
                       label: '游戏音效',
                       value: store.soundOn,
-                      onChanged: (v) => store.soundOn = v,
+                      onChanged: (v) {
+                        if (v && store.volume <= 0) store.volume = 0.8;
+                        store.soundOn = v;
+                      },
                     ),
                     _ToggleRow(
                       icon: Icons.music_note_rounded,
                       label: '背景音乐',
                       value: store.musicOn,
-                      onChanged: (v) => store.musicOn = v,
+                      onChanged: (v) {
+                        if (v && store.volume <= 0) store.volume = 0.8;
+                        store.musicOn = v;
+                      },
                     ),
                     _ToggleRow(
                       icon: Icons.vibration_rounded,
@@ -273,6 +281,167 @@ class _Section extends StatelessWidget {
             const SizedBox(height: 10),
             ...children,
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _VolumeControlRow extends StatelessWidget {
+  const _VolumeControlRow({required this.store});
+
+  final AppStore store;
+
+  static const _notches = 10;
+
+  void _setLevel(int level) {
+    final clamped = level.clamp(0, _notches);
+    final next = clamped / _notches;
+    if ((next - store.volume).abs() < 1e-6) return;
+    store.volume = next;
+    if (next > 0 && store.soundOn) Fx.tap();
+  }
+
+  void _scrub(Offset localPos, double width) {
+    if (width <= 0) return;
+    final ratio = (localPos.dx / width).clamp(0.0, 1.0);
+    final level = (ratio * _notches).round().clamp(0, _notches);
+    _setLevel(level);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final level = (store.volume * _notches).round().clamp(0, _notches);
+    final candy = level >= 8
+        ? Candy.cherry
+        : level >= 4
+            ? Candy.sun
+            : Candy.mint;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(
+                level == 0 ? Icons.volume_off_rounded : Icons.tune_rounded,
+                color: Palette.ink,
+              ),
+              const SizedBox(width: 10),
+              Expanded(child: Text('应用音量', style: FunText.body())),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                decoration: BoxDecoration(
+                  color: level == 0
+                      ? Candy.cherry.light.withOpacity(0.55)
+                      : candy.light.withOpacity(0.55),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Palette.ink, width: 2),
+                ),
+                child: Text(
+                  '${level * 10}%',
+                  style: FunText.title(size: 14),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              _VolumeStepButton(
+                key: const ValueKey('volume-minus'),
+                icon: Icons.remove_rounded,
+                enabled: level > 0,
+                onTap: () => _setLevel(level - 1),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, constraints) => GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTapDown: (d) =>
+                        _scrub(d.localPosition, constraints.maxWidth),
+                    onHorizontalDragUpdate: (d) =>
+                        _scrub(d.localPosition, constraints.maxWidth),
+                    child: SizedBox(
+                      height: 36,
+                      child: Row(
+                        children: [
+                          for (var i = 0; i < _notches; i++) ...[
+                            if (i > 0) const SizedBox(width: 4),
+                            Expanded(
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 140),
+                                height: 22,
+                                decoration: BoxDecoration(
+                                  color: i < level
+                                      ? candy.face
+                                      : const Color(0xFFE9E1D2),
+                                  borderRadius: BorderRadius.circular(5),
+                                  border: Border.all(
+                                    color: i < level
+                                        ? Palette.ink
+                                        : const Color(0xFFCFC5B1),
+                                    width: 2,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              _VolumeStepButton(
+                key: const ValueKey('volume-plus'),
+                icon: Icons.add_rounded,
+                enabled: level < _notches,
+                onTap: () => _setLevel(level + 1),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _VolumeStepButton extends StatelessWidget {
+  const _VolumeStepButton({
+    super.key,
+    required this.icon,
+    required this.enabled,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final bool enabled;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Pressable(
+      sound: false,
+      onTap: enabled ? onTap : null,
+      child: Opacity(
+        opacity: enabled ? 1.0 : 0.45,
+        child: Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: Palette.ink, width: 2.5),
+            boxShadow: const [
+              BoxShadow(color: Palette.ink, offset: Offset(0, 3)),
+            ],
+          ),
+          child: Icon(icon, color: Palette.ink, size: 22),
         ),
       ),
     );
