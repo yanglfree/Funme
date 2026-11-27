@@ -4,11 +4,13 @@ import 'package:flutter/services.dart';
 import 'app/funme_app.dart';
 import 'core/audio/sound_service.dart';
 import 'core/audio/volume_keys.dart';
+import 'core/layout/orientation_policy.dart';
 import 'core/storage/app_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await AppStore.load();
+  OrientationPolicy.instance.install();
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
