@@ -338,6 +338,19 @@ class _PusherPageState extends State<PusherPage>
         ],
         onRecords: _openRecords,
         onRestart: _openSetup,
+        onConfirmRestart: () async {
+          _dialog = true;
+          _ticker.stop();
+          _roundWatch.stop();
+          final shouldRestart = await showRestartGameDialog(context);
+          if (!mounted) return false;
+          _dialog = false;
+          if (!shouldRestart) {
+            if (_running && !_paused) _roundWatch.start();
+            _resume();
+          }
+          return shouldRestart;
+        },
         particles: _particles,
         isGameActive: () => _running && !_finishing,
         onConfirmExit: () async {

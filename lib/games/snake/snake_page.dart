@@ -93,7 +93,8 @@ class _SnakePageState extends State<SnakePage>
   }
 
   Future<void> _openSetup() async {
-    if (_phase == _Phase.playing) _pause();
+    final wasPlaying = _phase == _Phase.playing;
+    if (wasPlaying) _pause();
     final raw = AppStore.instance.setup(GameCatalog.snake.id) ?? const {};
     final values = await showSetupSheet(
       context,
@@ -116,6 +117,10 @@ class _SnakePageState extends State<SnakePage>
       ],
     );
     if (!mounted) return;
+    if (values == null && _phase != _Phase.idle && _phase != _Phase.over) {
+      if (wasPlaying) _start();
+      return;
+    }
     final v = values ?? {for (final e in raw.entries) e.key: '${e.value}'};
     if (values != null) {
       AppStore.instance.saveSetup(GameCatalog.snake.id, values);
@@ -301,6 +306,16 @@ class _SnakePageState extends State<SnakePage>
         rules: GameCatalog.snake.rules,
         onRecords: _openRecords,
         onRestart: _openSetup,
+        onConfirmRestart: () async {
+          final wasPlaying = _phase == _Phase.playing;
+          if (wasPlaying) _pause();
+          final shouldRestart = await showRestartGameDialog(context);
+          if (!mounted) return false;
+          if (!shouldRestart && wasPlaying && _phase == _Phase.paused) {
+            _start();
+          }
+          return shouldRestart;
+        },
         particles: _particles,
         isGameActive: () =>
             _phase == _Phase.playing ||

@@ -8,6 +8,7 @@ import '../game/party.dart';
 import '../layout/side_panel_scope.dart';
 import '../storage/app_store.dart';
 import '../theme/palette.dart';
+import 'exit_dialog.dart';
 import 'game_scaffold.dart';
 import 'particles.dart';
 import 'result_overlay.dart';
@@ -124,6 +125,17 @@ class _PartyGameFrameState<S, M> extends State<PartyGameFrame<S, M>> {
     }
   }
 
+  Future<bool> _confirmRestart() async {
+    final wasRunning = _roundWatch.isRunning;
+    if (wasRunning) _roundWatch.stop();
+    final shouldRestart = await showRestartGameDialog(context);
+    if (!mounted) return false;
+    if (!shouldRestart && wasRunning && _c.started && _c.outcome == null) {
+      _roundWatch.start();
+    }
+    return shouldRestart;
+  }
+
   void _onChange() {
     final outcome = _c.outcome;
     if (outcome == null) {
@@ -215,6 +227,7 @@ class _PartyGameFrameState<S, M> extends State<PartyGameFrame<S, M>> {
       rules: widget.info.rules,
       onRecords: _openRecords,
       onRestart: _openSetup,
+      onConfirmRestart: _confirmRestart,
       particles: widget.particles,
       isGameActive: () => _c.started && _c.outcome == null,
       onExit: () {

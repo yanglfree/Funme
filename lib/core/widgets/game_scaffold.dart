@@ -30,6 +30,7 @@ class GameScaffold extends StatefulWidget {
     this.hills = false,
     this.isGameActive,
     this.onConfirmExit,
+    this.onConfirmRestart,
     this.onExit,
   });
 
@@ -46,6 +47,7 @@ class GameScaffold extends StatefulWidget {
   final bool hills;
   final bool Function()? isGameActive;
   final Future<bool> Function()? onConfirmExit;
+  final Future<bool> Function()? onConfirmRestart;
   final FutureOr<void> Function()? onExit;
 
   @override
@@ -54,6 +56,32 @@ class GameScaffold extends StatefulWidget {
 
 class _GameScaffoldState extends State<GameScaffold> {
   bool _isExiting = false;
+  bool _isRestarting = false;
+
+  Future<void> _handleRestart(BuildContext context) async {
+    final restart = widget.onRestart;
+    if (restart == null || _isRestarting || _isExiting) return;
+    final active = widget.isGameActive?.call() ?? true;
+    if (active) {
+      _isRestarting = true;
+      try {
+        final confirm = widget.onConfirmRestart != null
+            ? widget.onConfirmRestart!()
+            : showRestartGameDialog(context);
+        final shouldRestart = await confirm;
+        if (!context.mounted) return;
+        if (shouldRestart) {
+          restart();
+        }
+      } finally {
+        if (mounted) {
+          _isRestarting = false;
+        }
+      }
+    } else {
+      restart();
+    }
+  }
 
   Future<void> _handleBack(BuildContext context) async {
     if (_isExiting) return;
@@ -131,7 +159,9 @@ class _GameScaffoldState extends State<GameScaffold> {
                               title: widget.title,
                               rules: widget.rules,
                               onRecords: widget.onRecords,
-                              onRestart: widget.onRestart,
+                              onRestart: widget.onRestart == null
+                                  ? null
+                                  : () => _handleRestart(context),
                               actions: widget.actions,
                             ),
                           ),
@@ -170,7 +200,9 @@ class _GameScaffoldState extends State<GameScaffold> {
                   title: widget.title,
                   rules: widget.rules,
                   onRecords: widget.onRecords,
-                  onRestart: widget.onRestart,
+                  onRestart: widget.onRestart == null
+                      ? null
+                      : () => _handleRestart(context),
                   actions: widget.actions,
                   onBack: () => _handleBack(context),
                 ),

@@ -83,6 +83,57 @@ void main() {
     });
   });
 
+  group('GameScaffold restart confirmation', () {
+    testWidgets('shows confirmation dialog when active and honors cancel/confirm',
+        (tester) async {
+      var restartCount = 0;
+      var active = true;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: GameScaffold(
+            title: '测试游戏',
+            isGameActive: () => active,
+            onRestart: () => restartCount++,
+            body: const SizedBox(),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      // Tap refresh while active -> dialog opens, restart not triggered yet.
+      await tester.tap(find.byIcon(Icons.refresh_rounded));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('要重新开始吗？'), findsOneWidget);
+      expect(restartCount, 0);
+
+      // Cancel keeps current game.
+      await tester.tap(find.text('继续玩'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('要重新开始吗？'), findsNothing);
+      expect(restartCount, 0);
+
+      // Confirm triggers restart once.
+      await tester.tap(find.byIcon(Icons.refresh_rounded));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.text('重新开始'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(restartCount, 1);
+
+      // When inactive, restart runs directly without dialog.
+      active = false;
+      await tester.tap(find.byIcon(Icons.refresh_rounded));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('要重新开始吗？'), findsNothing);
+      expect(restartCount, 2);
+    });
+  });
+
   group('Session save & restore', () {
     test('GomokuController saves and restores game state', () {
       final c1 = GomokuController();

@@ -10,6 +10,7 @@ import '../../core/storage/app_store.dart';
 import '../../core/theme/palette.dart';
 import '../../core/widgets/candy_button.dart';
 import '../../core/widgets/candy_panel.dart';
+import '../../core/widgets/exit_dialog.dart';
 import '../../core/widgets/game_scaffold.dart';
 import '../../core/widgets/particles.dart';
 import '../../core/widgets/result_overlay.dart';
@@ -156,6 +157,7 @@ class _SudokuPageState extends State<SudokuPage> {
       ],
     );
     if (!mounted) return;
+    if (values == null && !_loading && !_done) return;
     final v = values ?? {for (final e in raw.entries) e.key: '${e.value}'};
     if (values != null) {
       AppStore.instance.saveSetup(GameCatalog.sudoku.id, values);
@@ -306,6 +308,20 @@ class _SudokuPageState extends State<SudokuPage> {
     _focus.requestFocus();
   }
 
+  Future<bool> _confirmRestart() async {
+    final wasRunning = !_done && !_loading;
+    _timer?.cancel();
+    final shouldRestart = await showRestartGameDialog(context);
+    if (!mounted) return false;
+    if (!shouldRestart && wasRunning && !_done && !_loading) {
+      _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (mounted && !_done) setState(() => _seconds++);
+      });
+      _focus.requestFocus();
+    }
+    return shouldRestart;
+  }
+
   Future<void> _finish() async {
     await Future<void>.delayed(const Duration(milliseconds: 600));
     if (!mounted) return;
@@ -394,6 +410,7 @@ class _SudokuPageState extends State<SudokuPage> {
         rules: GameCatalog.sudoku.rules,
         onRecords: _openRecords,
         onRestart: _openSetup,
+        onConfirmRestart: _confirmRestart,
         particles: _particles,
         isGameActive: () => !_loading && !_done,
         onExit: _saveSession,

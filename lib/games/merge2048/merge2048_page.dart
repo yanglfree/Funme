@@ -7,6 +7,7 @@ import '../../core/storage/app_store.dart';
 import '../../core/theme/palette.dart';
 import '../../core/widgets/candy_button.dart';
 import '../../core/widgets/candy_panel.dart';
+import '../../core/widgets/exit_dialog.dart';
 import '../../core/widgets/game_scaffold.dart';
 import '../../core/widgets/outlined_text.dart';
 import '../../core/widgets/particles.dart';
@@ -115,6 +116,7 @@ class _Merge2048PageState extends State<Merge2048Page> {
       ],
     );
     if (!mounted) return;
+    if (values == null && !_finishing && _game.tiles.isNotEmpty) return;
     final v = values ?? {for (final e in raw.entries) e.key: '${e.value}'};
     if (values != null) {
       AppStore.instance.saveSetup(GameCatalog.merge2048.id, values);
@@ -190,6 +192,18 @@ class _Merge2048PageState extends State<Merge2048Page> {
     if (!mounted) return;
     if (wasRunning && !_finishing) _roundWatch.start();
     _focus.requestFocus();
+  }
+
+  Future<bool> _confirmRestart() async {
+    final wasRunning = _roundWatch.isRunning;
+    if (wasRunning) _roundWatch.stop();
+    final shouldRestart = await showRestartGameDialog(context);
+    if (!mounted) return false;
+    if (!shouldRestart && wasRunning && !_finishing) {
+      _roundWatch.start();
+      _focus.requestFocus();
+    }
+    return shouldRestart;
   }
 
   Future<void> _finish({required bool win}) async {
@@ -275,6 +289,7 @@ class _Merge2048PageState extends State<Merge2048Page> {
         rules: GameCatalog.merge2048.rules,
         onRecords: _openRecords,
         onRestart: _openSetup,
+        onConfirmRestart: _confirmRestart,
         particles: _particles,
         isGameActive: () => !_finishing && _game.tiles.isNotEmpty,
         onExit: _saveSession,

@@ -11,6 +11,7 @@ import '../game/game_info.dart';
 import '../storage/app_store.dart';
 import '../theme/palette.dart';
 import 'candy_button.dart';
+import 'exit_dialog.dart';
 import 'game_scaffold.dart';
 import 'particles.dart';
 import 'result_overlay.dart';
@@ -138,6 +139,17 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
     if (wasRunning && _c.started && _c.outcome == null) {
       _roundWatch.start();
     }
+  }
+
+  Future<bool> _confirmRestart() async {
+    final wasRunning = _roundWatch.isRunning;
+    if (wasRunning) _roundWatch.stop();
+    final shouldRestart = await showRestartGameDialog(context);
+    if (!mounted) return false;
+    if (!shouldRestart && wasRunning && _c.started && _c.outcome == null) {
+      _roundWatch.start();
+    }
+    return shouldRestart;
   }
 
   void _onChange() {
@@ -283,6 +295,7 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
       rules: widget.info.rules,
       onRecords: _openRecords,
       onRestart: _openSetup,
+      onConfirmRestart: _confirmRestart,
       particles: widget.particles,
       isGameActive: () => _c.started && _c.outcome == null,
       onExit: () {

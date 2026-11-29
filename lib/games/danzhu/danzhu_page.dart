@@ -1179,6 +1179,24 @@ class _DanzhuPageState extends State<DanzhuPage>
       ],
       onRecords: _openRecords,
       onRestart: _resetSession,
+      onConfirmRestart: () async {
+        _dialog = true;
+        _ticker.stop();
+        _roundWatch.stop();
+        _payoutTimer?.cancel();
+        _payoutTimer = null;
+        _audio.suspend();
+        final shouldRestart = await showRestartGameDialog(context);
+        if (!mounted) return false;
+        _dialog = false;
+        if (!shouldRestart) {
+          _roundWatch.start();
+          _audio.resume();
+          _syncTicker();
+          if (phase == RoundPhase.payout) _startPayoutTimer();
+        }
+        return shouldRestart;
+      },
       isGameActive: () =>
           !_finishing &&
           (_roundsPlayed > 0 || stake > 0 || phase != RoundPhase.inserting),

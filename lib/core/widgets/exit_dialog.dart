@@ -11,13 +11,52 @@ Future<bool> showExitGameDialog(BuildContext context) async {
   final result = await showDialog<bool>(
     context: context,
     barrierDismissible: true,
-    builder: (context) => const _ExitGameDialog(),
+    builder: (context) => const _ConfirmGameDialog(
+      title: '要退出游戏吗？',
+      message: '别担心，你的游戏进度已自动保存～\n下次进入时可以继续玩哦！',
+      confirmLabel: '退出',
+      confirmCandy: Candy.slate,
+      confirmForeground: Palette.ink,
+      cancelLabel: '继续玩',
+    ),
   );
   return result ?? false;
 }
 
-class _ExitGameDialog extends StatelessWidget {
-  const _ExitGameDialog();
+/// Shows a candy-themed confirmation dialog when the player taps the restart
+/// (refresh) button during an ongoing game, preventing accidental resets.
+Future<bool> showRestartGameDialog(BuildContext context) async {
+  final result = await showDialog<bool>(
+    context: context,
+    barrierDismissible: true,
+    builder: (context) => const _ConfirmGameDialog(
+      title: '要重新开始吗？',
+      message: '当前对局进度将会重置，\n确定要重新开始一局吗？',
+      confirmLabel: '重新开始',
+      confirmCandy: Candy.cherry,
+      confirmForeground: Colors.white,
+      cancelLabel: '继续玩',
+    ),
+  );
+  return result ?? false;
+}
+
+class _ConfirmGameDialog extends StatelessWidget {
+  const _ConfirmGameDialog({
+    required this.title,
+    required this.message,
+    required this.confirmLabel,
+    required this.confirmCandy,
+    required this.confirmForeground,
+    required this.cancelLabel,
+  });
+
+  final String title;
+  final String message;
+  final String confirmLabel;
+  final Candy confirmCandy;
+  final Color confirmForeground;
+  final String cancelLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -35,14 +74,15 @@ class _ExitGameDialog extends StatelessWidget {
               const Mascot(mood: MascotMood.think, size: 68),
               const SizedBox(height: 12),
               Text(
-                '要退出游戏吗？',
+                title,
                 style: FunText.title(size: 24, color: Palette.ink),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 8),
               Text(
-                '别担心，你的游戏进度已自动保存～\n下次进入时可以继续玩哦！',
-                style: FunText.body(size: 15, color: Palette.ink.withOpacity(0.75)),
+                message,
+                style:
+                    FunText.body(size: 15, color: Palette.ink.withOpacity(0.75)),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 20),
@@ -50,16 +90,19 @@ class _ExitGameDialog extends StatelessWidget {
                 children: [
                   Expanded(
                     child: CandyButton(
-                      label: '退出',
-                      candy: Candy.slate,
+                      label: confirmLabel,
+                      candy: confirmCandy,
+                      foreground: confirmForeground,
+                      fontSize: 18,
                       onTap: () => Navigator.of(context).pop(true),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: CandyButton(
-                      label: '继续玩',
+                      label: cancelLabel,
                       candy: Candy.mint,
+                      fontSize: 18,
                       onTap: () => Navigator.of(context).pop(false),
                     ),
                   ),
