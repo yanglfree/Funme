@@ -15,6 +15,7 @@ import '../../core/widgets/particles.dart';
 import '../../core/widgets/result_overlay.dart';
 import '../../core/widgets/setup_sheet.dart';
 import '../../core/widgets/sky_background.dart';
+import '../../features/records/game_records_page.dart';
 import '../catalog.dart';
 import 'sudoku_rules.dart';
 
@@ -292,17 +293,43 @@ class _SudokuPageState extends State<SudokuPage> {
     _finish();
   }
 
+  Future<void> _openRecords() async {
+    final wasRunning = !_done && !_loading;
+    _timer?.cancel();
+    await openGameRecords(context, GameCatalog.sudoku);
+    if (!mounted) return;
+    if (wasRunning && !_done && !_loading) {
+      _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (mounted && !_done) setState(() => _seconds++);
+      });
+    }
+    _focus.requestFocus();
+  }
+
   Future<void> _finish() async {
     await Future<void>.delayed(const Duration(milliseconds: 600));
     if (!mounted) return;
     final stars = Sudoku.starsFor(level: _level, hints: _hints);
-    AppStore.instance.submit(GameCatalog.sudoku.id, stars: stars, win: true);
+    final outcome = AppStore.instance.submit(
+      GameCatalog.sudoku.id,
+      stars: stars,
+      win: true,
+      score: _seconds,
+      lowerIsBetter: true,
+      outcome: RoundOutcome.win,
+      durationSeconds: _seconds,
+      mode: _levelLabel(_level),
+      summary: _hints == 0 ? '无提示通关' : '使用 $_hints 次提示',
+      stats: {'level': _level, 'hints': _hints},
+    );
     final action = await showResultOverlay(
       context,
       kind: ResultKind.win,
       title: '解开啦！',
       message: _hints == 0 ? '一个提示都没用，太厉害了！' : '用了 $_hints 次提示，下次试试不用提示吧',
       stars: stars,
+      newRecord: outcome.newBestScore,
+      bestRank: outcome.bestRank,
       stats: [
         ('用时', _clock(_seconds)),
         ('难度', _levelLabel(_level)),
@@ -365,6 +392,7 @@ class _SudokuPageState extends State<SudokuPage> {
         title: '数独',
         scenery: Scenery.grape,
         rules: GameCatalog.sudoku.rules,
+        onRecords: _openRecords,
         onRestart: _openSetup,
         particles: _particles,
         isGameActive: () => !_loading && !_done,

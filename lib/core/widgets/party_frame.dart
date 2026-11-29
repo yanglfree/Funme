@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../features/records/game_records_page.dart';
 import '../game/game_info.dart';
 import '../game/party.dart';
 import '../layout/side_panel_scope.dart';
@@ -56,6 +57,7 @@ class PartyGameFrame<S, M> extends StatefulWidget {
 
 class _PartyGameFrameState<S, M> extends State<PartyGameFrame<S, M>> {
   bool _resultPending = false;
+  final Stopwatch _roundWatch = Stopwatch();
 
   PartyController<S, M> get _c => widget.controller;
 
@@ -68,14 +70,22 @@ class _PartyGameFrameState<S, M> extends State<PartyGameFrame<S, M>> {
 
   @override
   void dispose() {
+    _roundWatch.stop();
     _c.removeListener(_onChange);
     super.dispose();
+  }
+
+  void _restartRoundTimer() {
+    _roundWatch
+      ..reset()
+      ..start();
   }
 
   Future<void> _checkSessionOrSetup() async {
     if (!mounted) return;
     final saved = AppStore.instance.session(widget.info.id);
     if (saved != null && _c.restoreSession(saved)) {
+      _restartRoundTimer();
       return;
     }
     await _openSetup();
@@ -100,7 +110,18 @@ class _PartyGameFrameState<S, M> extends State<PartyGameFrame<S, M>> {
         };
     AppStore.instance.saveSetup(widget.info.id, values);
     AppStore.instance.clearSession(widget.info.id);
+    _restartRoundTimer();
     _c.start(widget.toSetup(values));
+  }
+
+  Future<void> _openRecords() async {
+    final wasRunning = _roundWatch.isRunning;
+    if (wasRunning) _roundWatch.stop();
+    await openGameRecords(context, widget.info);
+    if (!mounted) return;
+    if (wasRunning && _c.started && _c.outcome == null) {
+      _roundWatch.start();
+    }
   }
 
   void _onChange() {
@@ -124,6 +145,7 @@ class _PartyGameFrameState<S, M> extends State<PartyGameFrame<S, M>> {
   }
 
   Future<void> _showResult(PartyOutcome outcome) async {
+    _roundWatch.stop();
     final seats = widget.seats();
     final humans = _c.setup.humans;
     final winnerHuman = !_c.isAi(outcome.winner);
@@ -131,10 +153,33 @@ class _PartyGameFrameState<S, M> extends State<PartyGameFrame<S, M>> {
     final kind = winnerHuman || !hasAi ? ResultKind.win : ResultKind.lose;
     final stars =
         winnerHuman && hasAi && humans == 1 ? _c.setup.level.stars : 0;
-    if (hasAi) {
-      AppStore.instance.submit(widget.info.id, stars: stars, win: winnerHuman);
-    }
     final name = seats[outcome.winner].name;
+    final resolvedOutcome =
+        kind == ResultKind.win ? RoundOutcome.win : RoundOutcome.lose;
+    final moves = _c.history.length;
+    final elapsed = _roundWatch.elapsed.inSeconds;
+    final submitOutcome = AppStore.instance.submit(
+      widget.info.id,
+      stars: stars,
+      win: resolvedOutcome == RoundOutcome.win,
+      score: resolvedOutcome == RoundOutcome.win && moves > 0 ? moves : null,
+      lowerIsBetter: true,
+      outcome: resolvedOutcome,
+      moves: moves,
+      durationSeconds: elapsed > 0 ? elapsed : null,
+      mode: hasAi
+          ? '${_c.seatCount}人·${_c.setup.level.label}'
+          : '${_c.seatCount}人同屏',
+      summary: outcome.reason.isEmpty
+          ? '$name获胜'
+          : '$name获胜 · ${outcome.reason}',
+      stats: {
+        'seats': _c.seatCount,
+        'humans': humans,
+        'level': _c.setup.level.name,
+        'winner': name,
+      },
+    );
     final title = kind == ResultKind.lose
         ? '差一点点！'
         : (humans == 1 && winnerHuman ? '你赢啦！' : '$name赢啦！');
@@ -148,11 +193,14 @@ class _PartyGameFrameState<S, M> extends State<PartyGameFrame<S, M>> {
       message: message,
       stars: stars,
       showStars: hasAi && humans == 1,
+      newRecord: submitOutcome.newBestScore,
+      bestRank: submitOutcome.bestRank,
     );
     if (!mounted) return;
     switch (action) {
       case ResultAction.again:
       case ResultAction.next:
+        _restartRoundTimer();
         _c.start(_c.setup);
       case ResultAction.home:
         Navigator.of(context).maybePop();
@@ -165,6 +213,7 @@ class _PartyGameFrameState<S, M> extends State<PartyGameFrame<S, M>> {
       title: widget.info.name,
       scenery: widget.scenery,
       rules: widget.info.rules,
+      onRecords: _openRecords,
       onRestart: _openSetup,
       particles: widget.particles,
       isGameActive: () => _c.started && _c.outcome == null,

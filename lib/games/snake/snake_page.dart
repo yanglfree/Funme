@@ -19,6 +19,7 @@ import '../../core/widgets/particles.dart';
 import '../../core/widgets/result_overlay.dart';
 import '../../core/widgets/setup_sheet.dart';
 import '../../core/widgets/sky_background.dart';
+import '../../features/records/game_records_page.dart';
 import '../catalog.dart';
 import 'snake_rules.dart';
 
@@ -40,6 +41,7 @@ class _SnakePageState extends State<SnakePage>
 
   final _particles = ParticleController();
   final _focus = FocusNode();
+  final Stopwatch _roundWatch = Stopwatch();
   late final Ticker _ticker = createTicker(_tick);
   late final AnimationController _countdown = AnimationController(
     vsync: this,
@@ -128,6 +130,7 @@ class _SnakePageState extends State<SnakePage>
 
   void _newGame() {
     _ticker.stop();
+    _roundWatch.reset();
     setState(() {
       _game = SnakeGame(cols: _cols, rows: _rows, wrap: _wrap);
       _prev = List.of(_game.body);
@@ -151,13 +154,24 @@ class _SnakePageState extends State<SnakePage>
 
   void _start() {
     setState(() => _phase = _Phase.playing);
+    _roundWatch.start();
     _last = Duration.zero;
     if (!_ticker.isActive) _ticker.start();
   }
 
   void _pause() {
     _ticker.stop();
+    _roundWatch.stop();
     setState(() => _phase = _Phase.paused);
+  }
+
+  Future<void> _openRecords() async {
+    final wasPlaying = _phase == _Phase.playing;
+    if (wasPlaying) _pause();
+    await openGameRecords(context, GameCatalog.snake);
+    if (!mounted) return;
+    if (wasPlaying && _phase == _Phase.paused) _start();
+    _focus.requestFocus();
   }
 
   void _tick(Duration elapsed) {
@@ -201,6 +215,7 @@ class _SnakePageState extends State<SnakePage>
 
   Future<void> _crash() async {
     _ticker.stop();
+    _roundWatch.stop();
     Fx.play(Sfx.crash, buzz: Buzz.heavy);
     _shake.forward(from: 0);
     setState(() => _phase = _Phase.over);
@@ -208,8 +223,26 @@ class _SnakePageState extends State<SnakePage>
     if (!mounted) return;
     final score = _game.score;
     final stars = SnakeGame.starsFor(score);
-    final outcome = AppStore.instance.submit(GameCatalog.snake.id,
-        stars: stars, win: stars > 0, score: score);
+    final elapsed = _roundWatch.elapsed.inSeconds;
+    final speedLabel = _baseMs >= 240
+        ? '慢速'
+        : (_baseMs <= 160 ? '快速' : '标准');
+    final modeLabel = _wrap ? '穿墙·$speedLabel' : '经典·$speedLabel';
+    final outcome = AppStore.instance.submit(
+      GameCatalog.snake.id,
+      stars: stars,
+      win: stars > 0,
+      score: score,
+      outcome: stars > 0 ? RoundOutcome.win : RoundOutcome.lose,
+      durationSeconds: elapsed > 0 ? elapsed : null,
+      mode: modeLabel,
+      summary: '水果 ${_game.eaten} · 长度 ${_game.body.length}',
+      stats: {
+        'eaten': _game.eaten,
+        'length': _game.body.length,
+        'wrap': _wrap,
+      },
+    );
     final best =
         AppStore.instance.record(GameCatalog.snake.id).bestScore ?? score;
     final action = await showResultOverlay(
@@ -219,6 +252,7 @@ class _SnakePageState extends State<SnakePage>
       message: stars > 0 ? '小蛇吃得饱饱的～' : '再来一次，吃更多水果吧',
       stars: stars,
       newRecord: outcome.newBestScore,
+      bestRank: outcome.bestRank,
       stats: [('分数', '$score'), ('水果', '${_game.eaten}'), ('最高', '$best')],
     );
     if (!mounted) return;
@@ -265,6 +299,7 @@ class _SnakePageState extends State<SnakePage>
         title: '贪吃蛇',
         scenery: Scenery.meadow,
         rules: GameCatalog.snake.rules,
+        onRecords: _openRecords,
         onRestart: _openSetup,
         particles: _particles,
         isGameActive: () =>

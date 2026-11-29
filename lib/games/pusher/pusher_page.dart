@@ -17,6 +17,7 @@ import '../../core/widgets/particles.dart';
 import '../../core/widgets/result_overlay.dart';
 import '../../core/widgets/setup_sheet.dart';
 import '../../core/widgets/sky_background.dart';
+import '../../features/records/game_records_page.dart';
 import '../catalog.dart';
 import 'pusher_rules.dart';
 import 'pusher_painter.dart';
@@ -39,6 +40,7 @@ class _PusherPageState extends State<PusherPage>
   late final Ticker _ticker = createTicker(_tick);
 
   PusherGame _game = PusherGame();
+  final Stopwatch _roundWatch = Stopwatch();
   Duration _last = Duration.zero;
   double _cell = 0;
   double _aim = PusherGame.width / 2;
@@ -121,6 +123,9 @@ class _PusherPageState extends State<PusherPage>
   }
 
   void _newGame() {
+    _roundWatch
+      ..reset()
+      ..start();
     setState(() {
       _game = PusherGame(startCoins: _coins, speed: _speed, mode: _mode);
       _aim = PusherGame.width / 2;
@@ -193,10 +198,26 @@ class _PusherPageState extends State<PusherPage>
     _finishing = true;
     _running = false;
     _ticker.stop();
+    _roundWatch.stop();
     final score = _game.score;
     final stars = PusherGame.starsFor(score);
-    final outcome = AppStore.instance.submit(GameCatalog.pusher.id,
-        stars: stars, win: stars > 0, score: score);
+    final elapsed = _roundWatch.elapsed.inSeconds;
+    final modeLabel = _mode == PusherMode.timed ? '90秒挑战' : '街机模式';
+    final outcome = AppStore.instance.submit(
+      GameCatalog.pusher.id,
+      stars: stars,
+      win: stars > 0,
+      score: score,
+      outcome: stars > 0 ? RoundOutcome.win : RoundOutcome.lose,
+      durationSeconds: elapsed > 0 ? elapsed : null,
+      mode: modeLabel,
+      summary: '宝石 ${_game.gems} · 回收 ${_game.lost}',
+      stats: {
+        'mode': _mode.name,
+        'gems': _game.gems,
+        'lost': _game.lost,
+      },
+    );
     final best =
         AppStore.instance.record(GameCatalog.pusher.id).bestScore ?? score;
     final compactResult = MediaQuery.sizeOf(context).height < 500;
@@ -212,6 +233,7 @@ class _PusherPageState extends State<PusherPage>
       showStars: !compactResult,
       stars: stars,
       newRecord: outcome.newBestScore,
+      bestRank: outcome.bestRank,
       stats: [
         if (compactResult) ('星星', '$stars/3'),
         ('赢得', '$score'),
@@ -243,10 +265,23 @@ class _PusherPageState extends State<PusherPage>
   Future<void> _showRules() async {
     _dialog = true;
     _ticker.stop();
+    _roundWatch.stop();
     await showRulesSheet(context,
         title: '推币机', rules: GameCatalog.pusher.rules);
     if (!mounted) return;
     _dialog = false;
+    if (_running && !_paused) _roundWatch.start();
+    _resume();
+  }
+
+  Future<void> _openRecords() async {
+    _dialog = true;
+    _ticker.stop();
+    _roundWatch.stop();
+    await openGameRecords(context, GameCatalog.pusher);
+    if (!mounted) return;
+    _dialog = false;
+    if (_running && !_paused) _roundWatch.start();
     _resume();
   }
 
@@ -293,12 +328,15 @@ class _PusherPageState extends State<PusherPage>
           CandyIconButton(
               icon: Icons.question_mark_rounded,
               candy: Candy.sun,
+              size: 44,
               onTap: _showRules),
           CandyIconButton(
               icon: _paused ? Icons.play_arrow_rounded : Icons.pause_rounded,
               candy: Candy.ocean,
+              size: 44,
               onTap: _togglePause),
         ],
+        onRecords: _openRecords,
         onRestart: _openSetup,
         particles: _particles,
         isGameActive: () => _running && !_finishing,

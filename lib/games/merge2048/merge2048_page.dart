@@ -13,6 +13,7 @@ import '../../core/widgets/particles.dart';
 import '../../core/widgets/result_overlay.dart';
 import '../../core/widgets/setup_sheet.dart';
 import '../../core/widgets/sky_background.dart';
+import '../../features/records/game_records_page.dart';
 import '../catalog.dart';
 import 'merge2048_rules.dart';
 
@@ -29,6 +30,7 @@ class _Merge2048PageState extends State<Merge2048Page> {
   final _particles = ParticleController();
   final _focus = FocusNode();
   final _boardKey = GlobalKey();
+  final Stopwatch _roundWatch = Stopwatch();
 
   Merge2048 _game = Merge2048();
   final List<Merge2048> _undoStack = [];
@@ -88,6 +90,9 @@ class _Merge2048PageState extends State<Merge2048Page> {
             _celebrated = false;
             _finishing = false;
           });
+          _roundWatch
+            ..reset()
+            ..start();
           _focus.requestFocus();
           return;
         }
@@ -120,6 +125,9 @@ class _Merge2048PageState extends State<Merge2048Page> {
   }
 
   void _newGame() {
+    _roundWatch
+      ..reset()
+      ..start();
     setState(() {
       _game = Merge2048(size: _size);
       _undoStack.clear();
@@ -175,16 +183,36 @@ class _Merge2048PageState extends State<Merge2048Page> {
     _saveSession();
   }
 
+  Future<void> _openRecords() async {
+    final wasRunning = _roundWatch.isRunning;
+    if (wasRunning) _roundWatch.stop();
+    await openGameRecords(context, GameCatalog.merge2048);
+    if (!mounted) return;
+    if (wasRunning && !_finishing) _roundWatch.start();
+    _focus.requestFocus();
+  }
+
   Future<void> _finish({required bool win}) async {
     _finishing = true;
+    _roundWatch.stop();
     AppStore.instance.clearSession(GameCatalog.merge2048.id);
     await Future<void>.delayed(const Duration(milliseconds: 700));
     if (!mounted) return;
     final top = _game.maxTile;
     final stars = Merge2048.starsFor(top);
     final id = GameCatalog.merge2048.id;
-    final outcome = AppStore.instance
-        .submit(id, stars: win ? 3 : stars, win: win, score: _game.score);
+    final elapsed = _roundWatch.elapsed.inSeconds;
+    final outcome = AppStore.instance.submit(
+      id,
+      stars: win ? 3 : stars,
+      win: win,
+      score: _game.score,
+      outcome: (win || stars > 0) ? RoundOutcome.win : RoundOutcome.lose,
+      durationSeconds: elapsed > 0 ? elapsed : null,
+      mode: '${_game.size}×${_game.size}',
+      summary: '最大方块 $top',
+      stats: {'maxTile': top, 'size': _game.size},
+    );
     final best = AppStore.instance.record(id).bestScore ?? _game.score;
     final action = await showResultOverlay(
       context,
@@ -193,6 +221,7 @@ class _Merge2048PageState extends State<Merge2048Page> {
       message: win ? '你合成了 2048，太棒了！' : '再来一局，合成更大的数字吧',
       stars: win ? 3 : stars,
       newRecord: outcome.newBestScore,
+      bestRank: outcome.bestRank,
       nextLabel: win ? '继续冲刺' : null,
       stats: [('分数', '${_game.score}'), ('最大', '$top'), ('最高', '$best')],
     );
@@ -203,6 +232,7 @@ class _Merge2048PageState extends State<Merge2048Page> {
       case ResultAction.again:
         _newGame();
       case ResultAction.next:
+        _roundWatch.start();
         setState(() => _finishing = false);
         _focus.requestFocus();
     }
@@ -243,6 +273,7 @@ class _Merge2048PageState extends State<Merge2048Page> {
         title: '2048',
         scenery: Scenery.sunset,
         rules: GameCatalog.merge2048.rules,
+        onRecords: _openRecords,
         onRestart: _openSetup,
         particles: _particles,
         isGameActive: () => !_finishing && _game.tiles.isNotEmpty,

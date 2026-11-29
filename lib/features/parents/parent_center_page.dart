@@ -9,6 +9,7 @@ import '../../core/widgets/candy_panel.dart';
 import '../../core/widgets/game_scaffold.dart';
 import '../../core/widgets/pressable.dart';
 import '../../core/widgets/sky_background.dart';
+import '../records/record_json_dialog.dart';
 
 class ParentCenterPage extends StatelessWidget {
   const ParentCenterPage({super.key});
@@ -114,8 +115,39 @@ class ParentCenterPage extends StatelessWidget {
                 _Section(
                   title: '游戏记录',
                   children: [
-                    Text('当前共获得 ${store.totalStars} 颗星星。',
-                        style: FunText.body(size: 14)),
+                    Text(
+                      '当前共获得 ${store.totalStars} 颗星星，已记录 ${store.totalRoundCount()} 局对局。',
+                      style: FunText.body(size: 14),
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: CandyButton(
+                            key: const ValueKey('parent-export-json'),
+                            label: '导出 JSON',
+                            icon: Icons.upload_file_rounded,
+                            candy: Candy.sun,
+                            height: 48,
+                            fontSize: 15,
+                            onTap: () => showRecordExportDialog(context),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: CandyButton(
+                            key: const ValueKey('parent-import-json'),
+                            label: '导入 JSON',
+                            icon: Icons.download_rounded,
+                            candy: Candy.ocean,
+                            foreground: Colors.white,
+                            height: 48,
+                            fontSize: 15,
+                            onTap: () => _importAllJson(context),
+                          ),
+                        ),
+                      ],
+                    ),
                     const SizedBox(height: 10),
                     CandyButton(
                       label: '清除全部记录',
@@ -138,6 +170,21 @@ class ParentCenterPage extends StatelessWidget {
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _importAllJson(BuildContext context) async {
+    final result = await showRecordImportDialog(context);
+    if (result == null || !context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: Palette.ink,
+        content: Text(
+          '导入完成：${result.importedGames} 款游戏，新增 ${result.addedRounds} 局纪录',
+          style: FunText.body(color: Colors.white, size: 14),
         ),
       ),
     );

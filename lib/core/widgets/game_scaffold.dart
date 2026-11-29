@@ -21,6 +21,7 @@ class GameScaffold extends StatefulWidget {
     required this.body,
     this.scenery = Scenery.sky,
     this.rules,
+    this.onRecords,
     this.onRestart,
     this.actions = const [],
     this.header,
@@ -36,6 +37,7 @@ class GameScaffold extends StatefulWidget {
   final Widget body;
   final Scenery scenery;
   final List<String>? rules;
+  final VoidCallback? onRecords;
   final VoidCallback? onRestart;
   final List<Widget> actions;
   final Widget? header;
@@ -120,12 +122,15 @@ class _GameScaffoldState extends State<GameScaffold> {
                             ],
                           ),
                           const SizedBox(height: 10),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: _actionButtons(
+                          Wrap(
+                            alignment: WrapAlignment.center,
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: _actionButtonList(
                               context,
                               title: widget.title,
                               rules: widget.rules,
+                              onRecords: widget.onRecords,
                               onRestart: widget.onRestart,
                               actions: widget.actions,
                             ),
@@ -164,6 +169,7 @@ class _GameScaffoldState extends State<GameScaffold> {
                 _TopBar(
                   title: widget.title,
                   rules: widget.rules,
+                  onRecords: widget.onRecords,
                   onRestart: widget.onRestart,
                   actions: widget.actions,
                   onBack: () => _handleBack(context),
@@ -199,6 +205,7 @@ class _TopBar extends StatelessWidget {
   const _TopBar({
     required this.title,
     required this.rules,
+    required this.onRecords,
     required this.onRestart,
     required this.actions,
     required this.onBack,
@@ -206,63 +213,89 @@ class _TopBar extends StatelessWidget {
 
   final String title;
   final List<String>? rules;
+  final VoidCallback? onRecords;
   final VoidCallback? onRestart;
   final List<Widget> actions;
   final VoidCallback onBack;
 
   @override
   Widget build(BuildContext context) {
+    final totalButtons = actions.length +
+        (onRecords != null ? 1 : 0) +
+        (rules != null ? 1 : 0) +
+        (onRestart != null ? 1 : 0);
+    final compact = totalButtons >= 4;
+    final buttonSize = compact ? 44.0 : 50.0;
+    final gap = compact ? 6.0 : 8.0;
+    final buttons = _actionButtonList(
+      context,
+      title: title,
+      rules: rules,
+      onRecords: onRecords,
+      onRestart: onRestart,
+      actions: actions,
+      buttonSize: buttonSize,
+    );
     return Row(
       children: [
         CandyIconButton(
           icon: Icons.arrow_back_rounded,
+          size: buttonSize,
           onTap: onBack,
         ),
-        const SizedBox(width: 8),
+        SizedBox(width: gap),
         Expanded(
           child: Center(
             child: FittedBox(
               fit: BoxFit.scaleDown,
-              child: OutlinedText(title, size: 26),
+              child: OutlinedText(title, size: compact ? 23 : 26),
             ),
           ),
         ),
-        const SizedBox(width: 8),
-        ..._actionButtons(context,
-            title: title, rules: rules, onRestart: onRestart, actions: actions),
+        SizedBox(width: gap),
+        for (var i = 0; i < buttons.length; i++) ...[
+          if (i > 0) SizedBox(width: gap),
+          buttons[i],
+        ],
       ],
     );
   }
 }
 
 /// Action buttons shared by the top bar and the wide-layout side panel:
-/// game-specific actions, rules and restart, separated by 8px.
-List<Widget> _actionButtons(
+/// game-specific actions, records, rules and restart.
+List<Widget> _actionButtonList(
   BuildContext context, {
   required String title,
   required List<String>? rules,
+  required VoidCallback? onRecords,
   required VoidCallback? onRestart,
   required List<Widget> actions,
+  double buttonSize = 50,
 }) {
-  final buttons = <Widget>[
+  return <Widget>[
     ...actions,
+    if (onRecords != null)
+      CandyIconButton(
+        key: const ValueKey('game-records-button'),
+        icon: Icons.emoji_events_rounded,
+        candy: Candy.orange,
+        size: buttonSize,
+        onTap: onRecords,
+      ),
     if (rules != null)
       CandyIconButton(
         icon: Icons.question_mark_rounded,
         candy: Candy.sun,
+        size: buttonSize,
         onTap: () => showRulesSheet(context, title: title, rules: rules),
       ),
     if (onRestart != null)
       CandyIconButton(
         icon: Icons.refresh_rounded,
         candy: Candy.mint,
+        size: buttonSize,
         onTap: onRestart,
       ),
-  ];
-  return [
-    for (var i = 0; i < buttons.length; i++) ...[
-      if (i > 0) const SizedBox(width: 8),
-      buttons[i],
-    ],
   ];
 }

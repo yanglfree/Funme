@@ -15,6 +15,7 @@ import '../../core/widgets/particles.dart';
 import '../../core/widgets/result_overlay.dart';
 import '../../core/widgets/rules_sheet.dart';
 import '../../core/widgets/sky_background.dart';
+import '../../features/records/game_records_page.dart';
 import '../catalog.dart';
 import 'danzhu_audio.dart';
 import 'danzhu_physics.dart';
@@ -127,6 +128,7 @@ class _DanzhuPageState extends State<DanzhuPage>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late final AnimationController _ticker;
   final _particles = ParticleController();
+  final Stopwatch _roundWatch = Stopwatch();
 
   RoundPhase phase = RoundPhase.inserting;
   int stake = 0;
@@ -197,6 +199,7 @@ class _DanzhuPageState extends State<DanzhuPage>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _restoreSession();
+    _roundWatch.start();
 
     SoundService.instance.setMusicSuppressed(true);
     AppStore.instance.addListener(_syncAudioSettings);
@@ -954,6 +957,7 @@ class _DanzhuPageState extends State<DanzhuPage>
     _payoutTimer?.cancel();
     _payoutTimer = null;
     _ticker.stop();
+    _roundWatch.stop();
     _audio.stopAttract();
 
     if (phase == RoundPhase.inserting && stake > 0) {
@@ -963,11 +967,22 @@ class _DanzhuPageState extends State<DanzhuPage>
 
     final score = _totalWonBeads;
     final stars = danzhuStarsFor(score);
+    final elapsedSec = _roundWatch.elapsed.inSeconds;
     final outcome = AppStore.instance.submit(
       GameCatalog.danzhu.id,
       stars: stars,
       win: stars > 0,
       score: score,
+      outcome: stars > 0 ? RoundOutcome.win : RoundOutcome.lose,
+      moves: _roundsPlayed,
+      durationSeconds: elapsedSec > 0 ? elapsedSec : null,
+      mode: _roundsPlayed > 0 ? '共 $_roundsPlayed 轮' : '弹珠机',
+      summary: '积分卡 $cumulativeCards · 余珠 ${_inventory.remaining}',
+      stats: {
+        'cards': cumulativeCards,
+        'remaining': _inventory.remaining,
+        'rounds': _roundsPlayed,
+      },
     );
     await AppStore.instance.clearSession(GameCatalog.danzhu.id);
     if (!mounted) return;
@@ -984,6 +999,7 @@ class _DanzhuPageState extends State<DanzhuPage>
       showStars: !compactResult,
       stars: stars,
       newRecord: outcome.newBestScore,
+      bestRank: outcome.bestRank,
       stats: [
         if (compactResult) ('星星', '$stars/3'),
         ('赢得', '$score'),
@@ -1004,6 +1020,9 @@ class _DanzhuPageState extends State<DanzhuPage>
   void _resetSession() {
     _payoutTimer?.cancel();
     _payoutTimer = null;
+    _roundWatch
+      ..reset()
+      ..start();
     unawaited(AppStore.instance.clearSession(GameCatalog.danzhu.id));
     setState(() {
       _finishing = false;
@@ -1043,6 +1062,7 @@ class _DanzhuPageState extends State<DanzhuPage>
   Future<void> _showRules() async {
     _dialog = true;
     _ticker.stop();
+    _roundWatch.stop();
     _audio.suspend();
     await showRulesSheet(
       context,
@@ -1051,6 +1071,23 @@ class _DanzhuPageState extends State<DanzhuPage>
     );
     if (!mounted) return;
     _dialog = false;
+    _roundWatch.start();
+    _audio.resume();
+    _syncTicker();
+    if (phase == RoundPhase.payout) _startPayoutTimer();
+  }
+
+  Future<void> _openRecords() async {
+    _dialog = true;
+    _ticker.stop();
+    _roundWatch.stop();
+    _payoutTimer?.cancel();
+    _payoutTimer = null;
+    _audio.suspend();
+    await openGameRecords(context, GameCatalog.danzhu);
+    if (!mounted) return;
+    _dialog = false;
+    _roundWatch.start();
     _audio.resume();
     _syncTicker();
     if (phase == RoundPhase.payout) _startPayoutTimer();
@@ -1140,6 +1177,7 @@ class _DanzhuPageState extends State<DanzhuPage>
           onTap: _showRules,
         ),
       ],
+      onRecords: _openRecords,
       onRestart: _resetSession,
       isGameActive: () =>
           !_finishing &&

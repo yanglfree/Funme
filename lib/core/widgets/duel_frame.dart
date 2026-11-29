@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../features/records/game_records_page.dart';
 import '../audio/sound_service.dart';
 import '../feedback/fx.dart';
 import '../game/duel.dart';
@@ -71,6 +72,7 @@ class DuelGameFrame<S, M> extends StatefulWidget {
 
 class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
   bool _resultPending = false;
+  final Stopwatch _roundWatch = Stopwatch();
 
   DuelController<S, M> get _c => widget.controller;
 
@@ -83,14 +85,22 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
 
   @override
   void dispose() {
+    _roundWatch.stop();
     _c.removeListener(_onChange);
     super.dispose();
+  }
+
+  void _restartRoundTimer() {
+    _roundWatch
+      ..reset()
+      ..start();
   }
 
   Future<void> _checkSessionOrSetup() async {
     if (!mounted) return;
     final saved = AppStore.instance.session(widget.info.id);
     if (saved != null && _c.restoreSession(saved)) {
+      _restartRoundTimer();
       return;
     }
     await _openSetup();
@@ -116,7 +126,18 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
     AppStore.instance.saveSetup(widget.info.id, values);
     AppStore.instance.clearSession(widget.info.id);
     widget.onSetup?.call(values);
+    _restartRoundTimer();
     _c.start(DuelSetup.fromMap(values));
+  }
+
+  Future<void> _openRecords() async {
+    final wasRunning = _roundWatch.isRunning;
+    if (wasRunning) _roundWatch.stop();
+    await openGameRecords(context, widget.info);
+    if (!mounted) return;
+    if (wasRunning && _c.started && _c.outcome == null) {
+      _roundWatch.start();
+    }
   }
 
   void _onChange() {
@@ -144,6 +165,7 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
   }
 
   Future<void> _showResult(DuelOutcome outcome) async {
+    _roundWatch.stop();
     final winner = outcome.winner;
     final vsAi = _c.vsAi;
     final humanWon = vsAi && winner == _c.humanSide;
@@ -151,10 +173,33 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
         ? ResultKind.draw
         : (!vsAi || humanWon ? ResultKind.win : ResultKind.lose);
     final stars = humanWon ? _c.setup.level.stars : 0;
-    if (vsAi) {
-      AppStore.instance.submit(widget.info.id, stars: stars, win: humanWon);
-    }
     final reason = widget.describe?.call(outcome) ?? outcome.reason;
+    final resolvedOutcome = switch (kind) {
+      ResultKind.win => RoundOutcome.win,
+      ResultKind.draw => RoundOutcome.draw,
+      ResultKind.lose => RoundOutcome.lose,
+    };
+    final moves = _c.moveCount;
+    final elapsed = _roundWatch.elapsed.inSeconds;
+    final winnerText =
+        winner == null ? '平局' : '${widget.sides[winner].name}胜';
+    final submitOutcome = AppStore.instance.submit(
+      widget.info.id,
+      stars: stars,
+      win: resolvedOutcome == RoundOutcome.win,
+      score: resolvedOutcome == RoundOutcome.win && moves > 0 ? moves : null,
+      lowerIsBetter: true,
+      outcome: resolvedOutcome,
+      moves: moves,
+      durationSeconds: elapsed > 0 ? elapsed : null,
+      mode: vsAi ? '人机·${_c.setup.level.label}' : '双人对战',
+      summary: reason.isEmpty ? winnerText : '$winnerText · $reason',
+      stats: {
+        'vsAi': vsAi,
+        'level': _c.setup.level.name,
+        if (winner != null) 'winner': widget.sides[winner].name,
+      },
+    );
     final title = switch (kind) {
       ResultKind.draw => '平局！',
       ResultKind.win => vsAi ? '你赢啦！' : '${widget.sides[winner!].name}赢啦！',
@@ -170,11 +215,14 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
       message: message,
       stars: stars,
       showStars: vsAi,
+      newRecord: submitOutcome.newBestScore,
+      bestRank: submitOutcome.bestRank,
     );
     if (!mounted) return;
     switch (action) {
       case ResultAction.again:
       case ResultAction.next:
+        _restartRoundTimer();
         _c.start(_c.setup);
       case ResultAction.home:
         Navigator.of(context).maybePop();
@@ -233,6 +281,7 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
       title: widget.info.name,
       scenery: widget.scenery,
       rules: widget.info.rules,
+      onRecords: _openRecords,
       onRestart: _openSetup,
       particles: widget.particles,
       isGameActive: () => _c.started && _c.outcome == null,
