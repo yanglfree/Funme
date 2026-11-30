@@ -17,6 +17,7 @@ class FunmeApp extends StatelessWidget {
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      localeResolutionCallback: resolveAppLocale,
       debugShowCheckedModeBanner: false,
       theme: buildFunTheme(),
       builder: (context, child) {

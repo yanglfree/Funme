@@ -6,3 +6,4 @@ export 'art_labels.dart';
 export 'game_copy.dart';
 export 'gen/app_localizations.dart';
 export 'labels.dart';
+export 'locale_resolution.dart';
