@@ -1,0 +1,3 @@
+/* Localized app name shown on the home screen and in the App Store. */
+"CFBundleDisplayName" = "Funme";
+"CFBundleName" = "Funme";

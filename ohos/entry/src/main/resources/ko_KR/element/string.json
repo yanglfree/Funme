@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Funme: 어린이용 미니 게임 모음"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Funme: 어린이용 미니 게임 모음"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Funme"
+    }
+  ]
+}
