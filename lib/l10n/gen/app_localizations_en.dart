@@ -830,4 +830,1363 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get gameDanzhuRule5 =>
       'Tap \"Cash out\" below at any time to see your winnings and star rating; progress is saved automatically if you leave.';
+
+  @override
+  String get gameTictactoeTeamCross => 'Team Cross';
+
+  @override
+  String get gameTictactoeTeamCircle => 'Team Circle';
+
+  @override
+  String get gameTictactoeLineReason => 'Three in a row';
+
+  @override
+  String get gameTictactoeBoardFullReason => 'The board is full';
+
+  @override
+  String get gameGomokuBlack => 'Black';
+
+  @override
+  String get gameGomokuWhite => 'White';
+
+  @override
+  String get gameGomokuFiveInRowReason => 'Five in a row';
+
+  @override
+  String get gameGomokuBoardFullReason => 'The board is full';
+
+  @override
+  String get gameGomokuBoardSize => 'Board size';
+
+  @override
+  String get gameGomokuSizeSmall => 'Small 9×9';
+
+  @override
+  String get gameGomokuSizeMedium => 'Medium 13×13';
+
+  @override
+  String get gameGomokuSizeLarge => 'Large 15×15';
+
+  @override
+  String get gameWeiqiBlack => 'Black';
+
+  @override
+  String get gameWeiqiWhite => 'White';
+
+  @override
+  String gameWeiqiScore(String black, String white) {
+    return 'Black $black points · White $white points';
+  }
+
+  @override
+  String get gameWeiqiBoardSize => 'Board size';
+
+  @override
+  String get gameWeiqiSizeSmall => 'Small 9×9';
+
+  @override
+  String get gameWeiqiSizeMedium => 'Medium 13×13';
+
+  @override
+  String get gameWeiqiSizeStandard => 'Standard 19×19';
+
+  @override
+  String get gameWeiqiLibertiesTitle => 'Show liberties';
+
+  @override
+  String get gameWeiqiLibertiesOff => 'Off';
+
+  @override
+  String get gameWeiqiLibertiesOn => 'On';
+
+  @override
+  String get gameWeiqiLibertiesShort => 'Liberties';
+
+  @override
+  String get gameWeiqiSwitchOn => 'On';
+
+  @override
+  String get gameWeiqiSwitchOff => 'Off';
+
+  @override
+  String get gameWeiqiPass => 'Pass';
+
+  @override
+  String get gameWeiqiHintPass => 'Hint: pass this turn';
+
+  @override
+  String get gameWeiqiBothPass => 'Both sides passed. Counting time!';
+
+  @override
+  String get gameWeiqiPassBlack => 'Black passes';
+
+  @override
+  String get gameWeiqiPassWhite => 'White passes';
+
+  @override
+  String gameWeiqiCaptureFlash(int n) {
+    return 'Captured $n stones!';
+  }
+
+  @override
+  String gameWeiqiCapturesLabel(int n) {
+    return 'Captured $n';
+  }
+
+  @override
+  String gameWeiqiKomi(String komi) {
+    return 'White bonus $komi';
+  }
+
+  @override
+  String get gameWeiqiKoWarning => 'Ko! You cannot recapture right away.';
+
+  @override
+  String get gameWeiqiSuicideWarning => 'No liberties there. Try another spot!';
+
+  @override
+  String get gameXiangqiRed => 'Red';
+
+  @override
+  String get gameXiangqiBlack => 'Black';
+
+  @override
+  String get gameXiangqiCheckmateReason => 'checkmate';
+
+  @override
+  String get gameXiangqiStalemateReason => 'no legal moves left';
+
+  @override
+  String get gameXiangqiRepetitionReason =>
+      'the same position appeared three times';
+
+  @override
+  String get gameXiangqiQuietReason => 'no capture in 60 moves';
+
+  @override
+  String get gameXiangqiCheck => 'Check!';
+
+  @override
+  String gameReversiBlackScore(int n) {
+    return 'Black $n';
+  }
+
+  @override
+  String gameReversiWhiteScore(int n) {
+    return 'White $n';
+  }
+
+  @override
+  String gameReversiScore(String black, String white) {
+    return '$black to $white';
+  }
+
+  @override
+  String get gameReversiSkipWhite => 'White has no move. Skipped!';
+
+  @override
+  String get gameReversiSkipBlack => 'Black has no move. Skipped!';
+
+  @override
+  String get gameConnect4Red => 'Red';
+
+  @override
+  String get gameConnect4Yellow => 'Yellow';
+
+  @override
+  String get gameConnect4LineReason => 'Four in a row';
+
+  @override
+  String get gameConnect4BoardFullReason => 'The board is full';
+
+  @override
+  String get gameJungleSideRed => 'Red team';
+
+  @override
+  String get gameJungleSideBlue => 'Blue team';
+
+  @override
+  String get gameJungleWinDen => 'Charged into the enemy den';
+
+  @override
+  String get gameJungleWinNoMoves => 'The opponent has no moves left';
+
+  @override
+  String get gameJungleDrawQuiet => 'Fifty rounds with no captures';
+
+  @override
+  String get gameJungleMouseEatsElephant => 'Mouse eats elephant!';
+
+  @override
+  String get gameJungleLionJumpsRiver => 'Lion jumps the river!';
+
+  @override
+  String get gameJungleTigerJumpsRiver => 'Tiger jumps the river!';
+
+  @override
+  String get gameJunqiSideRed => 'Red side';
+
+  @override
+  String get gameJunqiSideBlue => 'Blue side';
+
+  @override
+  String get gameJunqiFirstMover => 'First to move';
+
+  @override
+  String get gameJunqiSecondMover => 'Second to move';
+
+  @override
+  String get gameJunqiWinFlag => 'Carried off the enemy flag';
+
+  @override
+  String get gameJunqiWinNoMoves => 'The opponent has no moves left';
+
+  @override
+  String get gameJunqiDrawQuiet => 'Forty rounds with no captures';
+
+  @override
+  String get gameJunqiFlashTrade => 'Both pieces are gone!';
+
+  @override
+  String get gameJunqiFlashBomb => 'Boom!';
+
+  @override
+  String get gameJunqiFlashMine => 'Stepped on a mine!';
+
+  @override
+  String get gameJunqiFlashDig => 'Engineer clears the mine!';
+
+  @override
+  String get gameJunqiFlashFlag => 'Flag captured!';
+
+  @override
+  String get gameCheckersCampRed => 'Red';
+
+  @override
+  String get gameCheckersCampYellow => 'Yellow';
+
+  @override
+  String get gameCheckersCampGreen => 'Green';
+
+  @override
+  String get gameCheckersCampBlue => 'Blue';
+
+  @override
+  String get gameCheckersCampPurple => 'Purple';
+
+  @override
+  String get gameCheckersCampOrange => 'Orange';
+
+  @override
+  String get gameCheckersWinAllHome =>
+      'Every marble hopped into the opposite camp';
+
+  @override
+  String get gameCheckersWinFarthest => 'Travelled the furthest';
+
+  @override
+  String get gameLudoColorRed => 'Red';
+
+  @override
+  String get gameLudoColorYellow => 'Yellow';
+
+  @override
+  String get gameLudoColorBlue => 'Blue';
+
+  @override
+  String get gameLudoColorGreen => 'Green';
+
+  @override
+  String get gameLudoProgressRestored => 'Picked up your last game';
+
+  @override
+  String get gameLudoWinAllHome => 'All planes made it home safely';
+
+  @override
+  String get gameLudoTripleSix => 'Three 6s in a row! Back to the hangar';
+
+  @override
+  String get gameLudoNoMoves => 'No plane can move';
+
+  @override
+  String get gameLudoTakeoff => 'Takeoff!';
+
+  @override
+  String get gameLudoJump => 'Jump!';
+
+  @override
+  String get gameLudoFly => 'Flying over!';
+
+  @override
+  String get gameLudoHome => 'Home!';
+
+  @override
+  String get gameLudoBomb => 'Air strike! Send them home!';
+
+  @override
+  String get gameLudoCrash => 'Crash!';
+
+  @override
+  String get gameLudoPlanesTitle => 'Planes per player';
+
+  @override
+  String get gameLudoPlanesTwo => '2 planes (quick)';
+
+  @override
+  String get gameLudoPlanesFour => '4 planes (standard)';
+
+  @override
+  String gameLudoComputerRolling(String color) {
+    return '$color computer is rolling…';
+  }
+
+  @override
+  String gameLudoComputerThinking(String color) {
+    return '$color computer is thinking…';
+  }
+
+  @override
+  String get gameLudoTapDice => 'Tap the dice!';
+
+  @override
+  String get gameLudoNeedTakeoffRoll => 'Roll a 1, 3, 5 or 6 to take off';
+
+  @override
+  String get gameLudoTapPlane => 'Tap a glowing plane';
+
+  @override
+  String get gameSnakeSpeedTitle => 'Speed';
+
+  @override
+  String get gameSnakeSpeedSlow => 'Slow crawl';
+
+  @override
+  String get gameSnakeSpeedNormal => 'Normal';
+
+  @override
+  String get gameSnakeSpeedFast => 'Super fast ⚡';
+
+  @override
+  String get gameSnakeWallTitle => 'Walls';
+
+  @override
+  String get gameSnakeWallSolid => 'Hitting a wall ends the round';
+
+  @override
+  String get gameSnakeWallWrap => 'Walls wrap around';
+
+  @override
+  String get gameSnakeControlsTitle => 'Controls';
+
+  @override
+  String get gameSnakeControlsBoth => 'Arrow pad and swipe';
+
+  @override
+  String get gameSnakeControlsSwipe => 'Swipe only';
+
+  @override
+  String get gameSnakeSpeedLabelSlow => 'Slow';
+
+  @override
+  String get gameSnakeSpeedLabelFast => 'Fast';
+
+  @override
+  String get gameSnakeSpeedLabelStandard => 'Standard';
+
+  @override
+  String gameSnakeModeClassic(String speed) {
+    return 'Classic · $speed';
+  }
+
+  @override
+  String gameSnakeModeWrap(String speed) {
+    return 'Wrap · $speed';
+  }
+
+  @override
+  String gameSnakeSummary(int fruit, int length) {
+    return 'Fruit $fruit · Length $length';
+  }
+
+  @override
+  String get gameSnakeWinTitle => 'So awesome!';
+
+  @override
+  String get gameSnakeCrashTitle => 'Crash!';
+
+  @override
+  String get gameSnakeWinMessage => 'The snake is nice and full';
+
+  @override
+  String get gameSnakeLoseMessage => 'Try again and eat more fruit';
+
+  @override
+  String get gameSnakePaused => 'Paused · Tap to continue';
+
+  @override
+  String get gameSnakeGo => 'Go!';
+
+  @override
+  String get gameMerge2048BoardTitle => 'Board';
+
+  @override
+  String get gameMerge2048SizeClassic => 'Classic 4×4';
+
+  @override
+  String get gameMerge2048SizeRelaxed => 'Relaxed 5×5';
+
+  @override
+  String gameMerge2048Summary(int tile) {
+    return 'Biggest tile $tile';
+  }
+
+  @override
+  String get gameMerge2048WinTitle => 'You made 2048!';
+
+  @override
+  String get gameMerge2048GreatTitle => 'So awesome!';
+
+  @override
+  String get gameMerge2048NoSpaceTitle => 'No space left';
+
+  @override
+  String get gameMerge2048WinMessage => 'You merged 2048. Amazing!';
+
+  @override
+  String get gameMerge2048LoseMessage =>
+      'Play again and merge even bigger numbers';
+
+  @override
+  String get gameMerge2048KeepGoing => 'Keep going';
+
+  @override
+  String get gameMerge2048Footer =>
+      'Swipe the board and matching numbers merge together';
+
+  @override
+  String get gameSudokuLevelEasy => 'Easy';
+
+  @override
+  String get gameSudokuLevelNormal => 'Normal';
+
+  @override
+  String get gameSudokuLevelHard => 'Challenge';
+
+  @override
+  String get gameSudokuSummaryNoHints => 'Cleared with no hints';
+
+  @override
+  String gameSudokuSummaryHints(int hints) {
+    return 'Used $hints hints';
+  }
+
+  @override
+  String get gameSudokuWinTitle => 'Solved!';
+
+  @override
+  String get gameSudokuWinMessageNoHints =>
+      'You did not use any hints. Amazing!';
+
+  @override
+  String gameSudokuWinMessageHints(int hints) {
+    return 'You used $hints hints. Try without hints next time';
+  }
+
+  @override
+  String get gamePusherSetupModeTitle => 'Play mode';
+
+  @override
+  String get gamePusherModeEndlessChoice => 'Arcade · no time limit';
+
+  @override
+  String get gamePusherModeTimedChoice => '90-second challenge';
+
+  @override
+  String get gamePusherSetupCoinsTitle => 'Starting coins';
+
+  @override
+  String get gamePusherCoins20 => '20 coins';
+
+  @override
+  String get gamePusherCoins30 => '30 coins';
+
+  @override
+  String get gamePusherCoins40 => '40 coins';
+
+  @override
+  String get gamePusherSetupSpeedTitle => 'Pusher speed';
+
+  @override
+  String get gamePusherSpeedSlow => 'Slow push 🐢';
+
+  @override
+  String get gamePusherSpeedNormal => 'Normal';
+
+  @override
+  String get gamePusherSpeedFast => 'Super fast ⚡';
+
+  @override
+  String get gamePusherModeTimed => '90-second challenge';
+
+  @override
+  String get gamePusherModeArcade => 'Arcade mode';
+
+  @override
+  String gamePusherSummary(int gems, int lost) {
+    return 'Gems $gems · Recycled $lost';
+  }
+
+  @override
+  String get gamePusherResultTimeUp => 'Challenge complete';
+
+  @override
+  String get gamePusherResultOutOfCoins => 'Out of coins!';
+
+  @override
+  String get gamePusherResultGain => 'This round';
+
+  @override
+  String gamePusherResultMessage(int score) {
+    return 'You collected $score coins. Find a good spot and play again!';
+  }
+
+  @override
+  String get gamePusherLabelWon => 'Won';
+
+  @override
+  String get gamePusherLabelGems => 'Gems';
+
+  @override
+  String get gamePusherLabelRecycled => 'Recycled';
+
+  @override
+  String gamePusherChipHeld(int n) {
+    return 'In hand $n';
+  }
+
+  @override
+  String gamePusherChipWon(int n) {
+    return 'Won $n';
+  }
+
+  @override
+  String get gamePusherChipPaused => 'Paused';
+
+  @override
+  String get gamePusherChipSettling => 'Waiting for coins…';
+
+  @override
+  String gamePusherChipTime(int n) {
+    return 'Time $n';
+  }
+
+  @override
+  String gamePusherChipBest(int n) {
+    return 'Best $n';
+  }
+
+  @override
+  String get gamePusherHintPaused => 'Tap play to keep going';
+
+  @override
+  String get gamePusherHintSettling =>
+      'The pusher is resetting. Settling in a moment.';
+
+  @override
+  String get gamePusherHintAim =>
+      'Drag to aim · Release to drop · Side slots do not pay back';
+
+  @override
+  String get gamePusherButtonDrop => 'Drop!';
+
+  @override
+  String get gamePusherButtonWaiting => 'Waiting';
+
+  @override
+  String get gamePusherButtonCollect => 'Collect';
+
+  @override
+  String get gamePusherTrayLabel => 'Front tray pays out';
+
+  @override
+  String gameDanzhuModeRounds(int n) {
+    return '$n rounds';
+  }
+
+  @override
+  String gameDanzhuSummary(int cards, int remaining) {
+    return 'Cards $cards · Beads left $remaining';
+  }
+
+  @override
+  String get gameDanzhuResultOutOfBeads => 'Out of beads!';
+
+  @override
+  String get gameDanzhuResultGain => 'This round';
+
+  @override
+  String gameDanzhuResultMessage(int score, int cards) {
+    return 'You won $score beads and collected $cards score cards!';
+  }
+
+  @override
+  String get gameDanzhuLabelWon => 'Won';
+
+  @override
+  String get gameDanzhuLabelCards => 'Score cards';
+
+  @override
+  String get gameDanzhuLabelRemaining => 'Beads left';
+
+  @override
+  String get gameDanzhuBadgeEmpty => 'No beads left';
+
+  @override
+  String get gameDanzhuBadgeInsert => 'Insert beads';
+
+  @override
+  String get gameDanzhuBadgeWeakPull => 'Pull harder';
+
+  @override
+  String get gameDanzhuBadgeLocked => 'Multiplier locked';
+
+  @override
+  String get gameDanzhuBadgeRunning => 'Rolling';
+
+  @override
+  String get gameDanzhuBadgeReturning => 'Returning';
+
+  @override
+  String get gameDanzhuLabelSettling => 'Settling';
+
+  @override
+  String get gameDanzhuBadgeDone => 'Round done';
+
+  @override
+  String gameDanzhuStatusEmpty(int n) {
+    return 'You need at least $n beads. Tap Cash out or start over!';
+  }
+
+  @override
+  String gameDanzhuStatusInsert(int n) {
+    return 'Insert at least $n beads, then tap Start to draw your lucky multiplier!';
+  }
+
+  @override
+  String get gameDanzhuStatusWeakPull =>
+      'That was a little weak. Pull down a bit more!';
+
+  @override
+  String get gameDanzhuStatusLocked =>
+      'Lucky multiplier locked. Pull the lever down to launch!';
+
+  @override
+  String get gameDanzhuStatusLaunching => 'Here it goes!';
+
+  @override
+  String get gameDanzhuStatusReturning =>
+      'The ball is rolling back to the launcher…';
+
+  @override
+  String gameDanzhuStatusWin(int n) {
+    return 'Great job! You won $n beads!';
+  }
+
+  @override
+  String get gameDanzhuStatusLose => 'So close! You will get it next time!';
+
+  @override
+  String get gameDanzhuStatusComplete =>
+      'Round complete. Tap Play again to keep going!';
+
+  @override
+  String get gameDanzhuStatusCompleteEmpty =>
+      'No beads left. Tap Cash out to see your score!';
+
+  @override
+  String gameDanzhuChipWon(int n) {
+    return 'Won $n';
+  }
+
+  @override
+  String gameDanzhuChipBest(int n) {
+    return 'Best $n';
+  }
+
+  @override
+  String get gameDanzhuButtonCashOut => 'Cash out';
+
+  @override
+  String get gameDanzhuPanelField => 'Playfield';
+
+  @override
+  String get gameDanzhuPanelInsert => 'BEAD IN';
+
+  @override
+  String get gameDanzhuPanelLever => 'LEVER';
+
+  @override
+  String get gameDanzhuButtonStart => 'Start';
+
+  @override
+  String get gameDanzhuWinFlash => 'WIN!';
+
+  @override
+  String gameDanzhuCardsPill(int n) {
+    return 'Cards $n';
+  }
+
+  @override
+  String get gameDanzhuMultiplierUndecided => 'Multiplier not set';
+
+  @override
+  String gameDanzhuMultiplierValue(int n) {
+    return '${n}x';
+  }
+
+  @override
+  String gameDanzhuGateLabel(int n) {
+    return '${n}x gate';
+  }
+
+  @override
+  String gameDanzhuGateLit(int n) {
+    return '${n}x gate, lit';
+  }
+
+  @override
+  String gameDanzhuGateSelected(int n) {
+    return '${n}x gate, current multiplier';
+  }
+
+  @override
+  String get gameDanzhuBeadUnit => 'beads';
+
+  @override
+  String get gameDanzhuButtonRefund => 'Take back';
+
+  @override
+  String get gameDanzhuPlungerSemantics =>
+      'Pull the spring lever down to launch';
+
+  @override
+  String get gameDanzhuPlungerDisabled => 'Lever is locked';
+
+  @override
+  String get gameDanzhuPlungerHint =>
+      'Tap to launch quickly, or drag down to build power';
+
+  @override
+  String get gameDanzhuLeverLocked => 'Locked';
+
+  @override
+  String get gameDanzhuLeverPullMe => 'Pull';
+
+  @override
+  String gameDanzhuTraySemantics(int beads, int cards) {
+    return 'Prize tray, $beads prize beads, $cards score cards';
+  }
+
+  @override
+  String get gameDanzhuTrayBeadsLabel => 'BEAD OUT';
+
+  @override
+  String gameDanzhuTrayBeadsCount(int n) {
+    return 'Prize beads $n';
+  }
+
+  @override
+  String get gameDanzhuTrayCardsLabel => 'CARD OUT';
+
+  @override
+  String get gameDanzhuCardFace => 'LUCKY CARD';
+
+  @override
+  String get gameDanzhuCardCollectSemantics =>
+      'A score card came out. Tap to collect';
+
+  @override
+  String get gameDanzhuPayoutMouth => 'Prize bead outlet';
+
+  @override
+  String get gameDanzhuPhaseInserting => 'Insert beads';
+
+  @override
+  String get gameDanzhuPhaseArmed => 'Pull the lever';
+
+  @override
+  String get gameDanzhuPhaseLaunching => 'Ball in flight';
+
+  @override
+  String get gameDanzhuPhaseReturning => 'Heading back';
+
+  @override
+  String get gameDanzhuPhasePayout => 'Giving out prizes';
+
+  @override
+  String get gameDanzhuPhaseComplete => 'Round complete';
+
+  @override
+  String get gameDanzhuActionReleaseLever => 'Let go';
+
+  @override
+  String get gameDanzhuActionWait => 'Waiting for result';
+
+  @override
+  String get gameDanzhuActionPayout => 'Paying out';
+
+  @override
+  String get parentsTitle => 'Parent Center';
+
+  @override
+  String get parentsSoundSection => 'Sound and haptics';
+
+  @override
+  String get parentsSoundEffects => 'Game sounds';
+
+  @override
+  String get parentsBackgroundMusic => 'Background music';
+
+  @override
+  String get parentsHaptics => 'Haptics';
+
+  @override
+  String get parentsVolumeLabel => 'App volume';
+
+  @override
+  String get parentsEyeBreakTitle => 'Eye-break reminder';
+
+  @override
+  String get parentsEyeBreakDescription =>
+      'When play time reaches the limit, the app reminds your child to rest. A grown-up must unlock to continue.';
+
+  @override
+  String get parentsEyeBreakOff => 'Off';
+
+  @override
+  String parentsEyeBreakMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String get parentsGameTimeTitle => 'Game time';
+
+  @override
+  String get parentsPrivacyTitle => 'Privacy and safety';
+
+  @override
+  String get parentsPrivacyOffline =>
+      'Runs fully offline. No internet and no account needed.';
+
+  @override
+  String get parentsPrivacyNoData =>
+      'No personal information or usage data is collected or uploaded.';
+
+  @override
+  String get parentsPrivacyNoAds =>
+      'No ads, no in-app purchases and no external links.';
+
+  @override
+  String get parentsPrivacyLocalRecords =>
+      'Game records stay on this device and can be cleared anytime.';
+
+  @override
+  String get parentsRecordsTitle => 'Game records';
+
+  @override
+  String parentsRecordsSummary(int stars, int rounds) {
+    return 'So far $stars stars collected and $rounds rounds recorded.';
+  }
+
+  @override
+  String get parentsExportJson => 'Export JSON';
+
+  @override
+  String get parentsImportJson => 'Import JSON';
+
+  @override
+  String get parentsClearAllRecords => 'Clear all records';
+
+  @override
+  String get parentsClearAllTitle => 'Clear all records?';
+
+  @override
+  String get parentsClearAllMessage =>
+      'Stars, best scores and play time will all be erased and cannot be restored.';
+
+  @override
+  String get parentsClearConfirm => 'Clear';
+
+  @override
+  String get parentsPlayTimeZero => '0 min';
+
+  @override
+  String get parentsPlayTimeUnderMinute => 'Under 1 min';
+
+  @override
+  String parentsPlayTimeMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String parentsPlayTimeHours(int n) {
+    return '$n h';
+  }
+
+  @override
+  String parentsPlayTimeHoursMinutes(int h, int m) {
+    return '$h h $m min';
+  }
+
+  @override
+  String get parentsToday => 'Today';
+
+  @override
+  String get parentsLast7Days => 'Last 7 days';
+
+  @override
+  String get parentsAllTime => 'All time';
+
+  @override
+  String parentsPlayTimeTodayTotal(String today, String total) {
+    return 'Today $today · All time $total';
+  }
+
+  @override
+  String get parentsPlayTimeFootnote =>
+      'Only counts foreground time inside game screens, stored on this device.';
+
+  @override
+  String get parentsAppVersion => 'Funme v1.0.0';
+
+  @override
+  String recordsTitle(String name) {
+    return '$name Records';
+  }
+
+  @override
+  String recordsImportDone(int games, int rounds) {
+    return 'Import complete: $games games, $rounds new rounds.';
+  }
+
+  @override
+  String recordsClearGameTitle(String name) {
+    return 'Clear $name records?';
+  }
+
+  @override
+  String get recordsClearGameMessage =>
+      'This game leaderboard, round history and stars will be erased. Export a JSON backup first.';
+
+  @override
+  String get recordsClearConfirm => 'Clear';
+
+  @override
+  String get recordsSummaryPlays => 'Rounds';
+
+  @override
+  String get recordsSummaryReached => 'Reached';
+
+  @override
+  String get recordsSummaryWins => 'Wins';
+
+  @override
+  String get recordsSummaryBestStars => 'Best stars';
+
+  @override
+  String get recordsSummaryBest => 'Best';
+
+  @override
+  String recordsTabBest(int count) {
+    return 'Best Top 10 ($count)';
+  }
+
+  @override
+  String recordsTabHistory(int count) {
+    return 'Round history ($count)';
+  }
+
+  @override
+  String get recordsEmptyBestTitle => 'No best records yet';
+
+  @override
+  String recordsEmptyBestSubtitleScore(String name) {
+    return 'Play a round of $name and climb the podium!';
+  }
+
+  @override
+  String recordsEmptyBestSubtitleWin(String name) {
+    return 'Win a round of $name to reach the podium!';
+  }
+
+  @override
+  String get recordsPodiumTitle => 'Podium';
+
+  @override
+  String get recordsTop3Title => 'Top 3 details';
+
+  @override
+  String recordsRanksFromFourth(int end) {
+    return 'Ranks 4 – $end';
+  }
+
+  @override
+  String get recordsPodiumVacant => 'Open spot';
+
+  @override
+  String get recordsEmptyHistoryTitle => 'No rounds yet';
+
+  @override
+  String get recordsEmptyHistorySubtitle =>
+      'Every finished round is saved on this device so you can look back anytime.';
+
+  @override
+  String get recordsHistoryTitle => 'Round results';
+
+  @override
+  String recordsHistoryCount(int n) {
+    return '$n rounds';
+  }
+
+  @override
+  String recordsTopRank(int rank) {
+    return 'Top $rank';
+  }
+
+  @override
+  String recordsMetaTime(String time) {
+    return 'Time $time';
+  }
+
+  @override
+  String get recordsExportTitle => 'Export JSON records';
+
+  @override
+  String recordsExportScopeSingle(String name) {
+    return 'Only $name';
+  }
+
+  @override
+  String get recordsExportScopeAll => 'All games';
+
+  @override
+  String recordsChipGames(int n) {
+    return '$n games';
+  }
+
+  @override
+  String recordsChipBest(int n) {
+    return '$n best';
+  }
+
+  @override
+  String recordsChipHistory(int n) {
+    return '$n rounds';
+  }
+
+  @override
+  String recordsExportSavedFile(String fileName) {
+    return 'Saved $fileName';
+  }
+
+  @override
+  String get recordsExportCancelled => 'Save cancelled';
+
+  @override
+  String get recordsExportFailed =>
+      'Could not save the file. You can tap Copy JSON instead.';
+
+  @override
+  String get recordsExportCopied => 'JSON copied to clipboard';
+
+  @override
+  String get recordsExportSaving => 'Saving…';
+
+  @override
+  String get recordsExportSaveFile => 'Save file';
+
+  @override
+  String get recordsExportCopyJson => 'Copy JSON';
+
+  @override
+  String get recordsImportTitle => 'Import JSON records';
+
+  @override
+  String get recordsImportReading => 'Reading…';
+
+  @override
+  String get recordsImportPickFile => 'Choose file';
+
+  @override
+  String get recordsImportPaste => 'Paste clipboard';
+
+  @override
+  String recordsImportFileLoaded(String name) {
+    return 'Loaded file: $name';
+  }
+
+  @override
+  String get recordsImportFileLoadedNoName => 'JSON file loaded';
+
+  @override
+  String get recordsImportPickFailed =>
+      'Could not open the file. You can paste from the clipboard instead.';
+
+  @override
+  String get recordsImportClipboardEmpty =>
+      'There is no text on the clipboard.';
+
+  @override
+  String get recordsImportPasted => 'Pasted from clipboard';
+
+  @override
+  String get recordsImportHint =>
+      'Choose a .json file, or paste the exported JSON here…';
+
+  @override
+  String recordsImportScopeSingle(String name) {
+    return 'Only $name';
+  }
+
+  @override
+  String recordsImportScopeAll(int n) {
+    return 'Import all $n';
+  }
+
+  @override
+  String get recordsImportModeTitle => 'Import mode';
+
+  @override
+  String get recordsImportModeMerge => 'Merge (recommended)';
+
+  @override
+  String get recordsImportModeReplace => 'Replace local records';
+
+  @override
+  String get recordsImportConfirm => 'Import';
+
+  @override
+  String recordsImportValidated(int games, int rounds, int bests) {
+    return 'Check passed · $games games, $rounds rounds, $bests best records';
+  }
+
+  @override
+  String recordsImportIncluded(String names) {
+    return 'Includes: $names';
+  }
+
+  @override
+  String recordsImportMoreGames(String list, int total) {
+    return '$list and $total games in total';
+  }
+
+  @override
+  String get recordsNameSeparator => ', ';
+
+  @override
+  String get recordsMetricScore => 'Score';
+
+  @override
+  String get recordsMetricHarvest => 'Haul';
+
+  @override
+  String get recordsMetricMarbles => 'Marbles won';
+
+  @override
+  String get recordsMetricTime => 'Time';
+
+  @override
+  String get recordsMetricMoves => 'Moves';
+
+  @override
+  String get recordsUnitPoints => 'pts';
+
+  @override
+  String get recordsUnitCoins => 'coins';
+
+  @override
+  String get recordsUnitMarbles => 'marbles';
+
+  @override
+  String get recordsUnitSeconds => 's';
+
+  @override
+  String get recordsUnitMoves => 'moves';
+
+  @override
+  String recordsPointsValue(int n) {
+    return '$n pts';
+  }
+
+  @override
+  String recordsCoinsValue(int n) {
+    return '$n coins';
+  }
+
+  @override
+  String recordsMarblesValue(int n) {
+    return '$n marbles';
+  }
+
+  @override
+  String recordsSecondsValue(int n) {
+    return '$n s';
+  }
+
+  @override
+  String recordsMovesValue(int n) {
+    return '$n moves';
+  }
+
+  @override
+  String get recordsOutcomeReached => 'Goal reached';
+
+  @override
+  String get recordsOutcomeSettled => 'Settled';
+
+  @override
+  String get recordsJsonEmpty => 'The JSON content is empty.';
+
+  @override
+  String get recordsJsonInvalid =>
+      'This is not valid JSON. Check that you copied all of it.';
+
+  @override
+  String get recordsJsonNotObject =>
+      'The top level of the JSON must be an object.';
+
+  @override
+  String get recordsJsonForeign => 'This is not a Funme record file.';
+
+  @override
+  String recordsJsonVersion(int version) {
+    return 'Unsupported record file version (v$version).';
+  }
+
+  @override
+  String get recordsJsonNoGames => 'The games record data is missing.';
+
+  @override
+  String get recordsJsonNoRecords =>
+      'No valid game records were found in this file.';
+
+  @override
+  String get recordsJsonNoCurrentGame =>
+      'This file does not contain records for the current game.';
+
+  @override
+  String get recordsFileSaved => 'JSON file saved';
+
+  @override
+  String get recordsFileExportUnsupported =>
+      'System file export is not available on this platform. Use Copy JSON instead.';
+
+  @override
+  String get recordsFileExportFailed => 'Could not export the file.';
+
+  @override
+  String get recordsFileReadFailed => 'Could not read the JSON file.';
+
+  @override
+  String get recordsFileImportUnsupported =>
+      'System file picking is not available on this platform. Use Paste JSON instead.';
+
+  @override
+  String get recordsFileImportFailed => 'Could not import the file.';
+
+  @override
+  String get recordsFileDownloadStarted => 'JSON file download started';
+
+  @override
+  String recordsFileBrowserExportFailed(String error) {
+    return 'Browser export failed: $error';
+  }
+
+  @override
+  String get recordsFileBrowserReadFailed =>
+      'Could not read the file contents.';
+
+  @override
+  String get recordsFileBrowserReadError =>
+      'Something went wrong while reading the file.';
+
+  @override
+  String recordsFileBrowserPickFailed(String error) {
+    return 'Browser file picker failed: $error';
+  }
+
+  @override
+  String get artGalleryTitle => 'Art gallery';
+
+  @override
+  String get artMascots => 'Mascots';
+
+  @override
+  String get artAnimals => 'Animals';
+
+  @override
+  String get artGameIcons => 'Game icons';
+
+  @override
+  String get animalElephant => 'Elephant';
+
+  @override
+  String get animalLion => 'Lion';
+
+  @override
+  String get animalTiger => 'Tiger';
+
+  @override
+  String get animalLeopard => 'Leopard';
+
+  @override
+  String get animalWolf => 'Wolf';
+
+  @override
+  String get animalDog => 'Dog';
+
+  @override
+  String get animalCat => 'Cat';
+
+  @override
+  String get animalMouse => 'Mouse';
+
+  @override
+  String get animalRabbit => 'Rabbit';
+
+  @override
+  String get animalPanda => 'Panda';
+
+  @override
+  String get animalFrog => 'Frog';
+
+  @override
+  String get animalPig => 'Pig';
+
+  @override
+  String get animalBear => 'Bear';
+
+  @override
+  String get animalChick => 'Chick';
+
+  @override
+  String get animalFox => 'Fox';
+
+  @override
+  String get animalCow => 'Cow';
+
+  @override
+  String get animalMonkey => 'Monkey';
+
+  @override
+  String get animalKoala => 'Koala';
+
+  @override
+  String get animalPenguin => 'Penguin';
+
+  @override
+  String get animalOwl => 'Owl';
+
+  @override
+  String get animalMole => 'Mole';
 }

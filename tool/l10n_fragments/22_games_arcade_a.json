@@ -1,0 +1,240 @@
+{
+  "gameSnakeSpeedTitle": {
+    "en": "Speed",
+    "zh": "速度",
+    "description": "Setup sheet group title for the snake speed."
+  },
+  "gameSnakeSpeedSlow": {
+    "en": "Slow crawl",
+    "zh": "慢慢爬 🐢",
+    "description": "Setup choice for the slowest snake speed."
+  },
+  "gameSnakeSpeedNormal": {
+    "en": "Normal",
+    "zh": "普通",
+    "description": "Setup choice for the normal snake speed."
+  },
+  "gameSnakeSpeedFast": {
+    "en": "Super fast ⚡",
+    "zh": "飞快 ⚡",
+    "description": "Setup choice for the fastest snake speed."
+  },
+  "gameSnakeWallTitle": {
+    "en": "Walls",
+    "zh": "墙壁",
+    "description": "Setup sheet group title for wall behavior."
+  },
+  "gameSnakeWallSolid": {
+    "en": "Hitting a wall ends the round",
+    "zh": "撞墙会输",
+    "description": "Setup choice: solid walls."
+  },
+  "gameSnakeWallWrap": {
+    "en": "Walls wrap around",
+    "zh": "可以穿墙",
+    "description": "Setup choice: wrap-around walls."
+  },
+  "gameSnakeControlsTitle": {
+    "en": "Controls",
+    "zh": "操作",
+    "description": "Setup sheet group title for the control scheme."
+  },
+  "gameSnakeControlsBoth": {
+    "en": "Arrow pad and swipe",
+    "zh": "方向键 + 滑动",
+    "description": "Setup choice: arrow pad plus swipe."
+  },
+  "gameSnakeControlsSwipe": {
+    "en": "Swipe only",
+    "zh": "只用滑动",
+    "description": "Setup choice: swipe only."
+  },
+  "gameSnakeSpeedLabelSlow": {
+    "en": "Slow",
+    "zh": "慢速",
+    "description": "Speed label in the snake round record."
+  },
+  "gameSnakeSpeedLabelFast": {
+    "en": "Fast",
+    "zh": "快速",
+    "description": "Speed label in the snake round record."
+  },
+  "gameSnakeSpeedLabelStandard": {
+    "en": "Standard",
+    "zh": "标准",
+    "description": "Speed label in the snake round record."
+  },
+  "gameSnakeModeClassic": {
+    "en": "Classic · {speed}",
+    "zh": "经典·{speed}",
+    "description": "Snake round mode with solid walls and a speed.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "gameSnakeModeWrap": {
+    "en": "Wrap · {speed}",
+    "zh": "穿墙·{speed}",
+    "description": "Snake round mode with wrap-around walls and a speed.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "gameSnakeSummary": {
+    "en": "Fruit {fruit} · Length {length}",
+    "zh": "水果 {fruit} · 长度 {length}",
+    "description": "Snake round summary shown in the records.",
+    "placeholders": {
+      "fruit": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "gameSnakeWinTitle": {
+    "en": "So awesome!",
+    "zh": "好厉害！",
+    "description": "Result title when the snake round earns stars."
+  },
+  "gameSnakeCrashTitle": {
+    "en": "Crash!",
+    "zh": "撞到啦！",
+    "description": "Result title when the snake crashes."
+  },
+  "gameSnakeWinMessage": {
+    "en": "The snake is nice and full",
+    "zh": "小蛇吃得饱饱的～",
+    "description": "Result message after a good snake round."
+  },
+  "gameSnakeLoseMessage": {
+    "en": "Try again and eat more fruit",
+    "zh": "再来一次，吃更多水果吧",
+    "description": "Result message after the snake crashes."
+  },
+  "gameSnakePaused": {
+    "en": "Paused · Tap to continue",
+    "zh": "暂停中 · 点一下继续",
+    "description": "Paused overlay in Snake."
+  },
+  "gameSnakeGo": {
+    "en": "Go!",
+    "zh": "开始！",
+    "description": "Countdown text when a snake round starts."
+  },
+  "gameMerge2048BoardTitle": {
+    "en": "Board",
+    "zh": "棋盘",
+    "description": "Setup sheet group title for the board size."
+  },
+  "gameMerge2048SizeClassic": {
+    "en": "Classic 4×4",
+    "zh": "经典 4×4",
+    "description": "Setup choice for the classic 4×4 board."
+  },
+  "gameMerge2048SizeRelaxed": {
+    "en": "Relaxed 5×5",
+    "zh": "轻松 5×5",
+    "description": "Setup choice for the easier 5×5 board."
+  },
+  "gameMerge2048Summary": {
+    "en": "Biggest tile {tile}",
+    "zh": "最大方块 {tile}",
+    "description": "Merge2048 round summary shown in the records.",
+    "placeholders": {
+      "tile": {
+        "type": "int"
+      }
+    }
+  },
+  "gameMerge2048WinTitle": {
+    "en": "You made 2048!",
+    "zh": "2048 达成！",
+    "description": "Result title when the player reaches 2048."
+  },
+  "gameMerge2048GreatTitle": {
+    "en": "So awesome!",
+    "zh": "好厉害！",
+    "description": "Result title when the board fills up but stars were earned."
+  },
+  "gameMerge2048NoSpaceTitle": {
+    "en": "No space left",
+    "zh": "没有空位啦",
+    "description": "Result title when no moves remain."
+  },
+  "gameMerge2048WinMessage": {
+    "en": "You merged 2048. Amazing!",
+    "zh": "你合成了 2048，太棒了！",
+    "description": "Result message after reaching 2048."
+  },
+  "gameMerge2048LoseMessage": {
+    "en": "Play again and merge even bigger numbers",
+    "zh": "再来一局，合成更大的数字吧",
+    "description": "Result message after the board fills up."
+  },
+  "gameMerge2048KeepGoing": {
+    "en": "Keep going",
+    "zh": "继续冲刺",
+    "description": "Result button that continues the same 2048 round."
+  },
+  "gameMerge2048Footer": {
+    "en": "Swipe the board and matching numbers merge together",
+    "zh": "滑动屏幕，相同的数字会合在一起",
+    "description": "Footer hint under the 2048 board."
+  },
+  "gameSudokuLevelEasy": {
+    "en": "Easy",
+    "zh": "简单",
+    "description": "Sudoku setup choice and level label."
+  },
+  "gameSudokuLevelNormal": {
+    "en": "Normal",
+    "zh": "普通",
+    "description": "Sudoku setup choice and level label."
+  },
+  "gameSudokuLevelHard": {
+    "en": "Challenge",
+    "zh": "挑战",
+    "description": "Sudoku setup choice and level label."
+  },
+  "gameSudokuSummaryNoHints": {
+    "en": "Cleared with no hints",
+    "zh": "无提示通关",
+    "description": "Sudoku round summary when no hints were used."
+  },
+  "gameSudokuSummaryHints": {
+    "en": "Used {hints} hints",
+    "zh": "使用 {hints} 次提示",
+    "description": "Sudoku round summary with the hint count.",
+    "placeholders": {
+      "hints": {
+        "type": "int"
+      }
+    }
+  },
+  "gameSudokuWinTitle": {
+    "en": "Solved!",
+    "zh": "解开啦！",
+    "description": "Result title after finishing a sudoku."
+  },
+  "gameSudokuWinMessageNoHints": {
+    "en": "You did not use any hints. Amazing!",
+    "zh": "一个提示都没用，太厉害了！",
+    "description": "Result message when the sudoku was solved without hints."
+  },
+  "gameSudokuWinMessageHints": {
+    "en": "You used {hints} hints. Try without hints next time",
+    "zh": "用了 {hints} 次提示，下次试试不用提示吧",
+    "description": "Result message when the sudoku was solved with hints.",
+    "placeholders": {
+      "hints": {
+        "type": "int"
+      }
+    }
+  }
+}

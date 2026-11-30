@@ -15,13 +15,21 @@ import '../../core/widgets/piece_layer.dart';
 import '../../core/widgets/sky_background.dart';
 import '../catalog.dart';
 import 'junqi_rules.dart';
+import '../../l10n/l10n.dart';
 
 const _colors = [Candy.cherry, Candy.ocean];
-const _colorNames = ['红方', '蓝方'];
 
 class JunqiController extends DuelController<JqState, JqAction> {
   final flash = FlashController();
   final ValueNotifier<(int, JqEvent)?> eventAt = ValueNotifier(null);
+
+  /// Set by the page so results and banners follow the current locale.
+  AppLocalizations? l10n;
+
+  /// Shows a banner only when a localized text is available.
+  void _flash(String? text, Candy candy) {
+    if (text != null && text.isNotEmpty) flash.show(text, candy: candy);
+  }
 
   @override
   JqState initialState() => JqState.deal(math.Random());
@@ -34,13 +42,17 @@ class JunqiController extends DuelController<JqState, JqAction> {
 
   @override
   DuelOutcome? judge(JqState state) {
+    final l = l10n;
     final winner = state.winner;
     if (winner != null) {
       return DuelOutcome.win(
-          winner, state.flagTakenBy != null ? '扛走了对方的军旗' : '对方没有能走的棋了');
+          winner,
+          state.flagTakenBy != null
+              ? (l?.gameJunqiWinFlag ?? '')
+              : (l?.gameJunqiWinNoMoves ?? ''));
     }
     if (state.quiet >= JqState.quietLimit) {
-      return const DuelOutcome.draw('四十回合没有吃子');
+      return DuelOutcome.draw(l?.gameJunqiDrawQuiet ?? '');
     }
     return null;
   }
@@ -57,6 +69,7 @@ class JunqiController extends DuelController<JqState, JqAction> {
 
   @override
   void onMovePlayed(JqState before, JqAction move, JqState after) {
+    final l = l10n;
     final at = after.eventAt;
     switch (after.event) {
       case JqEvent.flip:
@@ -67,19 +80,19 @@ class JunqiController extends DuelController<JqState, JqAction> {
         Fx.play(Sfx.capture, buzz: Buzz.medium);
       case JqEvent.trade:
         Fx.play(Sfx.capture, buzz: Buzz.medium);
-        flash.show('同归于尽！', candy: Candy.grape);
+        _flash(l?.gameJunqiFlashTrade, Candy.grape);
       case JqEvent.bomb:
         Fx.play(Sfx.bomb, buzz: Buzz.heavy);
-        flash.show('轰！', candy: Candy.orange);
+        _flash(l?.gameJunqiFlashBomb, Candy.orange);
       case JqEvent.mine:
         Fx.play(Sfx.bomb, buzz: Buzz.heavy);
-        flash.show('踩到地雷！', candy: Candy.orange);
+        _flash(l?.gameJunqiFlashMine, Candy.orange);
       case JqEvent.dig:
         Fx.play(Sfx.combo, buzz: Buzz.medium);
-        flash.show('工兵排雷！', candy: Candy.mint);
+        _flash(l?.gameJunqiFlashDig, Candy.mint);
       case JqEvent.flag:
         Fx.play(Sfx.clear, buzz: Buzz.heavy);
-        flash.show('扛旗！', candy: Candy.sun);
+        _flash(l?.gameJunqiFlashFlag, Candy.sun);
       case JqEvent.none:
         break;
     }
@@ -159,18 +172,27 @@ class _JunqiPageState extends State<JunqiPage> {
     super.dispose();
   }
 
-  DuelSide _side(int player) {
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _controller.l10n = AppLocalizations.of(context);
+  }
+
+  DuelSide _side(AppLocalizations l10n, int player) {
     final color = _controller.state.colors[player];
     if (color < 0) {
-      return DuelSide(player == 0 ? '先手' : '后手', const _TileToken(null),
+      return DuelSide(
+          player == 0 ? l10n.gameJunqiFirstMover : l10n.gameJunqiSecondMover,
+          const _TileToken(null),
           candy: Candy.wood);
     }
-    return DuelSide(_colorNames[color], _TileToken(color),
-        candy: _colors[color]);
+    final name = color == 0 ? l10n.gameJunqiSideRed : l10n.gameJunqiSideBlue;
+    return DuelSide(name, _TileToken(color), candy: _colors[color]);
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return ListenableBuilder(
       listenable: _controller,
       builder: (context, _) => DuelGameFrame<JqState, JqAction>(
@@ -178,7 +200,7 @@ class _JunqiPageState extends State<JunqiPage> {
         controller: _controller,
         scenery: Scenery.mint,
         particles: _particles,
-        sides: [_side(0), _side(1)],
+        sides: [_side(l10n, 0), _side(l10n, 1)],
         board: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 520, maxHeight: 760),
           child: AspectRatio(

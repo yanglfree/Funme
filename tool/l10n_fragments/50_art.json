@@ -1,0 +1,127 @@
+{
+  "artGalleryTitle": {
+    "en": "Art gallery",
+    "zh": "美术图鉴",
+    "description": "Title of the debug art gallery page."
+  },
+  "artMascots": {
+    "en": "Mascots",
+    "zh": "吉祥物",
+    "description": "Art gallery section title."
+  },
+  "artAnimals": {
+    "en": "Animals",
+    "zh": "动物",
+    "description": "Art gallery section title."
+  },
+  "artGameIcons": {
+    "en": "Game icons",
+    "zh": "游戏图标",
+    "description": "Art gallery section title."
+  },
+  "animalElephant": {
+    "en": "Elephant",
+    "zh": "大象",
+    "description": "Localized animal name for the elephant illustration."
+  },
+  "animalLion": {
+    "en": "Lion",
+    "zh": "狮子",
+    "description": "Localized animal name for the lion illustration."
+  },
+  "animalTiger": {
+    "en": "Tiger",
+    "zh": "老虎",
+    "description": "Localized animal name for the tiger illustration."
+  },
+  "animalLeopard": {
+    "en": "Leopard",
+    "zh": "豹子",
+    "description": "Localized animal name for the leopard illustration."
+  },
+  "animalWolf": {
+    "en": "Wolf",
+    "zh": "灰狼",
+    "description": "Localized animal name for the wolf illustration."
+  },
+  "animalDog": {
+    "en": "Dog",
+    "zh": "小狗",
+    "description": "Localized animal name for the dog illustration."
+  },
+  "animalCat": {
+    "en": "Cat",
+    "zh": "小猫",
+    "description": "Localized animal name for the cat illustration."
+  },
+  "animalMouse": {
+    "en": "Mouse",
+    "zh": "老鼠",
+    "description": "Localized animal name for the mouse illustration."
+  },
+  "animalRabbit": {
+    "en": "Rabbit",
+    "zh": "兔子",
+    "description": "Localized animal name for the rabbit illustration."
+  },
+  "animalPanda": {
+    "en": "Panda",
+    "zh": "熊猫",
+    "description": "Localized animal name for the panda illustration."
+  },
+  "animalFrog": {
+    "en": "Frog",
+    "zh": "青蛙",
+    "description": "Localized animal name for the frog illustration."
+  },
+  "animalPig": {
+    "en": "Pig",
+    "zh": "小猪",
+    "description": "Localized animal name for the pig illustration."
+  },
+  "animalBear": {
+    "en": "Bear",
+    "zh": "小熊",
+    "description": "Localized animal name for the bear illustration."
+  },
+  "animalChick": {
+    "en": "Chick",
+    "zh": "小鸡",
+    "description": "Localized animal name for the chick illustration."
+  },
+  "animalFox": {
+    "en": "Fox",
+    "zh": "狐狸",
+    "description": "Localized animal name for the fox illustration."
+  },
+  "animalCow": {
+    "en": "Cow",
+    "zh": "奶牛",
+    "description": "Localized animal name for the cow illustration."
+  },
+  "animalMonkey": {
+    "en": "Monkey",
+    "zh": "猴子",
+    "description": "Localized animal name for the monkey illustration."
+  },
+  "animalKoala": {
+    "en": "Koala",
+    "zh": "考拉",
+    "description": "Localized animal name for the koala illustration."
+  },
+  "animalPenguin": {
+    "en": "Penguin",
+    "zh": "企鹅",
+    "description": "Localized animal name for the penguin illustration."
+  },
+  "animalOwl": {
+    "en": "Owl",
+    "zh": "猫头鹰",
+    "description": "Localized animal name for the owl illustration."
+  },
+  "animalMole": {
+    "en": "Mole",
+    "zh": "地鼠",
+    "description": "Localized animal name for the mole illustration."
+  }
+}

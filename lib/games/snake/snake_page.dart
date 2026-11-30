@@ -94,26 +94,27 @@ class _SnakePageState extends State<SnakePage>
   }
 
   Future<void> _openSetup() async {
+    final l10n = AppLocalizations.of(context);
     final wasPlaying = _phase == _Phase.playing;
     if (wasPlaying) _pause();
     final raw = AppStore.instance.setup(GameCatalog.snake.id) ?? const {};
     final values = await showSetupSheet(
       context,
-      title: '贪吃蛇',
+      title: GameCatalog.snake.copy(l10n).name,
       initial: {for (final e in raw.entries) e.key: '${e.value}'},
-      groups: const [
-        SetupGroup(key: 'speed', title: '速度', choices: [
-          SetupChoice('240', '慢慢爬 🐢', candy: Candy.mint),
-          SetupChoice('190', '普通', candy: Candy.sun),
-          SetupChoice('150', '飞快 ⚡', candy: Candy.cherry),
+      groups: [
+        SetupGroup(key: 'speed', title: l10n.gameSnakeSpeedTitle, choices: [
+          SetupChoice('240', l10n.gameSnakeSpeedSlow, candy: Candy.mint),
+          SetupChoice('190', l10n.gameSnakeSpeedNormal, candy: Candy.sun),
+          SetupChoice('150', l10n.gameSnakeSpeedFast, candy: Candy.cherry),
         ]),
-        SetupGroup(key: 'wrap', title: '墙壁', choices: [
-          SetupChoice('no', '撞墙会输', candy: Candy.orange),
-          SetupChoice('yes', '可以穿墙', candy: Candy.grape),
+        SetupGroup(key: 'wrap', title: l10n.gameSnakeWallTitle, choices: [
+          SetupChoice('no', l10n.gameSnakeWallSolid, candy: Candy.orange),
+          SetupChoice('yes', l10n.gameSnakeWallWrap, candy: Candy.grape),
         ]),
-        SetupGroup(key: 'pad', title: '操作', choices: [
-          SetupChoice('yes', '方向键 + 滑动', candy: Candy.ocean),
-          SetupChoice('no', '只用滑动', candy: Candy.berry),
+        SetupGroup(key: 'pad', title: l10n.gameSnakeControlsTitle, choices: [
+          SetupChoice('yes', l10n.gameSnakeControlsBoth, candy: Candy.ocean),
+          SetupChoice('no', l10n.gameSnakeControlsSwipe, candy: Candy.berry),
         ]),
       ],
     );
@@ -227,11 +228,18 @@ class _SnakePageState extends State<SnakePage>
     setState(() => _phase = _Phase.over);
     await Future<void>.delayed(const Duration(milliseconds: 900));
     if (!mounted) return;
+    final l10n = AppLocalizations.of(context);
     final score = _game.score;
     final stars = SnakeGame.starsFor(score);
     final elapsed = _roundWatch.elapsed.inSeconds;
-    final speedLabel = _baseMs >= 240 ? '慢速' : (_baseMs <= 160 ? '快速' : '标准');
-    final modeLabel = _wrap ? '穿墙·$speedLabel' : '经典·$speedLabel';
+    final speedLabel = _baseMs >= 240
+        ? l10n.gameSnakeSpeedLabelSlow
+        : (_baseMs <= 160
+            ? l10n.gameSnakeSpeedLabelFast
+            : l10n.gameSnakeSpeedLabelStandard);
+    final modeLabel = _wrap
+        ? l10n.gameSnakeModeWrap(speedLabel)
+        : l10n.gameSnakeModeClassic(speedLabel);
     final outcome = AppStore.instance.submit(
       GameCatalog.snake.id,
       stars: stars,
@@ -240,7 +248,7 @@ class _SnakePageState extends State<SnakePage>
       outcome: stars > 0 ? RoundOutcome.win : RoundOutcome.lose,
       durationSeconds: elapsed > 0 ? elapsed : null,
       mode: modeLabel,
-      summary: '水果 ${_game.eaten} · 长度 ${_game.body.length}',
+      summary: l10n.gameSnakeSummary(_game.eaten, _game.body.length),
       stats: {
         'eaten': _game.eaten,
         'length': _game.body.length,
@@ -252,12 +260,16 @@ class _SnakePageState extends State<SnakePage>
     final action = await showResultOverlay(
       context,
       kind: stars > 0 ? ResultKind.win : ResultKind.lose,
-      title: stars > 0 ? '好厉害！' : '撞到啦！',
-      message: stars > 0 ? '小蛇吃得饱饱的～' : '再来一次，吃更多水果吧',
+      title: stars > 0 ? l10n.gameSnakeWinTitle : l10n.gameSnakeCrashTitle,
+      message: stars > 0 ? l10n.gameSnakeWinMessage : l10n.gameSnakeLoseMessage,
       stars: stars,
       newRecord: outcome.newBestScore,
       bestRank: outcome.bestRank,
-      stats: [('分数', '$score'), ('水果', '${_game.eaten}'), ('最高', '$best')],
+      stats: [
+        (l10n.commonScoreLabel, '$score'),
+        (l10n.commonFruitLabel, '${_game.eaten}'),
+        (l10n.commonBestLabel, '$best'),
+      ],
     );
     if (!mounted) return;
     if (action == ResultAction.home) {
@@ -294,15 +306,17 @@ class _SnakePageState extends State<SnakePage>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final copy = GameCatalog.snake.copy(l10n);
     final best = AppStore.instance.record(GameCatalog.snake.id).bestScore ?? 0;
     return Focus(
       focusNode: _focus,
       autofocus: true,
       onKeyEvent: _onKey,
       child: GameScaffold(
-        title: '贪吃蛇',
+        title: copy.name,
         scenery: Scenery.meadow,
-        rules: GameCatalog.snake.copy(AppLocalizations.of(context)).rules,
+        rules: copy.rules,
         onRecords: _openRecords,
         onRestart: _openSetup,
         onConfirmRestart: () async {
@@ -350,10 +364,15 @@ class _SnakePageState extends State<SnakePage>
             runSpacing: 6,
             children: [
               CandyChip(
-                  label: '分数 ${_game.score}', candy: Candy.sun, fontSize: 16),
-              CandyChip(label: '最高 $best', candy: Candy.cream, fontSize: 16),
+                  label: '${l10n.commonScoreLabel} ${_game.score}',
+                  candy: Candy.sun,
+                  fontSize: 16),
               CandyChip(
-                  label: '长度 ${_game.body.length}',
+                  label: '${l10n.commonBestLabel} $best',
+                  candy: Candy.cream,
+                  fontSize: 16),
+              CandyChip(
+                  label: '${l10n.commonLengthLabel} ${_game.body.length}',
                   candy: Candy.mint,
                   fontSize: 16),
             ],
@@ -414,8 +433,9 @@ class _SnakePageState extends State<SnakePage>
                           Positioned.fill(
                             child: ColoredBox(
                               color: Palette.ink.withOpacity(0.35),
-                              child: const Center(
-                                  child: OutlinedText('暂停中 · 点一下继续', size: 26)),
+                              child: Center(
+                                  child: OutlinedText(l10n.gameSnakePaused,
+                                      size: 26)),
                             ),
                           ),
                       ],
@@ -439,6 +459,7 @@ class _Countdown extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return AnimatedBuilder(
       animation: anim,
       builder: (context, _) {
@@ -452,7 +473,7 @@ class _Countdown extends StatelessWidget {
             opacity: (1 - f * 0.6).clamp(0.0, 1.0),
             child: Transform.scale(
               scale: scale,
-              child: OutlinedText(n > 0 ? '$n' : '开始！',
+              child: OutlinedText(n > 0 ? '$n' : l10n.gameSnakeGo,
                   size: 84, color: Candy.sun.face, strokeWidth: 12),
             ),
           ),

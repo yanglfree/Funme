@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/theme/palette.dart';
+import '../../l10n/l10n.dart';
 import 'danzhu_physics.dart';
 import 'danzhu_rules.dart';
 import 'danzhu_theme.dart';
@@ -37,6 +38,7 @@ class MachinePlayfieldModel {
     this.gateOpenProgress = 0,
     this.pegs = const <PegGeometry>[],
     this.litGateIndices = const <int>[],
+    this.winLabel = '',
   });
 
   final MachinePlayfieldPhase phase;
@@ -49,6 +51,9 @@ class MachinePlayfieldModel {
   final double gateOpenProgress;
   final List<PegGeometry> pegs;
   final List<int> litGateIndices;
+
+  /// Localized flash text drawn over a winning gate.
+  final String winLabel;
 
   static final List<PegGeometry> _defaultPegs = List<PegGeometry>.unmodifiable(
     buildPegGeometry(const PegFieldMetrics(
@@ -75,6 +80,7 @@ class MachinePlayfieldModel {
           other.lampPulse == lampPulse &&
           other.gateOpenProgress == gateOpenProgress &&
           identical(other.pegs, pegs) &&
+          other.winLabel == winLabel &&
           listEquals(other.litGateIndices, litGateIndices);
 
   @override
@@ -87,6 +93,7 @@ class MachinePlayfieldModel {
         lampFlowIndex,
         lampPulse,
         gateOpenProgress,
+        winLabel,
         Object.hashAll(litGateIndices),
       );
 }
@@ -143,6 +150,7 @@ class MachinePlayfieldView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final phase = switch (snapshot.hud.phase) {
       MachinePresentationPhase.inserting => MachinePlayfieldPhase.idle,
       MachinePresentationPhase.armed => MachinePlayfieldPhase.armed,
@@ -162,6 +170,7 @@ class MachinePlayfieldView extends StatelessWidget {
         lampPulse: snapshot.visual.tickerPulse,
         gateOpenProgress: gateOpenProgress,
         litGateIndices: snapshot.visual.litGateIndices,
+        winLabel: l10n.gameDanzhuWinFlash,
       ),
     );
   }
@@ -482,13 +491,15 @@ class MachinePlayfieldPainter extends CustomPainter {
               model.phase == MachinePlayfieldPhase.payout ||
               model.phase == MachinePlayfieldPhase.complete)) {
         _paintGlow(canvas, center, 18, color.withOpacity(0.65));
-        _paintText(
-          canvas,
-          '中奖!',
-          _map(Offset(gateCenterX(i), 2.9), size),
-          fontSize: math.max(11, size.width * 0.028),
-          color: Candy.sun.light,
-        );
+        if (model.winLabel.isNotEmpty) {
+          _paintText(
+            canvas,
+            model.winLabel,
+            _map(Offset(gateCenterX(i), 2.9), size),
+            fontSize: math.max(11, size.width * 0.028),
+            color: Candy.sun.light,
+          );
+        }
       }
       final r = on ? 8.0 : 6.0;
       canvas.drawCircle(

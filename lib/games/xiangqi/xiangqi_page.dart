@@ -14,9 +14,19 @@ import '../../core/widgets/piece_layer.dart';
 import '../../core/widgets/sky_background.dart';
 import '../catalog.dart';
 import 'xiangqi_rules.dart';
+import '../../l10n/l10n.dart';
 
 class XiangqiController extends DuelController<XqState, XqMove> {
+  /// Reason codes for the result sheet; the page turns them into copy.
+  static const reasonCheckmate = 'checkmate';
+  static const reasonStalemate = 'stalemate';
+  static const reasonRepetition = 'repetition';
+  static const reasonQuietMoves = 'quietMoves';
+
   final flash = FlashController();
+
+  /// Set by the page so move callbacks can show localized banners.
+  AppLocalizations? l10n;
 
   /// Board index of the last capture, for the particle burst.
   final ValueNotifier<int?> captureAt = ValueNotifier(null);
@@ -34,13 +44,14 @@ class XiangqiController extends DuelController<XqState, XqMove> {
   DuelOutcome? judge(XqState state) {
     if (state.legalMoves().isEmpty) {
       final mated = state.inCheck(state.turn);
-      return DuelOutcome.win(1 - state.turn, mated ? '将死对方' : '对方无棋可走（困毙）');
+      return DuelOutcome.win(1 - state.turn,
+          mated ? reasonCheckmate : reasonStalemate);
     }
     if (state.repetitions >= 3) {
-      return const DuelOutcome.draw('同一局面出现三次');
+      return const DuelOutcome.draw(reasonRepetition);
     }
     if (state.quiet >= XqState.quietLimit) {
-      return const DuelOutcome.draw('六十回合没有吃子');
+      return const DuelOutcome.draw(reasonQuietMoves);
     }
     return null;
   }
@@ -61,9 +72,10 @@ class XiangqiController extends DuelController<XqState, XqMove> {
       Fx.play(Sfx.place, buzz: Buzz.light);
     }
     if (after.inCheck(after.turn) && after.legalMoves().isNotEmpty) {
+      final l10n = this.l10n;
       Future<void>.delayed(const Duration(milliseconds: 260), () {
         Fx.play(Sfx.check, buzz: Buzz.heavy);
-        flash.show('将军！');
+        if (l10n != null) flash.show(l10n.gameXiangqiCheck);
       });
     }
   }
@@ -180,6 +192,12 @@ class _XiangqiPageState extends State<XiangqiPage> {
   final _particles = ParticleController();
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _controller.l10n = AppLocalizations.of(context);
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
     _particles.dispose();
@@ -188,14 +206,24 @@ class _XiangqiPageState extends State<XiangqiPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return DuelGameFrame<XqState, XqMove>(
       info: GameCatalog.xiangqi,
       controller: _controller,
       scenery: Scenery.sunset,
-      sides: const [
-        DuelSide('红方', _PieceToken(true), candy: Candy.cherry),
-        DuelSide('黑方', _PieceToken(false), candy: Candy.slate),
+      sides: [
+        DuelSide(l10n.gameXiangqiRed, const _PieceToken(true),
+            candy: Candy.cherry),
+        DuelSide(l10n.gameXiangqiBlack, const _PieceToken(false),
+            candy: Candy.slate),
       ],
+      describe: (outcome) => switch (outcome.reason) {
+        XiangqiController.reasonCheckmate => l10n.gameXiangqiCheckmateReason,
+        XiangqiController.reasonStalemate => l10n.gameXiangqiStalemateReason,
+        XiangqiController.reasonRepetition => l10n.gameXiangqiRepetitionReason,
+        XiangqiController.reasonQuietMoves => l10n.gameXiangqiQuietReason,
+        _ => null,
+      },
       board: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 560, maxHeight: 640),
         child: AspectRatio(

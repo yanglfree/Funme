@@ -22,6 +22,9 @@ class WeiqiController extends DuelController<WeiqiState, int> {
   bool _showLiberties = false;
   final flash = FlashController();
 
+  /// Set by the page so move callbacks can show localized banners.
+  AppLocalizations? l10n;
+
   bool get showLiberties => _showLiberties;
 
   void setShowLiberties(bool value) {
@@ -44,10 +47,8 @@ class WeiqiController extends DuelController<WeiqiState, int> {
   @override
   DuelOutcome? judge(WeiqiState state) {
     if (!state.over) return null;
-    final score = state.score();
-    final reason =
-        '黑 ${score.blackTotal.toStringAsFixed(0)} 目 · 白 ${score.whiteTotal.toStringAsFixed(1)} 目';
-    return DuelOutcome.win(score.winner, reason);
+    // The score line is produced by the page, which has the localization.
+    return DuelOutcome.win(state.score().winner);
   }
 
   @override
@@ -69,19 +70,26 @@ class WeiqiController extends DuelController<WeiqiState, int> {
   @override
   Future<void> requestHint() async {
     await super.requestHint();
-    if (hint == WeiqiState.passMove) {
-      flash.show('建议：停一手', candy: Candy.sun);
+    final l10n = this.l10n;
+    if (l10n != null && hint == WeiqiState.passMove) {
+      flash.show(l10n.gameWeiqiHintPass, candy: Candy.sun);
     }
   }
 
   @override
   void onMovePlayed(WeiqiState before, int move, WeiqiState after) {
+    final l10n = this.l10n;
     if (move == WeiqiState.passMove) {
       Fx.play(Sfx.turn, buzz: Buzz.light);
+      if (l10n == null) return;
       if (after.over) {
-        flash.show('双方停一手，数子结算！', candy: Candy.sun);
+        flash.show(l10n.gameWeiqiBothPass, candy: Candy.sun);
       } else {
-        flash.show(before.turn == 0 ? '黑棋停一手' : '白棋停一手', candy: Candy.grape);
+        flash.show(
+            before.turn == 0
+                ? l10n.gameWeiqiPassBlack
+                : l10n.gameWeiqiPassWhite,
+            candy: Candy.grape);
       }
       return;
     }
@@ -92,8 +100,9 @@ class WeiqiController extends DuelController<WeiqiState, int> {
         const Duration(milliseconds: 120),
         () => Fx.play(Sfx.flip, volume: 0.8),
       );
-      if (after.lastCaptured.length >= 2) {
-        flash.show('提掉 ${after.lastCaptured.length} 子！', candy: Candy.mint);
+      if (l10n != null && after.lastCaptured.length >= 2) {
+        flash.show(l10n.gameWeiqiCaptureFlash(after.lastCaptured.length),
+            candy: Candy.mint);
       }
     }
   }
@@ -214,6 +223,12 @@ class _WeiqiPageState extends State<WeiqiPage> {
   final _controller = WeiqiController();
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _controller.l10n = AppLocalizations.of(context);
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
     super.dispose();
@@ -239,31 +254,39 @@ class _WeiqiPageState extends State<WeiqiPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return DuelGameFrame<WeiqiState, int>(
       info: GameCatalog.weiqi,
       controller: _controller,
       scenery: Scenery.meadow,
-      sides: const [
-        DuelSide('黑棋', StoneToken(0), candy: Candy.slate),
-        DuelSide('白棋', StoneToken(1), candy: Candy.cream),
+      sides: [
+        DuelSide(l10n.gameWeiqiBlack, const StoneToken(0), candy: Candy.slate),
+        DuelSide(l10n.gameWeiqiWhite, const StoneToken(1), candy: Candy.cream),
       ],
+      describe: (outcome) {
+        final score = _controller.state.score();
+        return l10n.gameWeiqiScore(
+          score.blackTotal.toStringAsFixed(0),
+          score.whiteTotal.toStringAsFixed(1),
+        );
+      },
       setupGroups: [
-        ...duelSetupGroups(AppLocalizations.of(context)),
-        const SetupGroup(
+        ...duelSetupGroups(l10n),
+        SetupGroup(
           key: 'size',
-          title: '棋盘大小',
+          title: l10n.gameWeiqiBoardSize,
           choices: [
-            SetupChoice('9', '小 9×9', candy: Candy.mint),
-            SetupChoice('13', '中 13×13', candy: Candy.sun),
-            SetupChoice('19', '标准 19×19', candy: Candy.orange),
+            SetupChoice('9', l10n.gameWeiqiSizeSmall, candy: Candy.mint),
+            SetupChoice('13', l10n.gameWeiqiSizeMedium, candy: Candy.sun),
+            SetupChoice('19', l10n.gameWeiqiSizeStandard, candy: Candy.orange),
           ],
         ),
-        const SetupGroup(
+        SetupGroup(
           key: 'liberties',
-          title: '显示气数',
+          title: l10n.gameWeiqiLibertiesTitle,
           choices: [
-            SetupChoice('off', '关闭', candy: Candy.slate),
-            SetupChoice('on', '开启', candy: Candy.mint),
+            SetupChoice('off', l10n.gameWeiqiLibertiesOff, candy: Candy.slate),
+            SetupChoice('on', l10n.gameWeiqiLibertiesOn, candy: Candy.mint),
           ],
         ),
       ],
@@ -275,7 +298,7 @@ class _WeiqiPageState extends State<WeiqiPage> {
         SizedBox(
           width: 102,
           child: CandyButton(
-            label: '停一手',
+            label: l10n.gameWeiqiPass,
             icon: Icons.skip_next_rounded,
             candy: Candy.mint,
             width: double.infinity,
@@ -348,6 +371,7 @@ class _WeiqiStatusBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
       decoration: BoxDecoration(
@@ -360,14 +384,16 @@ class _WeiqiStatusBar extends StatelessWidget {
         children: [
           const SizedBox(width: 18, height: 18, child: StoneToken(0)),
           const SizedBox(width: 5),
-          Text('提 ${state.captures[0]}', style: FunText.body(size: 13)),
+          Text(l10n.gameWeiqiCapturesLabel(state.captures[0]),
+              style: FunText.body(size: 13)),
           const SizedBox(width: 14),
           const SizedBox(width: 18, height: 18, child: StoneToken(1)),
           const SizedBox(width: 5),
-          Text('提 ${state.captures[1]}', style: FunText.body(size: 13)),
+          Text(l10n.gameWeiqiCapturesLabel(state.captures[1]),
+              style: FunText.body(size: 13)),
           const SizedBox(width: 14),
           Text(
-            '贴 ${state.komi} 目',
+            l10n.gameWeiqiKomi('${state.komi}'),
             style: FunText.caption(size: 12, color: Palette.inkSoft),
           ),
         ],
@@ -384,10 +410,11 @@ class _LibertiesToggle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Semantics(
       button: true,
       toggled: enabled,
-      label: '显示气数',
+      label: l10n.gameWeiqiLibertiesTitle,
       child: GestureDetector(
         onTap: onTap,
         child: Container(
@@ -408,7 +435,7 @@ class _LibertiesToggle extends StatelessWidget {
                 color: Palette.ink,
               ),
               const SizedBox(width: 4),
-              Text('气数', style: FunText.body(size: 13)),
+              Text(l10n.gameWeiqiLibertiesShort, style: FunText.body(size: 13)),
               const SizedBox(width: 5),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
@@ -418,7 +445,9 @@ class _LibertiesToggle extends StatelessWidget {
                   border: Border.all(color: Palette.ink, width: 1.5),
                 ),
                 child: Text(
-                  enabled ? '开' : '关',
+                  enabled
+                      ? l10n.gameWeiqiSwitchOn
+                      : l10n.gameWeiqiSwitchOff,
                   style: FunText.caption(size: 11, color: Palette.ink),
                 ),
               ),
@@ -484,15 +513,18 @@ class _WeiqiBoardState extends State<_WeiqiBoard>
   }
 
   void _up() {
+    final l10n = AppLocalizations.of(context);
     final i = _ghost;
     setState(() => _ghost = null);
     if (i == null || !widget.controller.canHumanAct) return;
     if (!_state.isLegal(i)) {
       Fx.error();
       if (i == _state.koPoint) {
-        widget.controller.flash.show('打劫，不能立刻提回！', candy: Candy.cherry);
+        widget.controller.flash.show(l10n.gameWeiqiKoWarning,
+            candy: Candy.cherry);
       } else if (_state.cells[i] < 0) {
-        widget.controller.flash.show('禁着点，不能自杀哦！', candy: Candy.cherry);
+        widget.controller.flash.show(l10n.gameWeiqiSuicideWarning,
+            candy: Candy.cherry);
       }
       return;
     }

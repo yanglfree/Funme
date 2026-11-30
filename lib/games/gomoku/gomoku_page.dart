@@ -29,8 +29,8 @@ class GomokuController extends DuelController<GomokuState, int> {
   @override
   DuelOutcome? judge(GomokuState state) {
     final winner = state.winner;
-    if (winner != null) return DuelOutcome.win(winner, '五子连珠');
-    if (state.isFull) return const DuelOutcome.draw('棋盘下满啦');
+    if (winner != null) return DuelOutcome.win(winner);
+    if (state.isFull) return const DuelOutcome.draw();
     return null;
   }
 
@@ -143,23 +143,27 @@ class _GomokuPageState extends State<GomokuPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return DuelGameFrame<GomokuState, int>(
       info: GameCatalog.gomoku,
       controller: _controller,
       scenery: Scenery.meadow,
-      sides: const [
-        DuelSide('黑棋', StoneToken(0), candy: Candy.slate),
-        DuelSide('白棋', StoneToken(1), candy: Candy.cream),
+      sides: [
+        DuelSide(l10n.gameGomokuBlack, const StoneToken(0), candy: Candy.slate),
+        DuelSide(l10n.gameGomokuWhite, const StoneToken(1), candy: Candy.cream),
       ],
+      describe: (outcome) => outcome.winner == null
+          ? l10n.gameGomokuBoardFullReason
+          : l10n.gameGomokuFiveInRowReason,
       setupGroups: [
-        ...duelSetupGroups(AppLocalizations.of(context)),
-        const SetupGroup(
+        ...duelSetupGroups(l10n),
+        SetupGroup(
           key: 'size',
-          title: '棋盘大小',
+          title: l10n.gameGomokuBoardSize,
           choices: [
-            SetupChoice('9', '小 9×9', candy: Candy.mint),
-            SetupChoice('13', '中 13×13', candy: Candy.sun),
-            SetupChoice('15', '大 15×15', candy: Candy.orange),
+            SetupChoice('9', l10n.gameGomokuSizeSmall, candy: Candy.mint),
+            SetupChoice('13', l10n.gameGomokuSizeMedium, candy: Candy.sun),
+            SetupChoice('15', l10n.gameGomokuSizeLarge, candy: Candy.orange),
           ],
         ),
       ],

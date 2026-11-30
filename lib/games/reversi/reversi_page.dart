@@ -14,9 +14,13 @@ import '../../core/widgets/flash_banner.dart';
 import '../../core/widgets/sky_background.dart';
 import '../catalog.dart';
 import 'reversi_rules.dart';
+import '../../l10n/l10n.dart';
 
 class ReversiController extends DuelController<RvState, int> {
   final flash = FlashController();
+
+  /// Set by the page so move callbacks can show localized banners.
+  AppLocalizations? l10n;
 
   @override
   RvState initialState() => RvState.initial();
@@ -32,9 +36,9 @@ class ReversiController extends DuelController<RvState, int> {
     if (!state.over) return null;
     final b = state.count(0);
     final w = state.count(1);
-    if (b == w) return DuelOutcome.draw('$b 比 $w');
-    return DuelOutcome.win(
-        b > w ? 0 : 1, '${math.max(b, w)} 比 ${math.min(b, w)}');
+    // The score line is produced by the page, which has the localization.
+    if (b == w) return const DuelOutcome.draw();
+    return DuelOutcome.win(b > w ? 0 : 1);
   }
 
   @override
@@ -51,8 +55,13 @@ class ReversiController extends DuelController<RvState, int> {
           () => Fx.play(Sfx.flip, volume: 0.7));
     }
     if (after.passed && !after.over) {
+      final l10n = this.l10n;
       Future<void>.delayed(const Duration(milliseconds: 700), () {
-        flash.show(after.turn == 0 ? '白棋没地方下，跳过！' : '黑棋没地方下，跳过！',
+        if (l10n == null) return;
+        flash.show(
+            after.turn == 0
+                ? l10n.gameReversiSkipWhite
+                : l10n.gameReversiSkipBlack,
             candy: Candy.grape);
       });
     }
@@ -117,6 +126,12 @@ class _ReversiPageState extends State<ReversiPage> {
   final _controller = ReversiController();
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _controller.l10n = AppLocalizations.of(context);
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
     super.dispose();
@@ -124,6 +139,7 @@ class _ReversiPageState extends State<ReversiPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return ListenableBuilder(
       listenable: _controller,
       builder: (context, _) {
@@ -133,11 +149,17 @@ class _ReversiPageState extends State<ReversiPage> {
           controller: _controller,
           scenery: Scenery.mint,
           sides: [
-            DuelSide('黑棋 ${s.count(0)}', const StoneToken(0),
+            DuelSide(l10n.gameReversiBlackScore(s.count(0)),
+                const StoneToken(0),
                 candy: Candy.slate),
-            DuelSide('白棋 ${s.count(1)}', const StoneToken(1),
+            DuelSide(l10n.gameReversiWhiteScore(s.count(1)),
+                const StoneToken(1),
                 candy: Candy.cream),
           ],
+          describe: (outcome) => l10n.gameReversiScore(
+            '${math.max(s.count(0), s.count(1))}',
+            '${math.min(s.count(0), s.count(1))}',
+          ),
           board: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560, maxHeight: 560),
             child: AspectRatio(

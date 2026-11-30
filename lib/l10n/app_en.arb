@@ -676,5 +676,1979 @@
   "gameDanzhuRule2": "Tap \"Start\" to draw this round's lucky multiplier — all matching prize holes light up.",
   "gameDanzhuRule3": "Drag down (or tap) the plunger on the right to build power, then release to fire the steel ball into the pins!",
   "gameDanzhuRule4": "If the ball lands in a lit prize hole, you win marbles equal to \"marbles in × multiplier\", and a lucky point card may drop out.",
-  "gameDanzhuRule5": "Tap \"Cash out\" below at any time to see your winnings and star rating; progress is saved automatically if you leave."
+  "gameDanzhuRule5": "Tap \"Cash out\" below at any time to see your winnings and star rating; progress is saved automatically if you leave.",
+  "gameTictactoeTeamCross": "Team Cross",
+  "@gameTictactoeTeamCross": {
+    "description": "Side name for the X player in Tic-Tac-Toe."
+  },
+  "gameTictactoeTeamCircle": "Team Circle",
+  "@gameTictactoeTeamCircle": {
+    "description": "Side name for the O player in Tic-Tac-Toe."
+  },
+  "gameTictactoeLineReason": "Three in a row",
+  "@gameTictactoeLineReason": {
+    "description": "Winning reason in Tic-Tac-Toe."
+  },
+  "gameTictactoeBoardFullReason": "The board is full",
+  "@gameTictactoeBoardFullReason": {
+    "description": "Draw reason in Tic-Tac-Toe."
+  },
+  "gameGomokuBlack": "Black",
+  "@gameGomokuBlack": {
+    "description": "Name of the black side in Gomoku."
+  },
+  "gameGomokuWhite": "White",
+  "@gameGomokuWhite": {
+    "description": "Name of the white side in Gomoku."
+  },
+  "gameGomokuFiveInRowReason": "Five in a row",
+  "@gameGomokuFiveInRowReason": {
+    "description": "Winning reason in Gomoku."
+  },
+  "gameGomokuBoardFullReason": "The board is full",
+  "@gameGomokuBoardFullReason": {
+    "description": "Draw reason in Gomoku."
+  },
+  "gameGomokuBoardSize": "Board size",
+  "@gameGomokuBoardSize": {
+    "description": "Setup group title for the board size in Gomoku."
+  },
+  "gameGomokuSizeSmall": "Small 9×9",
+  "@gameGomokuSizeSmall": {
+    "description": "Smallest Gomoku board size choice."
+  },
+  "gameGomokuSizeMedium": "Medium 13×13",
+  "@gameGomokuSizeMedium": {
+    "description": "Medium Gomoku board size choice."
+  },
+  "gameGomokuSizeLarge": "Large 15×15",
+  "@gameGomokuSizeLarge": {
+    "description": "Largest Gomoku board size choice."
+  },
+  "gameWeiqiBlack": "Black",
+  "@gameWeiqiBlack": {
+    "description": "Name of the black side in Go."
+  },
+  "gameWeiqiWhite": "White",
+  "@gameWeiqiWhite": {
+    "description": "Name of the white side in Go."
+  },
+  "gameWeiqiScore": "Black {black} points · White {white} points",
+  "@gameWeiqiScore": {
+    "description": "Final score line of a Go game; the totals are already formatted numbers.",
+    "placeholders": {
+      "black": {
+        "type": "String"
+      },
+      "white": {
+        "type": "String"
+      }
+    }
+  },
+  "gameWeiqiBoardSize": "Board size",
+  "@gameWeiqiBoardSize": {
+    "description": "Setup group title for the board size in Go."
+  },
+  "gameWeiqiSizeSmall": "Small 9×9",
+  "@gameWeiqiSizeSmall": {
+    "description": "Smallest Go board size choice."
+  },
+  "gameWeiqiSizeMedium": "Medium 13×13",
+  "@gameWeiqiSizeMedium": {
+    "description": "Medium Go board size choice."
+  },
+  "gameWeiqiSizeStandard": "Standard 19×19",
+  "@gameWeiqiSizeStandard": {
+    "description": "Full size Go board choice."
+  },
+  "gameWeiqiLibertiesTitle": "Show liberties",
+  "@gameWeiqiLibertiesTitle": {
+    "description": "Setup group title and toggle label for the liberty counters in Go."
+  },
+  "gameWeiqiLibertiesOff": "Off",
+  "@gameWeiqiLibertiesOff": {
+    "description": "Setup choice that hides the liberty counters in Go."
+  },
+  "gameWeiqiLibertiesOn": "On",
+  "@gameWeiqiLibertiesOn": {
+    "description": "Setup choice that shows the liberty counters in Go."
+  },
+  "gameWeiqiLibertiesShort": "Liberties",
+  "@gameWeiqiLibertiesShort": {
+    "description": "Short label of the liberty counter toggle above the Go board."
+  },
+  "gameWeiqiSwitchOn": "On",
+  "@gameWeiqiSwitchOn": {
+    "description": "Tiny switch caption when the liberty display is on."
+  },
+  "gameWeiqiSwitchOff": "Off",
+  "@gameWeiqiSwitchOff": {
+    "description": "Tiny switch caption when the liberty display is off."
+  },
+  "gameWeiqiPass": "Pass",
+  "@gameWeiqiPass": {
+    "description": "Button that passes the turn in Go."
+  },
+  "gameWeiqiHintPass": "Hint: pass this turn",
+  "@gameWeiqiHintPass": {
+    "description": "Banner shown when the best hint in Go is to pass."
+  },
+  "gameWeiqiBothPass": "Both sides passed. Counting time!",
+  "@gameWeiqiBothPass": {
+    "description": "Banner shown when two passes in a row end the Go game."
+  },
+  "gameWeiqiPassBlack": "Black passes",
+  "@gameWeiqiPassBlack": {
+    "description": "Banner shown when the black side passes in Go."
+  },
+  "gameWeiqiPassWhite": "White passes",
+  "@gameWeiqiPassWhite": {
+    "description": "Banner shown when the white side passes in Go."
+  },
+  "gameWeiqiCaptureFlash": "Captured {n} stones!",
+  "@gameWeiqiCaptureFlash": {
+    "description": "Banner shown after capturing several stones in Go.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameWeiqiCapturesLabel": "Captured {n}",
+  "@gameWeiqiCapturesLabel": {
+    "description": "Capture counter next to each side in the Go status bar.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameWeiqiKomi": "White bonus {komi}",
+  "@gameWeiqiKomi": {
+    "description": "Komi value shown in the Go status bar.",
+    "placeholders": {
+      "komi": {
+        "type": "String"
+      }
+    }
+  },
+  "gameWeiqiKoWarning": "Ko! You cannot recapture right away.",
+  "@gameWeiqiKoWarning": {
+    "description": "Banner shown when the player tries an illegal ko recapture in Go."
+  },
+  "gameWeiqiSuicideWarning": "No liberties there. Try another spot!",
+  "@gameWeiqiSuicideWarning": {
+    "description": "Banner shown when the player tries a suicide move in Go."
+  },
+  "gameXiangqiRed": "Red",
+  "@gameXiangqiRed": {
+    "description": "Name of the red side in Chinese Chess."
+  },
+  "gameXiangqiBlack": "Black",
+  "@gameXiangqiBlack": {
+    "description": "Name of the black side in Chinese Chess."
+  },
+  "gameXiangqiCheckmateReason": "checkmate",
+  "@gameXiangqiCheckmateReason": {
+    "description": "Winning reason in Chinese Chess."
+  },
+  "gameXiangqiStalemateReason": "no legal moves left",
+  "@gameXiangqiStalemateReason": {
+    "description": "Winning reason in Chinese Chess when the loser is stuck."
+  },
+  "gameXiangqiRepetitionReason": "the same position appeared three times",
+  "@gameXiangqiRepetitionReason": {
+    "description": "Draw reason in Chinese Chess."
+  },
+  "gameXiangqiQuietReason": "no capture in 60 moves",
+  "@gameXiangqiQuietReason": {
+    "description": "Draw reason in Chinese Chess when no piece was captured for a long time."
+  },
+  "gameXiangqiCheck": "Check!",
+  "@gameXiangqiCheck": {
+    "description": "Banner shown when a move puts the rival general in check."
+  },
+  "gameReversiBlackScore": "Black {n}",
+  "@gameReversiBlackScore": {
+    "description": "Black side name with its stone count in Reversi.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameReversiWhiteScore": "White {n}",
+  "@gameReversiWhiteScore": {
+    "description": "White side name with its stone count in Reversi.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameReversiScore": "{black} to {white}",
+  "@gameReversiScore": {
+    "description": "Final score line of a Reversi game, winner count first.",
+    "placeholders": {
+      "black": {
+        "type": "String"
+      },
+      "white": {
+        "type": "String"
+      }
+    }
+  },
+  "gameReversiSkipWhite": "White has no move. Skipped!",
+  "@gameReversiSkipWhite": {
+    "description": "Banner shown when the white side has to skip a turn in Reversi."
+  },
+  "gameReversiSkipBlack": "Black has no move. Skipped!",
+  "@gameReversiSkipBlack": {
+    "description": "Banner shown when the black side has to skip a turn in Reversi."
+  },
+  "gameConnect4Red": "Red",
+  "@gameConnect4Red": {
+    "description": "Name of the red side in Connect Four."
+  },
+  "gameConnect4Yellow": "Yellow",
+  "@gameConnect4Yellow": {
+    "description": "Name of the yellow side in Connect Four."
+  },
+  "gameConnect4LineReason": "Four in a row",
+  "@gameConnect4LineReason": {
+    "description": "Winning reason in Connect Four."
+  },
+  "gameConnect4BoardFullReason": "The board is full",
+  "@gameConnect4BoardFullReason": {
+    "description": "Draw reason in Connect Four."
+  },
+  "gameJungleSideRed": "Red team",
+  "@gameJungleSideRed": {
+    "description": "Side name of the red team in Jungle Chess."
+  },
+  "gameJungleSideBlue": "Blue team",
+  "@gameJungleSideBlue": {
+    "description": "Side name of the blue team in Jungle Chess."
+  },
+  "gameJungleWinDen": "Charged into the enemy den",
+  "@gameJungleWinDen": {
+    "description": "Result reason in Jungle Chess when a den is captured."
+  },
+  "gameJungleWinNoMoves": "The opponent has no moves left",
+  "@gameJungleWinNoMoves": {
+    "description": "Result reason in Jungle Chess when the opponent is stuck."
+  },
+  "gameJungleDrawQuiet": "Fifty rounds with no captures",
+  "@gameJungleDrawQuiet": {
+    "description": "Result reason in Jungle Chess when the round ends in a draw."
+  },
+  "gameJungleMouseEatsElephant": "Mouse eats elephant!",
+  "@gameJungleMouseEatsElephant": {
+    "description": "Flash banner in Jungle Chess when the mouse captures the elephant."
+  },
+  "gameJungleLionJumpsRiver": "Lion jumps the river!",
+  "@gameJungleLionJumpsRiver": {
+    "description": "Flash banner in Jungle Chess when the lion jumps across the river."
+  },
+  "gameJungleTigerJumpsRiver": "Tiger jumps the river!",
+  "@gameJungleTigerJumpsRiver": {
+    "description": "Flash banner in Jungle Chess when the tiger jumps across the river."
+  },
+  "gameJunqiSideRed": "Red side",
+  "@gameJunqiSideRed": {
+    "description": "Side name of the red side in Army Chess."
+  },
+  "gameJunqiSideBlue": "Blue side",
+  "@gameJunqiSideBlue": {
+    "description": "Side name of the blue side in Army Chess."
+  },
+  "gameJunqiFirstMover": "First to move",
+  "@gameJunqiFirstMover": {
+    "description": "Side name before the first piece is flipped in Army Chess."
+  },
+  "gameJunqiSecondMover": "Second to move",
+  "@gameJunqiSecondMover": {
+    "description": "Side name of the second player before colors are known in Army Chess."
+  },
+  "gameJunqiWinFlag": "Carried off the enemy flag",
+  "@gameJunqiWinFlag": {
+    "description": "Result reason in Army Chess when a flag is captured."
+  },
+  "gameJunqiWinNoMoves": "The opponent has no moves left",
+  "@gameJunqiWinNoMoves": {
+    "description": "Result reason in Army Chess when the opponent is stuck."
+  },
+  "gameJunqiDrawQuiet": "Forty rounds with no captures",
+  "@gameJunqiDrawQuiet": {
+    "description": "Result reason in Army Chess when the round ends in a draw."
+  },
+  "gameJunqiFlashTrade": "Both pieces are gone!",
+  "@gameJunqiFlashTrade": {
+    "description": "Flash banner in Army Chess when equal ranks both disappear."
+  },
+  "gameJunqiFlashBomb": "Boom!",
+  "@gameJunqiFlashBomb": {
+    "description": "Flash banner in Army Chess when a bomb explodes."
+  },
+  "gameJunqiFlashMine": "Stepped on a mine!",
+  "@gameJunqiFlashMine": {
+    "description": "Flash banner in Army Chess when a piece steps on a mine."
+  },
+  "gameJunqiFlashDig": "Engineer clears the mine!",
+  "@gameJunqiFlashDig": {
+    "description": "Flash banner in Army Chess when an engineer clears a mine."
+  },
+  "gameJunqiFlashFlag": "Flag captured!",
+  "@gameJunqiFlashFlag": {
+    "description": "Flash banner in Army Chess when a flag is captured."
+  },
+  "gameCheckersCampRed": "Red",
+  "@gameCheckersCampRed": {
+    "description": "Seat name of the red camp in Chinese Checkers."
+  },
+  "gameCheckersCampYellow": "Yellow",
+  "@gameCheckersCampYellow": {
+    "description": "Seat name of the yellow camp in Chinese Checkers."
+  },
+  "gameCheckersCampGreen": "Green",
+  "@gameCheckersCampGreen": {
+    "description": "Seat name of the green camp in Chinese Checkers."
+  },
+  "gameCheckersCampBlue": "Blue",
+  "@gameCheckersCampBlue": {
+    "description": "Seat name of the blue camp in Chinese Checkers."
+  },
+  "gameCheckersCampPurple": "Purple",
+  "@gameCheckersCampPurple": {
+    "description": "Seat name of the purple camp in Chinese Checkers."
+  },
+  "gameCheckersCampOrange": "Orange",
+  "@gameCheckersCampOrange": {
+    "description": "Seat name of the orange camp in Chinese Checkers."
+  },
+  "gameCheckersWinAllHome": "Every marble hopped into the opposite camp",
+  "@gameCheckersWinAllHome": {
+    "description": "Result reason in Chinese Checkers when a seat fills its camp."
+  },
+  "gameCheckersWinFarthest": "Travelled the furthest",
+  "@gameCheckersWinFarthest": {
+    "description": "Result reason in Chinese Checkers when time runs out."
+  },
+  "gameLudoColorRed": "Red",
+  "@gameLudoColorRed": {
+    "description": "Seat name of the red airport in Ludo."
+  },
+  "gameLudoColorYellow": "Yellow",
+  "@gameLudoColorYellow": {
+    "description": "Seat name of the yellow airport in Ludo."
+  },
+  "gameLudoColorBlue": "Blue",
+  "@gameLudoColorBlue": {
+    "description": "Seat name of the blue airport in Ludo."
+  },
+  "gameLudoColorGreen": "Green",
+  "@gameLudoColorGreen": {
+    "description": "Seat name of the green airport in Ludo."
+  },
+  "gameLudoProgressRestored": "Picked up your last game",
+  "@gameLudoProgressRestored": {
+    "description": "Flash banner when a saved Ludo round is restored."
+  },
+  "gameLudoWinAllHome": "All planes made it home safely",
+  "@gameLudoWinAllHome": {
+    "description": "Result reason in Ludo when every plane is home."
+  },
+  "gameLudoTripleSix": "Three 6s in a row! Back to the hangar",
+  "@gameLudoTripleSix": {
+    "description": "Flash banner in Ludo for the three-6s penalty."
+  },
+  "gameLudoNoMoves": "No plane can move",
+  "@gameLudoNoMoves": {
+    "description": "Flash banner in Ludo when the roll cannot move any plane."
+  },
+  "gameLudoTakeoff": "Takeoff!",
+  "@gameLudoTakeoff": {
+    "description": "Flash banner in Ludo when a plane leaves the hangar."
+  },
+  "gameLudoJump": "Jump!",
+  "@gameLudoJump": {
+    "description": "Flash banner in Ludo when a plane jumps forward on its own color."
+  },
+  "gameLudoFly": "Flying over!",
+  "@gameLudoFly": {
+    "description": "Flash banner in Ludo when a plane flies along the dotted line."
+  },
+  "gameLudoHome": "Home!",
+  "@gameLudoHome": {
+    "description": "Flash banner in Ludo when a plane reaches the center."
+  },
+  "gameLudoBomb": "Air strike! Send them home!",
+  "@gameLudoBomb": {
+    "description": "Flash banner in Ludo when a flight path knocks planes back."
+  },
+  "gameLudoCrash": "Crash!",
+  "@gameLudoCrash": {
+    "description": "Flash banner in Ludo when a plane is knocked back to its airport."
+  },
+  "gameLudoPlanesTitle": "Planes per player",
+  "@gameLudoPlanesTitle": {
+    "description": "Setup group title in Ludo."
+  },
+  "gameLudoPlanesTwo": "2 planes (quick)",
+  "@gameLudoPlanesTwo": {
+    "description": "Setup choice for a short Ludo round."
+  },
+  "gameLudoPlanesFour": "4 planes (standard)",
+  "@gameLudoPlanesFour": {
+    "description": "Setup choice for a standard Ludo round."
+  },
+  "gameLudoComputerRolling": "{color} computer is rolling…",
+  "@gameLudoComputerRolling": {
+    "description": "Dice prompt while the computer rolls in Ludo.",
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "gameLudoComputerThinking": "{color} computer is thinking…",
+  "@gameLudoComputerThinking": {
+    "description": "Dice prompt while the computer picks a plane in Ludo.",
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "gameLudoTapDice": "Tap the dice!",
+  "@gameLudoTapDice": {
+    "description": "Dice prompt when it is the player's turn to roll in Ludo."
+  },
+  "gameLudoNeedTakeoffRoll": "Roll a 1, 3, 5 or 6 to take off",
+  "@gameLudoNeedTakeoffRoll": {
+    "description": "Dice prompt when no plane can move in Ludo."
+  },
+  "gameLudoTapPlane": "Tap a glowing plane",
+  "@gameLudoTapPlane": {
+    "description": "Dice prompt when the player must pick a plane in Ludo."
+  },
+  "gameSnakeSpeedTitle": "Speed",
+  "@gameSnakeSpeedTitle": {
+    "description": "Setup sheet group title for the snake speed."
+  },
+  "gameSnakeSpeedSlow": "Slow crawl",
+  "@gameSnakeSpeedSlow": {
+    "description": "Setup choice for the slowest snake speed."
+  },
+  "gameSnakeSpeedNormal": "Normal",
+  "@gameSnakeSpeedNormal": {
+    "description": "Setup choice for the normal snake speed."
+  },
+  "gameSnakeSpeedFast": "Super fast ⚡",
+  "@gameSnakeSpeedFast": {
+    "description": "Setup choice for the fastest snake speed."
+  },
+  "gameSnakeWallTitle": "Walls",
+  "@gameSnakeWallTitle": {
+    "description": "Setup sheet group title for wall behavior."
+  },
+  "gameSnakeWallSolid": "Hitting a wall ends the round",
+  "@gameSnakeWallSolid": {
+    "description": "Setup choice: solid walls."
+  },
+  "gameSnakeWallWrap": "Walls wrap around",
+  "@gameSnakeWallWrap": {
+    "description": "Setup choice: wrap-around walls."
+  },
+  "gameSnakeControlsTitle": "Controls",
+  "@gameSnakeControlsTitle": {
+    "description": "Setup sheet group title for the control scheme."
+  },
+  "gameSnakeControlsBoth": "Arrow pad and swipe",
+  "@gameSnakeControlsBoth": {
+    "description": "Setup choice: arrow pad plus swipe."
+  },
+  "gameSnakeControlsSwipe": "Swipe only",
+  "@gameSnakeControlsSwipe": {
+    "description": "Setup choice: swipe only."
+  },
+  "gameSnakeSpeedLabelSlow": "Slow",
+  "@gameSnakeSpeedLabelSlow": {
+    "description": "Speed label in the snake round record."
+  },
+  "gameSnakeSpeedLabelFast": "Fast",
+  "@gameSnakeSpeedLabelFast": {
+    "description": "Speed label in the snake round record."
+  },
+  "gameSnakeSpeedLabelStandard": "Standard",
+  "@gameSnakeSpeedLabelStandard": {
+    "description": "Speed label in the snake round record."
+  },
+  "gameSnakeModeClassic": "Classic · {speed}",
+  "@gameSnakeModeClassic": {
+    "description": "Snake round mode with solid walls and a speed.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "gameSnakeModeWrap": "Wrap · {speed}",
+  "@gameSnakeModeWrap": {
+    "description": "Snake round mode with wrap-around walls and a speed.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "gameSnakeSummary": "Fruit {fruit} · Length {length}",
+  "@gameSnakeSummary": {
+    "description": "Snake round summary shown in the records.",
+    "placeholders": {
+      "fruit": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "gameSnakeWinTitle": "So awesome!",
+  "@gameSnakeWinTitle": {
+    "description": "Result title when the snake round earns stars."
+  },
+  "gameSnakeCrashTitle": "Crash!",
+  "@gameSnakeCrashTitle": {
+    "description": "Result title when the snake crashes."
+  },
+  "gameSnakeWinMessage": "The snake is nice and full",
+  "@gameSnakeWinMessage": {
+    "description": "Result message after a good snake round."
+  },
+  "gameSnakeLoseMessage": "Try again and eat more fruit",
+  "@gameSnakeLoseMessage": {
+    "description": "Result message after the snake crashes."
+  },
+  "gameSnakePaused": "Paused · Tap to continue",
+  "@gameSnakePaused": {
+    "description": "Paused overlay in Snake."
+  },
+  "gameSnakeGo": "Go!",
+  "@gameSnakeGo": {
+    "description": "Countdown text when a snake round starts."
+  },
+  "gameMerge2048BoardTitle": "Board",
+  "@gameMerge2048BoardTitle": {
+    "description": "Setup sheet group title for the board size."
+  },
+  "gameMerge2048SizeClassic": "Classic 4×4",
+  "@gameMerge2048SizeClassic": {
+    "description": "Setup choice for the classic 4×4 board."
+  },
+  "gameMerge2048SizeRelaxed": "Relaxed 5×5",
+  "@gameMerge2048SizeRelaxed": {
+    "description": "Setup choice for the easier 5×5 board."
+  },
+  "gameMerge2048Summary": "Biggest tile {tile}",
+  "@gameMerge2048Summary": {
+    "description": "Merge2048 round summary shown in the records.",
+    "placeholders": {
+      "tile": {
+        "type": "int"
+      }
+    }
+  },
+  "gameMerge2048WinTitle": "You made 2048!",
+  "@gameMerge2048WinTitle": {
+    "description": "Result title when the player reaches 2048."
+  },
+  "gameMerge2048GreatTitle": "So awesome!",
+  "@gameMerge2048GreatTitle": {
+    "description": "Result title when the board fills up but stars were earned."
+  },
+  "gameMerge2048NoSpaceTitle": "No space left",
+  "@gameMerge2048NoSpaceTitle": {
+    "description": "Result title when no moves remain."
+  },
+  "gameMerge2048WinMessage": "You merged 2048. Amazing!",
+  "@gameMerge2048WinMessage": {
+    "description": "Result message after reaching 2048."
+  },
+  "gameMerge2048LoseMessage": "Play again and merge even bigger numbers",
+  "@gameMerge2048LoseMessage": {
+    "description": "Result message after the board fills up."
+  },
+  "gameMerge2048KeepGoing": "Keep going",
+  "@gameMerge2048KeepGoing": {
+    "description": "Result button that continues the same 2048 round."
+  },
+  "gameMerge2048Footer": "Swipe the board and matching numbers merge together",
+  "@gameMerge2048Footer": {
+    "description": "Footer hint under the 2048 board."
+  },
+  "gameSudokuLevelEasy": "Easy",
+  "@gameSudokuLevelEasy": {
+    "description": "Sudoku setup choice and level label."
+  },
+  "gameSudokuLevelNormal": "Normal",
+  "@gameSudokuLevelNormal": {
+    "description": "Sudoku setup choice and level label."
+  },
+  "gameSudokuLevelHard": "Challenge",
+  "@gameSudokuLevelHard": {
+    "description": "Sudoku setup choice and level label."
+  },
+  "gameSudokuSummaryNoHints": "Cleared with no hints",
+  "@gameSudokuSummaryNoHints": {
+    "description": "Sudoku round summary when no hints were used."
+  },
+  "gameSudokuSummaryHints": "Used {hints} hints",
+  "@gameSudokuSummaryHints": {
+    "description": "Sudoku round summary with the hint count.",
+    "placeholders": {
+      "hints": {
+        "type": "int"
+      }
+    }
+  },
+  "gameSudokuWinTitle": "Solved!",
+  "@gameSudokuWinTitle": {
+    "description": "Result title after finishing a sudoku."
+  },
+  "gameSudokuWinMessageNoHints": "You did not use any hints. Amazing!",
+  "@gameSudokuWinMessageNoHints": {
+    "description": "Result message when the sudoku was solved without hints."
+  },
+  "gameSudokuWinMessageHints": "You used {hints} hints. Try without hints next time",
+  "@gameSudokuWinMessageHints": {
+    "description": "Result message when the sudoku was solved with hints.",
+    "placeholders": {
+      "hints": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherSetupModeTitle": "Play mode",
+  "@gamePusherSetupModeTitle": {
+    "description": "Setup sheet group title for the Coin Pusher mode."
+  },
+  "gamePusherModeEndlessChoice": "Arcade · no time limit",
+  "@gamePusherModeEndlessChoice": {
+    "description": "Setup choice for the untimed Coin Pusher mode."
+  },
+  "gamePusherModeTimedChoice": "90-second challenge",
+  "@gamePusherModeTimedChoice": {
+    "description": "Setup choice for the timed Coin Pusher mode."
+  },
+  "gamePusherSetupCoinsTitle": "Starting coins",
+  "@gamePusherSetupCoinsTitle": {
+    "description": "Setup sheet group title for the starting coin count."
+  },
+  "gamePusherCoins20": "20 coins",
+  "@gamePusherCoins20": {
+    "description": "Setup choice for 20 starting coins."
+  },
+  "gamePusherCoins30": "30 coins",
+  "@gamePusherCoins30": {
+    "description": "Setup choice for 30 starting coins."
+  },
+  "gamePusherCoins40": "40 coins",
+  "@gamePusherCoins40": {
+    "description": "Setup choice for 40 starting coins."
+  },
+  "gamePusherSetupSpeedTitle": "Pusher speed",
+  "@gamePusherSetupSpeedTitle": {
+    "description": "Setup sheet group title for the pusher plate speed."
+  },
+  "gamePusherSpeedSlow": "Slow push 🐢",
+  "@gamePusherSpeedSlow": {
+    "description": "Setup choice for a slow pusher."
+  },
+  "gamePusherSpeedNormal": "Normal",
+  "@gamePusherSpeedNormal": {
+    "description": "Setup choice for a normal pusher speed."
+  },
+  "gamePusherSpeedFast": "Super fast ⚡",
+  "@gamePusherSpeedFast": {
+    "description": "Setup choice for a fast pusher."
+  },
+  "gamePusherModeTimed": "90-second challenge",
+  "@gamePusherModeTimed": {
+    "description": "Mode name recorded for a timed Coin Pusher round."
+  },
+  "gamePusherModeArcade": "Arcade mode",
+  "@gamePusherModeArcade": {
+    "description": "Mode name recorded for an untimed Coin Pusher round."
+  },
+  "gamePusherSummary": "Gems {gems} · Recycled {lost}",
+  "@gamePusherSummary": {
+    "description": "Round summary shown in the game records.",
+    "placeholders": {
+      "gems": {
+        "type": "int"
+      },
+      "lost": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherResultTimeUp": "Challenge complete",
+  "@gamePusherResultTimeUp": {
+    "description": "Result title when the timed challenge ends."
+  },
+  "gamePusherResultOutOfCoins": "Out of coins!",
+  "@gamePusherResultOutOfCoins": {
+    "description": "Result title when the player runs out of coins."
+  },
+  "gamePusherResultGain": "This round",
+  "@gamePusherResultGain": {
+    "description": "Result title for the coins collected this round."
+  },
+  "gamePusherResultMessage": "You collected {score} coins. Find a good spot and play again!",
+  "@gamePusherResultMessage": {
+    "description": "Result message summarizing the coins won.",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherLabelWon": "Won",
+  "@gamePusherLabelWon": {
+    "description": "Result stat label for the coins won."
+  },
+  "gamePusherLabelGems": "Gems",
+  "@gamePusherLabelGems": {
+    "description": "Result stat label for gem coins."
+  },
+  "gamePusherLabelRecycled": "Recycled",
+  "@gamePusherLabelRecycled": {
+    "description": "Result stat label for coins lost to the side slots."
+  },
+  "gamePusherChipHeld": "In hand {n}",
+  "@gamePusherChipHeld": {
+    "description": "HUD chip showing the coins left to drop.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherChipWon": "Won {n}",
+  "@gamePusherChipWon": {
+    "description": "HUD chip showing the coins won.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherChipPaused": "Paused",
+  "@gamePusherChipPaused": {
+    "description": "HUD chip shown while the game is paused."
+  },
+  "gamePusherChipSettling": "Waiting for coins…",
+  "@gamePusherChipSettling": {
+    "description": "HUD chip shown while coins are still falling."
+  },
+  "gamePusherChipTime": "Time {n}",
+  "@gamePusherChipTime": {
+    "description": "HUD chip showing the seconds left in the challenge.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherChipBest": "Best {n}",
+  "@gamePusherChipBest": {
+    "description": "HUD chip showing the best score.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherHintPaused": "Tap play to keep going",
+  "@gamePusherHintPaused": {
+    "description": "Footer hint shown while the game is paused."
+  },
+  "gamePusherHintSettling": "The pusher is resetting. Settling in a moment.",
+  "@gamePusherHintSettling": {
+    "description": "Footer hint shown while the pusher plate returns."
+  },
+  "gamePusherHintAim": "Drag to aim · Release to drop · Side slots do not pay back",
+  "@gamePusherHintAim": {
+    "description": "Footer hint explaining how to drop a coin."
+  },
+  "gamePusherButtonDrop": "Drop!",
+  "@gamePusherButtonDrop": {
+    "description": "Main action button in Coin Pusher."
+  },
+  "gamePusherButtonWaiting": "Waiting",
+  "@gamePusherButtonWaiting": {
+    "description": "Disabled drop button label while coins are falling."
+  },
+  "gamePusherButtonCollect": "Collect",
+  "@gamePusherButtonCollect": {
+    "description": "Button that collects the coins and settles the round."
+  },
+  "gamePusherTrayLabel": "Front tray pays out",
+  "@gamePusherTrayLabel": {
+    "description": "Label painted on the front payout tray of the cabinet."
+  },
+  "gameDanzhuModeRounds": "{n} rounds",
+  "@gameDanzhuModeRounds": {
+    "description": "Mode name recorded after playing several rounds.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuSummary": "Cards {cards} · Beads left {remaining}",
+  "@gameDanzhuSummary": {
+    "description": "Round summary shown in the game records.",
+    "placeholders": {
+      "cards": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuResultOutOfBeads": "Out of beads!",
+  "@gameDanzhuResultOutOfBeads": {
+    "description": "Result title when the player runs out of beads."
+  },
+  "gameDanzhuResultGain": "This round",
+  "@gameDanzhuResultGain": {
+    "description": "Result title for the beads won this session."
+  },
+  "gameDanzhuResultMessage": "You won {score} beads and collected {cards} score cards!",
+  "@gameDanzhuResultMessage": {
+    "description": "Result message summarizing beads and cards won.",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "cards": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuLabelWon": "Won",
+  "@gameDanzhuLabelWon": {
+    "description": "Result stat label for the beads won."
+  },
+  "gameDanzhuLabelCards": "Score cards",
+  "@gameDanzhuLabelCards": {
+    "description": "Result stat label for collected score cards."
+  },
+  "gameDanzhuLabelRemaining": "Beads left",
+  "@gameDanzhuLabelRemaining": {
+    "description": "Result stat label for the beads still in hand."
+  },
+  "gameDanzhuBadgeEmpty": "No beads left",
+  "@gameDanzhuBadgeEmpty": {
+    "description": "Phase badge shown when the bead inventory is empty."
+  },
+  "gameDanzhuBadgeInsert": "Insert beads",
+  "@gameDanzhuBadgeInsert": {
+    "description": "Phase badge shown while inserting beads."
+  },
+  "gameDanzhuBadgeWeakPull": "Pull harder",
+  "@gameDanzhuBadgeWeakPull": {
+    "description": "Phase badge shown after a weak lever pull."
+  },
+  "gameDanzhuBadgeLocked": "Multiplier locked",
+  "@gameDanzhuBadgeLocked": {
+    "description": "Phase badge shown once the lucky multiplier is drawn."
+  },
+  "gameDanzhuBadgeRunning": "Rolling",
+  "@gameDanzhuBadgeRunning": {
+    "description": "Phase badge shown while the ball is moving."
+  },
+  "gameDanzhuBadgeReturning": "Returning",
+  "@gameDanzhuBadgeReturning": {
+    "description": "Phase badge shown while the ball returns to the launcher."
+  },
+  "gameDanzhuLabelSettling": "Settling",
+  "@gameDanzhuLabelSettling": {
+    "description": "Phase label and badge shown while prizes settle."
+  },
+  "gameDanzhuBadgeDone": "Round done",
+  "@gameDanzhuBadgeDone": {
+    "description": "Phase badge shown after a completed round."
+  },
+  "gameDanzhuStatusEmpty": "You need at least {n} beads. Tap Cash out or start over!",
+  "@gameDanzhuStatusEmpty": {
+    "description": "Ticker message when fewer than the minimum beads remain.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuStatusInsert": "Insert at least {n} beads, then tap Start to draw your lucky multiplier!",
+  "@gameDanzhuStatusInsert": {
+    "description": "Ticker message prompting the player to insert beads.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuStatusWeakPull": "That was a little weak. Pull down a bit more!",
+  "@gameDanzhuStatusWeakPull": {
+    "description": "Ticker message after a weak lever pull."
+  },
+  "gameDanzhuStatusLocked": "Lucky multiplier locked. Pull the lever down to launch!",
+  "@gameDanzhuStatusLocked": {
+    "description": "Ticker message once the multiplier is drawn."
+  },
+  "gameDanzhuStatusLaunching": "Here it goes!",
+  "@gameDanzhuStatusLaunching": {
+    "description": "Ticker message while the ball launches."
+  },
+  "gameDanzhuStatusReturning": "The ball is rolling back to the launcher…",
+  "@gameDanzhuStatusReturning": {
+    "description": "Ticker message while the ball returns."
+  },
+  "gameDanzhuStatusWin": "Great job! You won {n} beads!",
+  "@gameDanzhuStatusWin": {
+    "description": "Ticker message after a winning drop.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuStatusLose": "So close! You will get it next time!",
+  "@gameDanzhuStatusLose": {
+    "description": "Ticker message after a losing drop."
+  },
+  "gameDanzhuStatusComplete": "Round complete. Tap Play again to keep going!",
+  "@gameDanzhuStatusComplete": {
+    "description": "Ticker message after a completed round."
+  },
+  "gameDanzhuStatusCompleteEmpty": "No beads left. Tap Cash out to see your score!",
+  "@gameDanzhuStatusCompleteEmpty": {
+    "description": "Ticker message when the beads run out."
+  },
+  "gameDanzhuChipWon": "Won {n}",
+  "@gameDanzhuChipWon": {
+    "description": "Footer chip showing the beads won.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuChipBest": "Best {n}",
+  "@gameDanzhuChipBest": {
+    "description": "Footer chip showing the best score.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuButtonCashOut": "Cash out",
+  "@gameDanzhuButtonCashOut": {
+    "description": "Button that settles the session and shows the result."
+  },
+  "gameDanzhuPanelField": "Playfield",
+  "@gameDanzhuPanelField": {
+    "description": "Accessibility label for the physics playfield."
+  },
+  "gameDanzhuPanelInsert": "BEAD IN",
+  "@gameDanzhuPanelInsert": {
+    "description": "Title of the bead insertion panel."
+  },
+  "gameDanzhuPanelLever": "LEVER",
+  "@gameDanzhuPanelLever": {
+    "description": "Title of the lever panel."
+  },
+  "gameDanzhuButtonStart": "Start",
+  "@gameDanzhuButtonStart": {
+    "description": "Button that draws the lucky multiplier."
+  },
+  "gameDanzhuWinFlash": "WIN!",
+  "@gameDanzhuWinFlash": {
+    "description": "Flash text painted over a winning gate."
+  },
+  "gameDanzhuCardsPill": "Cards {n}",
+  "@gameDanzhuCardsPill": {
+    "description": "Header pill showing the collected score cards.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuMultiplierUndecided": "Multiplier not set",
+  "@gameDanzhuMultiplierUndecided": {
+    "description": "Accessibility label before the multiplier is drawn."
+  },
+  "gameDanzhuMultiplierValue": "{n}x",
+  "@gameDanzhuMultiplierValue": {
+    "description": "Accessibility label for a multiplier value.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuGateLabel": "{n}x gate",
+  "@gameDanzhuGateLabel": {
+    "description": "Accessibility label for a prize gate.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuGateLit": "{n}x gate, lit",
+  "@gameDanzhuGateLit": {
+    "description": "Accessibility label for a lit prize gate.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuGateSelected": "{n}x gate, current multiplier",
+  "@gameDanzhuGateSelected": {
+    "description": "Accessibility label for the gate of the current multiplier.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuBeadUnit": "beads",
+  "@gameDanzhuBeadUnit": {
+    "description": "Unit shown after the inserted bead count."
+  },
+  "gameDanzhuButtonRefund": "Take back",
+  "@gameDanzhuButtonRefund": {
+    "description": "Button that refunds the inserted beads before starting."
+  },
+  "gameDanzhuPlungerSemantics": "Pull the spring lever down to launch",
+  "@gameDanzhuPlungerSemantics": {
+    "description": "Accessibility label for the enabled plunger."
+  },
+  "gameDanzhuPlungerDisabled": "Lever is locked",
+  "@gameDanzhuPlungerDisabled": {
+    "description": "Accessibility label for the disabled plunger."
+  },
+  "gameDanzhuPlungerHint": "Tap to launch quickly, or drag down to build power",
+  "@gameDanzhuPlungerHint": {
+    "description": "Accessibility hint for the plunger."
+  },
+  "gameDanzhuLeverLocked": "Locked",
+  "@gameDanzhuLeverLocked": {
+    "description": "Overlay text on the locked plunger."
+  },
+  "gameDanzhuLeverPullMe": "Pull",
+  "@gameDanzhuLeverPullMe": {
+    "description": "Text painted on the plunger knob."
+  },
+  "gameDanzhuTraySemantics": "Prize tray, {beads} prize beads, {cards} score cards",
+  "@gameDanzhuTraySemantics": {
+    "description": "Accessibility label for the prize tray.",
+    "placeholders": {
+      "beads": {
+        "type": "int"
+      },
+      "cards": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuTrayBeadsLabel": "BEAD OUT",
+  "@gameDanzhuTrayBeadsLabel": {
+    "description": "Label of the bead output tray."
+  },
+  "gameDanzhuTrayBeadsCount": "Prize beads {n}",
+  "@gameDanzhuTrayBeadsCount": {
+    "description": "Counter shown on the bead output tray.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuTrayCardsLabel": "CARD OUT",
+  "@gameDanzhuTrayCardsLabel": {
+    "description": "Label of the card output slot."
+  },
+  "gameDanzhuCardFace": "LUCKY CARD",
+  "@gameDanzhuCardFace": {
+    "description": "Text printed on a lucky score card."
+  },
+  "gameDanzhuCardCollectSemantics": "A score card came out. Tap to collect",
+  "@gameDanzhuCardCollectSemantics": {
+    "description": "Accessibility label for a collectable score card."
+  },
+  "gameDanzhuPayoutMouth": "Prize bead outlet",
+  "@gameDanzhuPayoutMouth": {
+    "description": "Accessibility label for the prize bead outlet."
+  },
+  "gameDanzhuPhaseInserting": "Insert beads",
+  "@gameDanzhuPhaseInserting": {
+    "description": "Ticker phase label while inserting beads."
+  },
+  "gameDanzhuPhaseArmed": "Pull the lever",
+  "@gameDanzhuPhaseArmed": {
+    "description": "Ticker phase label once the lever is armed."
+  },
+  "gameDanzhuPhaseLaunching": "Ball in flight",
+  "@gameDanzhuPhaseLaunching": {
+    "description": "Ticker phase label while the ball flies."
+  },
+  "gameDanzhuPhaseReturning": "Heading back",
+  "@gameDanzhuPhaseReturning": {
+    "description": "Ticker phase label while the ball returns."
+  },
+  "gameDanzhuPhasePayout": "Giving out prizes",
+  "@gameDanzhuPhasePayout": {
+    "description": "Ticker phase label while prizes are paid out."
+  },
+  "gameDanzhuPhaseComplete": "Round complete",
+  "@gameDanzhuPhaseComplete": {
+    "description": "Ticker phase label after a completed round."
+  },
+  "gameDanzhuActionReleaseLever": "Let go",
+  "@gameDanzhuActionReleaseLever": {
+    "description": "Action label shown while the lever is held."
+  },
+  "gameDanzhuActionWait": "Waiting for result",
+  "@gameDanzhuActionWait": {
+    "description": "Action label shown while the ball flies."
+  },
+  "gameDanzhuActionPayout": "Paying out",
+  "@gameDanzhuActionPayout": {
+    "description": "Action label shown while prizes are paid out."
+  },
+  "parentsTitle": "Parent Center",
+  "@parentsTitle": {
+    "description": "Title of the parent center page."
+  },
+  "parentsSoundSection": "Sound and haptics",
+  "@parentsSoundSection": {
+    "description": "Parent center section title for sound settings."
+  },
+  "parentsSoundEffects": "Game sounds",
+  "@parentsSoundEffects": {
+    "description": "Toggle label for game sound effects."
+  },
+  "parentsBackgroundMusic": "Background music",
+  "@parentsBackgroundMusic": {
+    "description": "Toggle label for background music."
+  },
+  "parentsHaptics": "Haptics",
+  "@parentsHaptics": {
+    "description": "Toggle label for vibration feedback."
+  },
+  "parentsVolumeLabel": "App volume",
+  "@parentsVolumeLabel": {
+    "description": "Label of the app volume slider row."
+  },
+  "parentsEyeBreakTitle": "Eye-break reminder",
+  "@parentsEyeBreakTitle": {
+    "description": "Parent center section title for the eye-break reminder."
+  },
+  "parentsEyeBreakDescription": "When play time reaches the limit, the app reminds your child to rest. A grown-up must unlock to continue.",
+  "@parentsEyeBreakDescription": {
+    "description": "Privacy/eye-break description in the parent center."
+  },
+  "parentsEyeBreakOff": "Off",
+  "@parentsEyeBreakOff": {
+    "description": "Duration chip that disables the eye-break reminder."
+  },
+  "parentsEyeBreakMinutes": "{n} min",
+  "@parentsEyeBreakMinutes": {
+    "description": "Eye-break duration choice in minutes.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "parentsGameTimeTitle": "Game time",
+  "@parentsGameTimeTitle": {
+    "description": "Parent center section title for play-time statistics."
+  },
+  "parentsPrivacyTitle": "Privacy and safety",
+  "@parentsPrivacyTitle": {
+    "description": "Parent center section title for privacy notes."
+  },
+  "parentsPrivacyOffline": "Runs fully offline. No internet and no account needed.",
+  "@parentsPrivacyOffline": {
+    "description": "Privacy bullet: offline operation."
+  },
+  "parentsPrivacyNoData": "No personal information or usage data is collected or uploaded.",
+  "@parentsPrivacyNoData": {
+    "description": "Privacy bullet: no data collection."
+  },
+  "parentsPrivacyNoAds": "No ads, no in-app purchases and no external links.",
+  "@parentsPrivacyNoAds": {
+    "description": "Privacy bullet: no ads or purchases."
+  },
+  "parentsPrivacyLocalRecords": "Game records stay on this device and can be cleared anytime.",
+  "@parentsPrivacyLocalRecords": {
+    "description": "Privacy bullet: records stay local."
+  },
+  "parentsRecordsTitle": "Game records",
+  "@parentsRecordsTitle": {
+    "description": "Parent center section title for record actions."
+  },
+  "parentsRecordsSummary": "So far {stars} stars collected and {rounds} rounds recorded.",
+  "@parentsRecordsSummary": {
+    "description": "Summary line with total stars and recorded rounds.",
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "parentsExportJson": "Export JSON",
+  "@parentsExportJson": {
+    "description": "Button that exports records as JSON."
+  },
+  "parentsImportJson": "Import JSON",
+  "@parentsImportJson": {
+    "description": "Button that imports records from JSON."
+  },
+  "parentsClearAllRecords": "Clear all records",
+  "@parentsClearAllRecords": {
+    "description": "Button that clears every record."
+  },
+  "parentsClearAllTitle": "Clear all records?",
+  "@parentsClearAllTitle": {
+    "description": "Title of the clear-all confirmation dialog."
+  },
+  "parentsClearAllMessage": "Stars, best scores and play time will all be erased and cannot be restored.",
+  "@parentsClearAllMessage": {
+    "description": "Body of the clear-all confirmation dialog."
+  },
+  "parentsClearConfirm": "Clear",
+  "@parentsClearConfirm": {
+    "description": "Confirm button of the clear-all dialog."
+  },
+  "parentsPlayTimeZero": "0 min",
+  "@parentsPlayTimeZero": {
+    "description": "Play time of exactly zero."
+  },
+  "parentsPlayTimeUnderMinute": "Under 1 min",
+  "@parentsPlayTimeUnderMinute": {
+    "description": "Play time between 1 and 59 seconds."
+  },
+  "parentsPlayTimeMinutes": "{n} min",
+  "@parentsPlayTimeMinutes": {
+    "description": "Play time in whole minutes.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "parentsPlayTimeHours": "{n} h",
+  "@parentsPlayTimeHours": {
+    "description": "Play time in whole hours.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "parentsPlayTimeHoursMinutes": "{h} h {m} min",
+  "@parentsPlayTimeHoursMinutes": {
+    "description": "Play time in hours and minutes.",
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "parentsToday": "Today",
+  "@parentsToday": {
+    "description": "Play-time stat label for today."
+  },
+  "parentsLast7Days": "Last 7 days",
+  "@parentsLast7Days": {
+    "description": "Play-time stat label for the last seven days."
+  },
+  "parentsAllTime": "All time",
+  "@parentsAllTime": {
+    "description": "Play-time stat label for the total."
+  },
+  "parentsPlayTimeTodayTotal": "Today {today} · All time {total}",
+  "@parentsPlayTimeTodayTotal": {
+    "description": "Per-game play-time line with today and total values.",
+    "placeholders": {
+      "today": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "parentsPlayTimeFootnote": "Only counts foreground time inside game screens, stored on this device.",
+  "@parentsPlayTimeFootnote": {
+    "description": "Footnote under the per-game play-time list."
+  },
+  "parentsAppVersion": "Funme v1.0.0",
+  "@parentsAppVersion": {
+    "description": "App version line at the bottom of the parent center."
+  },
+  "recordsTitle": "{name} Records",
+  "@recordsTitle": {
+    "description": "Title of the per-game records page.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsImportDone": "Import complete: {games} games, {rounds} new rounds.",
+  "@recordsImportDone": {
+    "description": "Snackbar shown after importing records.",
+    "placeholders": {
+      "games": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsClearGameTitle": "Clear {name} records?",
+  "@recordsClearGameTitle": {
+    "description": "Title of the clear-game-records dialog.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsClearGameMessage": "This game leaderboard, round history and stars will be erased. Export a JSON backup first.",
+  "@recordsClearGameMessage": {
+    "description": "Body of the clear-game-records dialog."
+  },
+  "recordsClearConfirm": "Clear",
+  "@recordsClearConfirm": {
+    "description": "Confirm button of the clear-game-records dialog."
+  },
+  "recordsSummaryPlays": "Rounds",
+  "@recordsSummaryPlays": {
+    "description": "Summary ribbon label for total rounds played."
+  },
+  "recordsSummaryReached": "Reached",
+  "@recordsSummaryReached": {
+    "description": "Summary ribbon label for reached goals."
+  },
+  "recordsSummaryWins": "Wins",
+  "@recordsSummaryWins": {
+    "description": "Summary ribbon label for wins."
+  },
+  "recordsSummaryBestStars": "Best stars",
+  "@recordsSummaryBestStars": {
+    "description": "Summary ribbon label for the best star rating."
+  },
+  "recordsSummaryBest": "Best",
+  "@recordsSummaryBest": {
+    "description": "Summary ribbon label for the best result."
+  },
+  "recordsTabBest": "Best Top 10 ({count})",
+  "@recordsTabBest": {
+    "description": "Tab label for the best leaderboard.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsTabHistory": "Round history ({count})",
+  "@recordsTabHistory": {
+    "description": "Tab label for the round history.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsEmptyBestTitle": "No best records yet",
+  "@recordsEmptyBestTitle": {
+    "description": "Empty state title for the best leaderboard."
+  },
+  "recordsEmptyBestSubtitleScore": "Play a round of {name} and climb the podium!",
+  "@recordsEmptyBestSubtitleScore": {
+    "description": "Empty state subtitle for score games.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsEmptyBestSubtitleWin": "Win a round of {name} to reach the podium!",
+  "@recordsEmptyBestSubtitleWin": {
+    "description": "Empty state subtitle for match games.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsPodiumTitle": "Podium",
+  "@recordsPodiumTitle": {
+    "description": "Header of the gold/silver/bronze podium panel."
+  },
+  "recordsTop3Title": "Top 3 details",
+  "@recordsTop3Title": {
+    "description": "Header of the top three detail panel."
+  },
+  "recordsRanksFromFourth": "Ranks 4 – {end}",
+  "@recordsRanksFromFourth": {
+    "description": "Header of the rank 4 to last panel.",
+    "placeholders": {
+      "end": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsPodiumVacant": "Open spot",
+  "@recordsPodiumVacant": {
+    "description": "Placeholder on an empty podium position."
+  },
+  "recordsEmptyHistoryTitle": "No rounds yet",
+  "@recordsEmptyHistoryTitle": {
+    "description": "Empty state title for the round history."
+  },
+  "recordsEmptyHistorySubtitle": "Every finished round is saved on this device so you can look back anytime.",
+  "@recordsEmptyHistorySubtitle": {
+    "description": "Empty state subtitle for the round history."
+  },
+  "recordsHistoryTitle": "Round results",
+  "@recordsHistoryTitle": {
+    "description": "Header of the round history panel."
+  },
+  "recordsHistoryCount": "{n} rounds",
+  "@recordsHistoryCount": {
+    "description": "Round count shown next to the history header.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsTopRank": "Top {rank}",
+  "@recordsTopRank": {
+    "description": "Chip label for a round inside the top ten.",
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsMetaTime": "Time {time}",
+  "@recordsMetaTime": {
+    "description": "Meta line fragment with a formatted duration.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsExportTitle": "Export JSON records",
+  "@recordsExportTitle": {
+    "description": "Title of the export dialog."
+  },
+  "recordsExportScopeSingle": "Only {name}",
+  "@recordsExportScopeSingle": {
+    "description": "Export scope pill for one game.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsExportScopeAll": "All games",
+  "@recordsExportScopeAll": {
+    "description": "Export scope pill for every game."
+  },
+  "recordsChipGames": "{n} games",
+  "@recordsChipGames": {
+    "description": "Export summary chip with the game count.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsChipBest": "{n} best",
+  "@recordsChipBest": {
+    "description": "Export summary chip with the best record count.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsChipHistory": "{n} rounds",
+  "@recordsChipHistory": {
+    "description": "Export summary chip with the history count.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsExportSavedFile": "Saved {fileName}",
+  "@recordsExportSavedFile": {
+    "description": "Export status when the file was written.",
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsExportCancelled": "Save cancelled",
+  "@recordsExportCancelled": {
+    "description": "Export status when the user cancelled."
+  },
+  "recordsExportFailed": "Could not save the file. You can tap Copy JSON instead.",
+  "@recordsExportFailed": {
+    "description": "Export error fallback."
+  },
+  "recordsExportCopied": "JSON copied to clipboard",
+  "@recordsExportCopied": {
+    "description": "Status after copying the JSON."
+  },
+  "recordsExportSaving": "Saving…",
+  "@recordsExportSaving": {
+    "description": "Busy label on the save button."
+  },
+  "recordsExportSaveFile": "Save file",
+  "@recordsExportSaveFile": {
+    "description": "Save-file button in the export dialog."
+  },
+  "recordsExportCopyJson": "Copy JSON",
+  "@recordsExportCopyJson": {
+    "description": "Copy-JSON button in the export dialog."
+  },
+  "recordsImportTitle": "Import JSON records",
+  "@recordsImportTitle": {
+    "description": "Title of the import dialog."
+  },
+  "recordsImportReading": "Reading…",
+  "@recordsImportReading": {
+    "description": "Busy label on the choose-file button."
+  },
+  "recordsImportPickFile": "Choose file",
+  "@recordsImportPickFile": {
+    "description": "Button that opens the file picker."
+  },
+  "recordsImportPaste": "Paste clipboard",
+  "@recordsImportPaste": {
+    "description": "Button that pastes from the clipboard."
+  },
+  "recordsImportFileLoaded": "Loaded file: {name}",
+  "@recordsImportFileLoaded": {
+    "description": "Hint shown after reading a file.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsImportFileLoadedNoName": "JSON file loaded",
+  "@recordsImportFileLoadedNoName": {
+    "description": "Hint shown after reading a file without a name."
+  },
+  "recordsImportPickFailed": "Could not open the file. You can paste from the clipboard instead.",
+  "@recordsImportPickFailed": {
+    "description": "Import error fallback when the picker fails."
+  },
+  "recordsImportClipboardEmpty": "There is no text on the clipboard.",
+  "@recordsImportClipboardEmpty": {
+    "description": "Import error when the clipboard is empty."
+  },
+  "recordsImportPasted": "Pasted from clipboard",
+  "@recordsImportPasted": {
+    "description": "Hint shown after pasting."
+  },
+  "recordsImportHint": "Choose a .json file, or paste the exported JSON here…",
+  "@recordsImportHint": {
+    "description": "Placeholder of the JSON text field."
+  },
+  "recordsImportScopeSingle": "Only {name}",
+  "@recordsImportScopeSingle": {
+    "description": "Import scope pill for one game.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsImportScopeAll": "Import all {n}",
+  "@recordsImportScopeAll": {
+    "description": "Import scope pill for every game in the file.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsImportModeTitle": "Import mode",
+  "@recordsImportModeTitle": {
+    "description": "Label above the import mode choices."
+  },
+  "recordsImportModeMerge": "Merge (recommended)",
+  "@recordsImportModeMerge": {
+    "description": "Import mode that merges and dedupes."
+  },
+  "recordsImportModeReplace": "Replace local records",
+  "@recordsImportModeReplace": {
+    "description": "Import mode that replaces local records."
+  },
+  "recordsImportConfirm": "Import",
+  "@recordsImportConfirm": {
+    "description": "Confirm button of the import dialog."
+  },
+  "recordsImportValidated": "Check passed · {games} games, {rounds} rounds, {bests} best records",
+  "@recordsImportValidated": {
+    "description": "Validation summary of the parsed import file.",
+    "placeholders": {
+      "games": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      },
+      "bests": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsImportIncluded": "Includes: {names}",
+  "@recordsImportIncluded": {
+    "description": "Line listing the games inside the import file.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsImportMoreGames": "{list} and {total} games in total",
+  "@recordsImportMoreGames": {
+    "description": "Truncated list of game names in the import file.",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsNameSeparator": ", ",
+  "@recordsNameSeparator": {
+    "description": "Separator placed between game names."
+  },
+  "recordsMetricScore": "Score",
+  "@recordsMetricScore": {
+    "description": "Records metric header for score games."
+  },
+  "recordsMetricHarvest": "Haul",
+  "@recordsMetricHarvest": {
+    "description": "Records metric header for coin pusher."
+  },
+  "recordsMetricMarbles": "Marbles won",
+  "@recordsMetricMarbles": {
+    "description": "Records metric header for pinball."
+  },
+  "recordsMetricTime": "Time",
+  "@recordsMetricTime": {
+    "description": "Records metric header for timed games."
+  },
+  "recordsMetricMoves": "Moves",
+  "@recordsMetricMoves": {
+    "description": "Records metric header for board matches."
+  },
+  "recordsUnitPoints": "pts",
+  "@recordsUnitPoints": {
+    "description": "Points unit."
+  },
+  "recordsUnitCoins": "coins",
+  "@recordsUnitCoins": {
+    "description": "Coin unit."
+  },
+  "recordsUnitMarbles": "marbles",
+  "@recordsUnitMarbles": {
+    "description": "Marble unit."
+  },
+  "recordsUnitSeconds": "s",
+  "@recordsUnitSeconds": {
+    "description": "Seconds unit."
+  },
+  "recordsUnitMoves": "moves",
+  "@recordsUnitMoves": {
+    "description": "Moves unit."
+  },
+  "recordsPointsValue": "{n} pts",
+  "@recordsPointsValue": {
+    "description": "Score value with unit.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsCoinsValue": "{n} coins",
+  "@recordsCoinsValue": {
+    "description": "Coin value with unit.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsMarblesValue": "{n} marbles",
+  "@recordsMarblesValue": {
+    "description": "Marble value with unit.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsSecondsValue": "{n} s",
+  "@recordsSecondsValue": {
+    "description": "Seconds value with unit.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsMovesValue": "{n} moves",
+  "@recordsMovesValue": {
+    "description": "Move count with unit.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsOutcomeReached": "Goal reached",
+  "@recordsOutcomeReached": {
+    "description": "Outcome label for a score-mode round."
+  },
+  "recordsOutcomeSettled": "Settled",
+  "@recordsOutcomeSettled": {
+    "description": "Outcome label for a settled score-mode round."
+  },
+  "recordsJsonEmpty": "The JSON content is empty.",
+  "@recordsJsonEmpty": {
+    "description": "Import error: empty input."
+  },
+  "recordsJsonInvalid": "This is not valid JSON. Check that you copied all of it.",
+  "@recordsJsonInvalid": {
+    "description": "Import error: malformed JSON."
+  },
+  "recordsJsonNotObject": "The top level of the JSON must be an object.",
+  "@recordsJsonNotObject": {
+    "description": "Import error: wrong root type."
+  },
+  "recordsJsonForeign": "This is not a Funme record file.",
+  "@recordsJsonForeign": {
+    "description": "Import error: wrong app marker."
+  },
+  "recordsJsonVersion": "Unsupported record file version (v{version}).",
+  "@recordsJsonVersion": {
+    "description": "Import error: newer schema.",
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsJsonNoGames": "The games record data is missing.",
+  "@recordsJsonNoGames": {
+    "description": "Import error: missing games map."
+  },
+  "recordsJsonNoRecords": "No valid game records were found in this file.",
+  "@recordsJsonNoRecords": {
+    "description": "Import error: empty games map."
+  },
+  "recordsJsonNoCurrentGame": "This file does not contain records for the current game.",
+  "@recordsJsonNoCurrentGame": {
+    "description": "Import error: requested game absent."
+  },
+  "recordsFileSaved": "JSON file saved",
+  "@recordsFileSaved": {
+    "description": "File export success message."
+  },
+  "recordsFileExportUnsupported": "System file export is not available on this platform. Use Copy JSON instead.",
+  "@recordsFileExportUnsupported": {
+    "description": "File export unsupported message."
+  },
+  "recordsFileExportFailed": "Could not export the file.",
+  "@recordsFileExportFailed": {
+    "description": "File export failure fallback."
+  },
+  "recordsFileReadFailed": "Could not read the JSON file.",
+  "@recordsFileReadFailed": {
+    "description": "File import failure message."
+  },
+  "recordsFileImportUnsupported": "System file picking is not available on this platform. Use Paste JSON instead.",
+  "@recordsFileImportUnsupported": {
+    "description": "File import unsupported message."
+  },
+  "recordsFileImportFailed": "Could not import the file.",
+  "@recordsFileImportFailed": {
+    "description": "File import failure fallback."
+  },
+  "recordsFileDownloadStarted": "JSON file download started",
+  "@recordsFileDownloadStarted": {
+    "description": "Browser export success message."
+  },
+  "recordsFileBrowserExportFailed": "Browser export failed: {error}",
+  "@recordsFileBrowserExportFailed": {
+    "description": "Browser export failure with detail.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsFileBrowserReadFailed": "Could not read the file contents.",
+  "@recordsFileBrowserReadFailed": {
+    "description": "Browser read failure."
+  },
+  "recordsFileBrowserReadError": "Something went wrong while reading the file.",
+  "@recordsFileBrowserReadError": {
+    "description": "Browser read error."
+  },
+  "recordsFileBrowserPickFailed": "Browser file picker failed: {error}",
+  "@recordsFileBrowserPickFailed": {
+    "description": "Browser picker failure with detail.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "artGalleryTitle": "Art gallery",
+  "@artGalleryTitle": {
+    "description": "Title of the debug art gallery page."
+  },
+  "artMascots": "Mascots",
+  "@artMascots": {
+    "description": "Art gallery section title."
+  },
+  "artAnimals": "Animals",
+  "@artAnimals": {
+    "description": "Art gallery section title."
+  },
+  "artGameIcons": "Game icons",
+  "@artGameIcons": {
+    "description": "Art gallery section title."
+  },
+  "animalElephant": "Elephant",
+  "@animalElephant": {
+    "description": "Localized animal name for the elephant illustration."
+  },
+  "animalLion": "Lion",
+  "@animalLion": {
+    "description": "Localized animal name for the lion illustration."
+  },
+  "animalTiger": "Tiger",
+  "@animalTiger": {
+    "description": "Localized animal name for the tiger illustration."
+  },
+  "animalLeopard": "Leopard",
+  "@animalLeopard": {
+    "description": "Localized animal name for the leopard illustration."
+  },
+  "animalWolf": "Wolf",
+  "@animalWolf": {
+    "description": "Localized animal name for the wolf illustration."
+  },
+  "animalDog": "Dog",
+  "@animalDog": {
+    "description": "Localized animal name for the dog illustration."
+  },
+  "animalCat": "Cat",
+  "@animalCat": {
+    "description": "Localized animal name for the cat illustration."
+  },
+  "animalMouse": "Mouse",
+  "@animalMouse": {
+    "description": "Localized animal name for the mouse illustration."
+  },
+  "animalRabbit": "Rabbit",
+  "@animalRabbit": {
+    "description": "Localized animal name for the rabbit illustration."
+  },
+  "animalPanda": "Panda",
+  "@animalPanda": {
+    "description": "Localized animal name for the panda illustration."
+  },
+  "animalFrog": "Frog",
+  "@animalFrog": {
+    "description": "Localized animal name for the frog illustration."
+  },
+  "animalPig": "Pig",
+  "@animalPig": {
+    "description": "Localized animal name for the pig illustration."
+  },
+  "animalBear": "Bear",
+  "@animalBear": {
+    "description": "Localized animal name for the bear illustration."
+  },
+  "animalChick": "Chick",
+  "@animalChick": {
+    "description": "Localized animal name for the chick illustration."
+  },
+  "animalFox": "Fox",
+  "@animalFox": {
+    "description": "Localized animal name for the fox illustration."
+  },
+  "animalCow": "Cow",
+  "@animalCow": {
+    "description": "Localized animal name for the cow illustration."
+  },
+  "animalMonkey": "Monkey",
+  "@animalMonkey": {
+    "description": "Localized animal name for the monkey illustration."
+  },
+  "animalKoala": "Koala",
+  "@animalKoala": {
+    "description": "Localized animal name for the koala illustration."
+  },
+  "animalPenguin": "Penguin",
+  "@animalPenguin": {
+    "description": "Localized animal name for the penguin illustration."
+  },
+  "animalOwl": "Owl",
+  "@animalOwl": {
+    "description": "Localized animal name for the owl illustration."
+  },
+  "animalMole": "Mole",
+  "@animalMole": {
+    "description": "Localized animal name for the mole illustration."
+  }
 }

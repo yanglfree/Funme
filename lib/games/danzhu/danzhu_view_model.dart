@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import '../../l10n/l10n.dart';
+
 /// Presentation-only phases. Business state remains owned by the page.
 enum MachinePresentationPhase {
   inserting,
@@ -95,6 +97,7 @@ class MachinePresentationSnapshot {
   });
 
   factory MachinePresentationSnapshot.fromState({
+    required AppLocalizations l10n,
     required int remainingBeads,
     required int stake,
     required int selectedMultiplier,
@@ -165,8 +168,8 @@ class MachinePresentationSnapshot {
                 : null,
       ),
       labels: MachineLabelState(
-        phaseLabel: _phaseLabel(safePhase),
-        actionLabel: _actionLabel(safePhase),
+        phaseLabel: _phaseLabel(l10n, safePhase),
+        actionLabel: _actionLabel(l10n, safePhase),
       ),
     );
   }
@@ -178,20 +181,22 @@ class MachinePresentationSnapshot {
   final MachineLabelState labels;
 }
 
-String _phaseLabel(MachinePresentationPhase phase) => switch (phase) {
-      MachinePresentationPhase.inserting => '投入弹珠',
-      MachinePresentationPhase.armed => '拉动拉杆',
-      MachinePresentationPhase.launching => '弹珠飞行中',
-      MachinePresentationPhase.returning => '返回出口',
-      MachinePresentationPhase.payout => '正在发放奖励',
-      MachinePresentationPhase.complete => '本轮完成',
+String _phaseLabel(AppLocalizations l10n, MachinePresentationPhase phase) =>
+    switch (phase) {
+      MachinePresentationPhase.inserting => l10n.gameDanzhuPhaseInserting,
+      MachinePresentationPhase.armed => l10n.gameDanzhuPhaseArmed,
+      MachinePresentationPhase.launching => l10n.gameDanzhuPhaseLaunching,
+      MachinePresentationPhase.returning => l10n.gameDanzhuPhaseReturning,
+      MachinePresentationPhase.payout => l10n.gameDanzhuPhasePayout,
+      MachinePresentationPhase.complete => l10n.gameDanzhuPhaseComplete,
     };
 
-String _actionLabel(MachinePresentationPhase phase) => switch (phase) {
-      MachinePresentationPhase.inserting => '开始游戏',
-      MachinePresentationPhase.armed => '松开拉杆',
-      MachinePresentationPhase.launching => '等待结果',
-      MachinePresentationPhase.returning => '结算中',
-      MachinePresentationPhase.payout => '奖励发放中',
-      MachinePresentationPhase.complete => '再来一局',
+String _actionLabel(AppLocalizations l10n, MachinePresentationPhase phase) =>
+    switch (phase) {
+      MachinePresentationPhase.inserting => l10n.commonStart,
+      MachinePresentationPhase.armed => l10n.gameDanzhuActionReleaseLever,
+      MachinePresentationPhase.launching => l10n.gameDanzhuActionWait,
+      MachinePresentationPhase.returning => l10n.gameDanzhuLabelSettling,
+      MachinePresentationPhase.payout => l10n.gameDanzhuActionPayout,
+      MachinePresentationPhase.complete => l10n.commonPlayAgain,
     };

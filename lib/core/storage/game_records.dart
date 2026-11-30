@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
+import '../../l10n/gen/app_localizations.dart';
+
 enum RoundOutcome {
   win,
   draw,
@@ -33,18 +35,19 @@ enum RecordImportMode {
   replace,
 }
 
+/// Unit used to display a game's primary record metric.
+enum RecordMetricUnit { points, coins, marbles, seconds, moves }
+
 /// Ranking and formatting rules for one game's records.
 @immutable
 class GameRecordPolicy {
   const GameRecordPolicy({
     required this.kind,
-    required this.unitLabel,
-    required this.metricTitle,
+    required this.unit,
   });
 
   final RecordMetricKind kind;
-  final String unitLabel;
-  final String metricTitle;
+  final RecordMetricUnit unit;
 
   bool get lowerIsBetter => kind != RecordMetricKind.higherScore;
 
@@ -52,31 +55,52 @@ class GameRecordPolicy {
     return switch (gameId) {
       'merge2048' || 'snake' => const GameRecordPolicy(
           kind: RecordMetricKind.higherScore,
-          unitLabel: '分',
-          metricTitle: '分数',
+          unit: RecordMetricUnit.points,
         ),
       'pusher' => const GameRecordPolicy(
           kind: RecordMetricKind.higherScore,
-          unitLabel: '币',
-          metricTitle: '收获',
+          unit: RecordMetricUnit.coins,
         ),
       'danzhu' => const GameRecordPolicy(
           kind: RecordMetricKind.higherScore,
-          unitLabel: '珠',
-          metricTitle: '赢珠',
+          unit: RecordMetricUnit.marbles,
         ),
       'sudoku' => const GameRecordPolicy(
           kind: RecordMetricKind.sudokuTime,
-          unitLabel: '秒',
-          metricTitle: '用时',
+          unit: RecordMetricUnit.seconds,
         ),
       _ => const GameRecordPolicy(
           kind: RecordMetricKind.boardMatch,
-          unitLabel: '步',
-          metricTitle: '步数',
+          unit: RecordMetricUnit.moves,
         ),
     };
   }
+
+  /// Localized header for the primary metric, e.g. "Score" or "Moves".
+  String metricTitle(AppLocalizations l10n) => switch (unit) {
+        RecordMetricUnit.points => l10n.recordsMetricScore,
+        RecordMetricUnit.coins => l10n.recordsMetricHarvest,
+        RecordMetricUnit.marbles => l10n.recordsMetricMarbles,
+        RecordMetricUnit.seconds => l10n.recordsMetricTime,
+        RecordMetricUnit.moves => l10n.recordsMetricMoves,
+      };
+
+  /// Localized short unit, e.g. "pts" or "moves".
+  String unitLabel(AppLocalizations l10n) => switch (unit) {
+        RecordMetricUnit.points => l10n.recordsUnitPoints,
+        RecordMetricUnit.coins => l10n.recordsUnitCoins,
+        RecordMetricUnit.marbles => l10n.recordsUnitMarbles,
+        RecordMetricUnit.seconds => l10n.recordsUnitSeconds,
+        RecordMetricUnit.moves => l10n.recordsUnitMoves,
+      };
+
+  String _value(AppLocalizations l10n, int value) => switch (unit) {
+        RecordMetricUnit.points => l10n.recordsPointsValue(value),
+        RecordMetricUnit.coins => l10n.recordsCoinsValue(value),
+        RecordMetricUnit.marbles => l10n.recordsMarblesValue(value),
+        RecordMetricUnit.seconds => l10n.recordsSecondsValue(value),
+        RecordMetricUnit.moves => l10n.recordsMovesValue(value),
+      };
 
   /// Whether [record] can enter the Top 10 best leaderboard.
   bool qualifiesForBest(RoundRecord record) {
@@ -129,31 +153,35 @@ class GameRecordPolicy {
   }
 
   /// Formats the primary metric displayed prominently on podium & list cards.
-  String formatPrimary(RoundRecord record) {
+  String formatPrimary(AppLocalizations l10n, RoundRecord record) {
     switch (kind) {
       case RecordMetricKind.higherScore:
-        return '${record.score ?? 0} $unitLabel';
+        return _value(l10n, record.score ?? 0);
       case RecordMetricKind.sudokuTime:
         final sec = record.durationSeconds ?? record.score ?? 0;
         return formatClockDuration(sec);
       case RecordMetricKind.boardMatch:
         final moves = record.moves ?? record.score;
-        if (moves != null && moves > 0) return '$moves 步';
+        if (moves != null && moves > 0) {
+          return l10n.recordsMovesValue(moves);
+        }
         if (record.durationSeconds != null && record.durationSeconds! > 0) {
           return formatClockDuration(record.durationSeconds!);
         }
-        return outcomeLabel(record);
+        return outcomeLabel(l10n, record);
     }
   }
 
-  String outcomeLabel(RoundRecord record) {
+  String outcomeLabel(AppLocalizations l10n, RoundRecord record) {
     if (kind == RecordMetricKind.higherScore) {
-      return record.outcome == RoundOutcome.win ? '达标' : '结算';
+      return record.outcome == RoundOutcome.win
+          ? l10n.recordsOutcomeReached
+          : l10n.recordsOutcomeSettled;
     }
     return switch (record.outcome) {
-      RoundOutcome.win => '胜利',
-      RoundOutcome.draw => '平局',
-      RoundOutcome.lose => '惜败',
+      RoundOutcome.win => l10n.commonResultWin,
+      RoundOutcome.draw => l10n.commonResultDraw,
+      RoundOutcome.lose => l10n.commonResultLose,
     };
   }
 
@@ -171,6 +199,47 @@ class GameRecordPolicy {
     final v = r.stats[key];
     return v is num ? v.toInt() : null;
   }
+}
+
+/// User-facing record import failure codes.
+enum RecordFormatError {
+  emptyJson,
+  invalidJson,
+  topLevelNotObject,
+  notFunmeFile,
+  unsupportedVersion,
+  missingGames,
+  noValidRecords,
+  gameNotInFile,
+}
+
+/// A [FormatException] carrying a stable [RecordFormatError] code so the UI can
+/// translate the message for the current locale.
+class RecordFormatException extends FormatException {
+  const RecordFormatException(this.code, {this.version})
+      : super('Invalid record data');
+
+  final RecordFormatError code;
+
+  /// Schema version reported by the file, for [RecordFormatError.unsupportedVersion].
+  final int? version;
+}
+
+/// Maps a record parsing failure to localized user-facing copy.
+String recordFormatErrorMessage(
+    AppLocalizations l10n, FormatException error) {
+  if (error is! RecordFormatException) return error.message;
+  return switch (error.code) {
+    RecordFormatError.emptyJson => l10n.recordsJsonEmpty,
+    RecordFormatError.invalidJson => l10n.recordsJsonInvalid,
+    RecordFormatError.topLevelNotObject => l10n.recordsJsonNotObject,
+    RecordFormatError.notFunmeFile => l10n.recordsJsonForeign,
+    RecordFormatError.unsupportedVersion =>
+      l10n.recordsJsonVersion(error.version ?? 0),
+    RecordFormatError.missingGames => l10n.recordsJsonNoGames,
+    RecordFormatError.noValidRecords => l10n.recordsJsonNoRecords,
+    RecordFormatError.gameNotInFile => l10n.recordsJsonNoCurrentGame,
+  };
 }
 
 /// Formats elapsed seconds as `mm:ss` (or `h:mm:ss` when >= 1 hour).
@@ -378,29 +447,30 @@ class RecordExportPackage {
   static RecordExportPackage decode(String rawJson) {
     final trimmed = rawJson.trim();
     if (trimmed.isEmpty) {
-      throw const FormatException('JSON 内容为空');
+      throw const RecordFormatException(RecordFormatError.emptyJson);
     }
     final Object? decoded;
     try {
       decoded = jsonDecode(trimmed);
     } on FormatException {
-      throw const FormatException('JSON 格式不正确，请检查是否完整复制');
+      throw const RecordFormatException(RecordFormatError.invalidJson);
     }
     if (decoded is! Map) {
-      throw const FormatException('JSON 顶层结构必须是对象');
+      throw const RecordFormatException(RecordFormatError.topLevelNotObject);
     }
     final map = Map<String, dynamic>.from(decoded);
     final app = map['app'];
     if (app != null && app != 'funme') {
-      throw const FormatException('这不是趣玩岛 (Funme) 的纪录文件');
+      throw const RecordFormatException(RecordFormatError.notFunmeFile);
     }
     final version = (map['schemaVersion'] as num?)?.toInt() ?? 1;
     if (version > currentSchemaVersion) {
-      throw FormatException('不支持的纪录文件版本（v$version）');
+      throw RecordFormatException(RecordFormatError.unsupportedVersion,
+          version: version);
     }
     final rawGames = map['games'];
     if (rawGames is! Map) {
-      throw const FormatException('缺少 games 纪录数据');
+      throw const RecordFormatException(RecordFormatError.missingGames);
     }
 
     final parsedGames = <String, GameRecordsSnapshot>{};
@@ -449,7 +519,7 @@ class RecordExportPackage {
     }
 
     if (parsedGames.isEmpty) {
-      throw const FormatException('文件中没有找到有效的游戏纪录');
+      throw const RecordFormatException(RecordFormatError.noValidRecords);
     }
 
     final scope = map['scope'] == 'game' ? 'game' : 'all';

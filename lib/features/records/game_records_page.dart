@@ -62,12 +62,13 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
   Future<void> _openImport() async {
     final result = await showRecordImportDialog(context, game: widget.info);
     if (result == null || !mounted) return;
+    final l10n = AppLocalizations.of(context);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
         backgroundColor: Palette.ink,
         content: Text(
-          '导入完成：${result.importedGames} 款游戏，新增 ${result.addedRounds} 局纪录',
+          l10n.recordsImportDone(result.importedGames, result.addedRounds),
           style: FunText.body(color: Colors.white, size: 14),
         ),
       ),
@@ -75,25 +76,28 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
   }
 
   Future<void> _confirmClearGame() async {
+    final l10n = AppLocalizations.of(context);
+    final gameName = widget.info.copy(l10n).name;
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: Palette.cream,
-        title: Text(
-            '清空 ${widget.info.copy(AppLocalizations.of(context)).name} 纪录？',
-            style: FunText.title()),
+        title:
+            Text(l10n.recordsClearGameTitle(gameName), style: FunText.title()),
         content: Text(
-          '该游戏的最佳榜、每局纪录与星星都会被清空，建议先导出 JSON 备份。',
+          l10n.recordsClearGameMessage,
           style: FunText.body(size: 15),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: Text('取消', style: FunText.body(color: Palette.inkSoft)),
+            child: Text(l10n.commonCancel,
+                style: FunText.body(color: Palette.inkSoft)),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: Text('清空', style: FunText.body(color: Candy.cherry.shade)),
+            child: Text(l10n.recordsClearConfirm,
+                style: FunText.body(color: Candy.cherry.shade)),
           ),
         ],
       ),
@@ -106,9 +110,10 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
   @override
   Widget build(BuildContext context) {
     final store = AppStore.instance;
+    final l10n = AppLocalizations.of(context);
     final policy = GameRecordPolicy.forGame(widget.info.id);
     return GameScaffold(
-      title: '${widget.info.copy(AppLocalizations.of(context)).name}纪录',
+      title: l10n.recordsTitle(widget.info.copy(l10n).name),
       scenery: _scenery,
       body: ListenableBuilder(
         listenable: store,
@@ -188,31 +193,40 @@ class _SummaryRibbon extends StatelessWidget {
   final List<RoundRecord> best;
   final GameRecordPolicy policy;
 
-  String get _bestDisplay {
-    if (best.isNotEmpty) return policy.formatPrimary(best.first);
+  String _bestDisplay(AppLocalizations l10n) {
+    if (best.isNotEmpty) return policy.formatPrimary(l10n, best.first);
     if (summary.bestScore != null) {
       if (policy.kind == RecordMetricKind.sudokuTime) {
         return formatClockDuration(summary.bestScore!);
       }
-      return '${summary.bestScore} ${policy.unitLabel}';
+      return '${summary.bestScore} ${policy.unitLabel(l10n)}';
     }
     return '—';
   }
 
   @override
   Widget build(BuildContext context) {
-    final winLabel = policy.kind == RecordMetricKind.higherScore ? '达标' : '胜场';
+    final l10n = AppLocalizations.of(context);
+    final winLabel = policy.kind == RecordMetricKind.higherScore
+        ? l10n.recordsSummaryReached
+        : l10n.recordsSummaryWins;
     return CandyPanel(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       child: Row(
         children: [
-          _SummaryCell(label: '总局数', value: '${summary.plays}'),
+          _SummaryCell(
+              label: l10n.recordsSummaryPlays, value: '${summary.plays}'),
           _SummaryDivider(),
           _SummaryCell(label: winLabel, value: '${summary.wins}'),
           _SummaryDivider(),
-          _SummaryCell(label: '最高星', value: '${summary.stars} ★'),
+          _SummaryCell(
+              label: l10n.recordsSummaryBestStars,
+              value: '${summary.stars} ★'),
           _SummaryDivider(),
-          _SummaryCell(label: '最佳', value: _bestDisplay, highlight: true),
+          _SummaryCell(
+              label: l10n.recordsSummaryBest,
+              value: _bestDisplay(l10n),
+              highlight: true),
         ],
       ),
     );
@@ -279,12 +293,13 @@ class _JsonActionRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Row(
       children: [
         Expanded(
           child: CandyButton(
             key: const ValueKey('records-export-json'),
-            label: '导出 JSON',
+            label: l10n.parentsExportJson,
             icon: Icons.upload_file_rounded,
             candy: Candy.sun,
             height: 44,
@@ -298,7 +313,7 @@ class _JsonActionRow extends StatelessWidget {
         Expanded(
           child: CandyButton(
             key: const ValueKey('records-import-json'),
-            label: '导入 JSON',
+            label: l10n.parentsImportJson,
             icon: Icons.download_rounded,
             candy: Candy.ocean,
             foreground: Colors.white,
@@ -340,12 +355,13 @@ class _TabSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Row(
       children: [
         Expanded(
           child: _TabPill(
             key: const ValueKey('records-tab-best'),
-            label: '最佳榜 Top 10 ($bestCount)',
+            label: l10n.recordsTabBest(bestCount),
             icon: Icons.emoji_events_rounded,
             selected: tab == _RecordsTab.best,
             candy: Candy.sun,
@@ -356,7 +372,7 @@ class _TabSwitcher extends StatelessWidget {
         Expanded(
           child: _TabPill(
             key: const ValueKey('records-tab-history'),
-            label: '每局纪录 ($historyCount)',
+            label: l10n.recordsTabHistory(historyCount),
             icon: Icons.history_rounded,
             selected: tab == _RecordsTab.history,
             candy: Candy.mint,
@@ -436,12 +452,14 @@ class _BestLeaderboardView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     if (best.isEmpty) {
+      final gameName = info.copy(l10n).name;
       return _EmptyRecordsCard(
-        title: '还没有最佳纪录哦',
+        title: l10n.recordsEmptyBestTitle,
         subtitle: policy.kind == RecordMetricKind.higherScore
-            ? '快去玩一局 ${info.copy(AppLocalizations.of(context)).name}，冲击冠亚季领奖台吧！'
-            : '赢下一局 ${info.copy(AppLocalizations.of(context)).name}，就能登上冠亚季领奖台！',
+            ? l10n.recordsEmptyBestSubtitleScore(gameName)
+            : l10n.recordsEmptyBestSubtitleWin(gameName),
       );
     }
 
@@ -467,7 +485,7 @@ class _BestLeaderboardView extends StatelessWidget {
                   Icon(Icons.emoji_events_rounded,
                       color: goldCandy.shade, size: 22),
                   const SizedBox(width: 6),
-                  Text('冠亚季领奖台', style: FunText.title(size: 19)),
+                  Text(l10n.recordsPodiumTitle, style: FunText.title(size: 19)),
                 ],
               ),
               const SizedBox(height: 14),
@@ -477,7 +495,7 @@ class _BestLeaderboardView extends StatelessWidget {
                   Expanded(
                     child: _PodiumColumn(
                       rank: 2,
-                      title: '亚军',
+                      title: l10n.commonRunnerUp,
                       record: second,
                       policy: policy,
                       candy: silverCandy,
@@ -488,7 +506,7 @@ class _BestLeaderboardView extends StatelessWidget {
                   Expanded(
                     child: _PodiumColumn(
                       rank: 1,
-                      title: '冠军',
+                      title: l10n.commonChampion,
                       record: first,
                       policy: policy,
                       candy: goldCandy,
@@ -500,7 +518,7 @@ class _BestLeaderboardView extends StatelessWidget {
                   Expanded(
                     child: _PodiumColumn(
                       rank: 3,
-                      title: '季军',
+                      title: l10n.commonThirdPlace,
                       record: third,
                       policy: policy,
                       candy: bronzeCandy,
@@ -520,7 +538,7 @@ class _BestLeaderboardView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('前三名详情', style: FunText.title(size: 17)),
+              Text(l10n.recordsTop3Title, style: FunText.title(size: 17)),
               const SizedBox(height: 10),
               for (var i = 0; i < topThree.length; i++) ...[
                 if (i > 0) const SizedBox(height: 8),
@@ -534,9 +552,9 @@ class _BestLeaderboardView extends StatelessWidget {
                     _ => bronzeCandy,
                   },
                   medalLabel: switch (i) {
-                    0 => '冠军',
-                    1 => '亚军',
-                    _ => '季军',
+                    0 => l10n.commonChampion,
+                    1 => l10n.commonRunnerUp,
+                    _ => l10n.commonThirdPlace,
                   },
                 ),
               ],
@@ -552,7 +570,8 @@ class _BestLeaderboardView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text('第 4 – ${best.length} 名', style: FunText.title(size: 17)),
+                Text(l10n.recordsRanksFromFourth(best.length),
+                    style: FunText.title(size: 17)),
                 const SizedBox(height: 10),
                 for (var i = 0; i < rest.length; i++) ...[
                   if (i > 0) const SizedBox(height: 8),
@@ -592,6 +611,7 @@ class _PodiumColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final rec = record;
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -640,7 +660,7 @@ class _PodiumColumn extends StatelessWidget {
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
-                policy.formatPrimary(rec),
+                policy.formatPrimary(l10n, rec),
                 style: FunText.title(size: isChampion ? 16 : 14),
               ),
             ),
@@ -668,7 +688,7 @@ class _PodiumColumn extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: Text(
-              '虚位以待',
+              l10n.recordsPodiumVacant,
               style: FunText.caption(
                 size: 12,
                 color: Palette.ink.withOpacity(0.45),
@@ -758,6 +778,7 @@ class _BestRankTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final isTop3 = medalCandy != null;
     final bgColor = isTop3 ? medalCandy!.light.withOpacity(0.45) : Colors.white;
     return Container(
@@ -805,7 +826,7 @@ class _BestRankTile extends StatelessWidget {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
-                      policy.formatPrimary(record),
+                      policy.formatPrimary(l10n, record),
                       style: FunText.title(size: 17),
                     ),
                     if (record.mode != null)
@@ -829,7 +850,7 @@ class _BestRankTile extends StatelessWidget {
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  _buildMetaLine(record),
+                  _buildMetaLine(l10n, record),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: FunText.caption(size: 12),
@@ -856,10 +877,11 @@ class _RoundHistoryView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     if (history.isEmpty) {
-      return const _EmptyRecordsCard(
-        title: '还没有对局纪录',
-        subtitle: '每完成一局，结果都会自动保存在本地，方便随时回顾！',
+      return _EmptyRecordsCard(
+        title: l10n.recordsEmptyHistoryTitle,
+        subtitle: l10n.recordsEmptyHistorySubtitle,
       );
     }
 
@@ -871,9 +893,10 @@ class _RoundHistoryView extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text('每局结果纪录', style: FunText.title(size: 17)),
+              Text(l10n.recordsHistoryTitle, style: FunText.title(size: 17)),
               const Spacer(),
-              Text('共 ${history.length} 局', style: FunText.caption(size: 12)),
+              Text(l10n.recordsHistoryCount(history.length),
+                  style: FunText.caption(size: 12)),
             ],
           ),
           const SizedBox(height: 10),
@@ -910,6 +933,7 @@ class _HistoryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
@@ -930,7 +954,7 @@ class _HistoryTile extends StatelessWidget {
               border: Border.all(color: Palette.ink, width: 2),
             ),
             child: Text(
-              policy.outcomeLabel(record),
+              policy.outcomeLabel(l10n, record),
               style: FunText.title(
                 size: 13,
                 color: record.outcome == RoundOutcome.lose
@@ -950,22 +974,22 @@ class _HistoryTile extends StatelessWidget {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
-                      policy.formatPrimary(record),
+                      policy.formatPrimary(l10n, record),
                       style: FunText.title(size: 16),
                     ),
                     if (bestRank != null && bestRank! <= 3)
                       CandyChip(
                         label: switch (bestRank!) {
-                          1 => '冠军',
-                          2 => '亚军',
-                          _ => '季军',
+                          1 => l10n.commonChampion,
+                          2 => l10n.commonRunnerUp,
+                          _ => l10n.commonThirdPlace,
                         },
                         candy: Candy.sun,
                         fontSize: 11,
                       )
                     else if (bestRank != null)
                       CandyChip(
-                        label: 'Top $bestRank',
+                        label: l10n.recordsTopRank(bestRank!),
                         candy: Candy.berry,
                         fontSize: 11,
                       ),
@@ -990,7 +1014,7 @@ class _HistoryTile extends StatelessWidget {
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  _buildMetaLine(record),
+                  _buildMetaLine(l10n, record),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: FunText.caption(size: 12),
@@ -1032,7 +1056,7 @@ class _EmptyRecordsCard extends StatelessWidget {
   }
 }
 
-String _buildMetaLine(RoundRecord record) {
+String _buildMetaLine(AppLocalizations l10n, RoundRecord record) {
   final parts = <String>[];
   if (record.summary != null && record.summary!.isNotEmpty) {
     parts.add(record.summary!);
@@ -1040,7 +1064,7 @@ String _buildMetaLine(RoundRecord record) {
   if (record.durationSeconds != null && record.durationSeconds! > 0) {
     final formatted = formatClockDuration(record.durationSeconds!);
     if (record.summary == null || !record.summary!.contains(formatted)) {
-      parts.add('用时 $formatted');
+      parts.add(l10n.recordsMetaTime(formatted));
     }
   }
   parts.add(_formatDateTime(record.playedAt));

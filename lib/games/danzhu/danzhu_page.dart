@@ -969,6 +969,7 @@ class _DanzhuPageState extends State<DanzhuPage>
     final score = _totalWonBeads;
     final stars = danzhuStarsFor(score);
     final elapsedSec = _roundWatch.elapsed.inSeconds;
+    final l10n = AppLocalizations.of(context);
     final outcome = AppStore.instance.submit(
       GameCatalog.danzhu.id,
       stars: stars,
@@ -977,8 +978,10 @@ class _DanzhuPageState extends State<DanzhuPage>
       outcome: stars > 0 ? RoundOutcome.win : RoundOutcome.lose,
       moves: _roundsPlayed,
       durationSeconds: elapsedSec > 0 ? elapsedSec : null,
-      mode: _roundsPlayed > 0 ? '共 $_roundsPlayed 轮' : '弹珠机',
-      summary: '积分卡 $cumulativeCards · 余珠 ${_inventory.remaining}',
+      mode: _roundsPlayed > 0
+          ? l10n.gameDanzhuModeRounds(_roundsPlayed)
+          : GameCatalog.danzhu.copy(l10n).name,
+      summary: l10n.gameDanzhuSummary(cumulativeCards, _inventory.remaining),
       stats: {
         'cards': cumulativeCards,
         'remaining': _inventory.remaining,
@@ -993,19 +996,22 @@ class _DanzhuPageState extends State<DanzhuPage>
     final action = await showResultOverlay(
       context,
       kind: stars > 0 ? ResultKind.win : ResultKind.lose,
-      title: exhausted ? '弹珠用完啦' : '本次收获',
-      message:
-          compactResult ? null : '一共赢了 $score 颗弹珠，收集 $cumulativeCards 张积分卡！',
+      title: exhausted
+          ? l10n.gameDanzhuResultOutOfBeads
+          : l10n.gameDanzhuResultGain,
+      message: compactResult
+          ? null
+          : l10n.gameDanzhuResultMessage(score, cumulativeCards),
       showStars: !compactResult,
       stars: stars,
       newRecord: outcome.newBestScore,
       bestRank: outcome.bestRank,
       stats: [
-        if (compactResult) ('星星', '$stars/3'),
-        ('赢得', '$score'),
-        ('积分卡', '$cumulativeCards'),
-        ('余珠', '${_inventory.remaining}'),
-        ('最高', '$best'),
+        if (compactResult) (l10n.commonStarsLabel, '$stars/3'),
+        (l10n.gameDanzhuLabelWon, '$score'),
+        (l10n.gameDanzhuLabelCards, '$cumulativeCards'),
+        (l10n.gameDanzhuLabelRemaining, '${_inventory.remaining}'),
+        (l10n.commonBestLabel, '$best'),
       ],
     );
     if (!mounted) return;
@@ -1064,10 +1070,11 @@ class _DanzhuPageState extends State<DanzhuPage>
     _ticker.stop();
     _roundWatch.stop();
     _audio.suspend();
+    final copy = GameCatalog.danzhu.copy(AppLocalizations.of(context));
     await showRulesSheet(
       context,
-      title: GameCatalog.danzhu.copy(AppLocalizations.of(context)).name,
-      rules: GameCatalog.danzhu.copy(AppLocalizations.of(context)).rules,
+      title: copy.name,
+      rules: copy.rules,
     );
     if (!mounted) return;
     _dialog = false;
@@ -1096,26 +1103,36 @@ class _DanzhuPageState extends State<DanzhuPage>
   bool get _sessionOver =>
       !_inventory.canFundRound && !_inventory.canStartRound(stake);
 
-  String get _badge => switch (phase) {
-        RoundPhase.inserting => _sessionOver ? '珠量耗尽' : '投珠',
-        RoundPhase.armed => launchFailed ? '拉力不足' : '倍率已锁定',
-        RoundPhase.launching => '运行中',
-        RoundPhase.returning => '回收中',
-        RoundPhase.payout => '结算中',
-        RoundPhase.complete => _inventory.canFundRound ? '已完成' : '珠量耗尽',
+  String _badgeFor(AppLocalizations l10n) => switch (phase) {
+        RoundPhase.inserting => _sessionOver
+            ? l10n.gameDanzhuBadgeEmpty
+            : l10n.gameDanzhuBadgeInsert,
+        RoundPhase.armed => launchFailed
+            ? l10n.gameDanzhuBadgeWeakPull
+            : l10n.gameDanzhuBadgeLocked,
+        RoundPhase.launching => l10n.gameDanzhuBadgeRunning,
+        RoundPhase.returning => l10n.gameDanzhuBadgeReturning,
+        RoundPhase.payout => l10n.gameDanzhuLabelSettling,
+        RoundPhase.complete => _inventory.canFundRound
+            ? l10n.gameDanzhuBadgeDone
+            : l10n.gameDanzhuBadgeEmpty,
       };
 
-  String get _status => switch (phase) {
+  String _statusFor(AppLocalizations l10n) => switch (phase) {
         RoundPhase.inserting => _sessionOver
-            ? '余珠不足 $minimumStake 颗，点“结算领奖”或重开吧！'
-            : '投至少 $minimumStake 颗弹珠，点“开始”抽幸运倍率！',
-        RoundPhase.armed =>
-          launchFailed ? '力气小了一点，再往下拉多一些试试！' : '幸运倍率已锁定，向下拉动拉杆发射！',
-        RoundPhase.launching => '弹珠冲出去啦！',
-        RoundPhase.returning => '弹珠正在滑回发射槽…',
-        RoundPhase.payout => reward > 0 ? '太棒啦！赢得 $reward 颗弹珠！' : '差一点点，下次一定行！',
-        RoundPhase.complete =>
-          _inventory.canFundRound ? '本轮完成，点“再来一局”继续玩！' : '弹珠用完啦，点“结算领奖”看看成绩吧！',
+            ? l10n.gameDanzhuStatusEmpty(minimumStake)
+            : l10n.gameDanzhuStatusInsert(minimumStake),
+        RoundPhase.armed => launchFailed
+            ? l10n.gameDanzhuStatusWeakPull
+            : l10n.gameDanzhuStatusLocked,
+        RoundPhase.launching => l10n.gameDanzhuStatusLaunching,
+        RoundPhase.returning => l10n.gameDanzhuStatusReturning,
+        RoundPhase.payout => reward > 0
+            ? l10n.gameDanzhuStatusWin(reward)
+            : l10n.gameDanzhuStatusLose,
+        RoundPhase.complete => _inventory.canFundRound
+            ? l10n.gameDanzhuStatusComplete
+            : l10n.gameDanzhuStatusCompleteEmpty,
       };
 
   int get _shownStake => phase == RoundPhase.complete ? 0 : stake;
@@ -1124,8 +1141,9 @@ class _DanzhuPageState extends State<DanzhuPage>
 
   double get _lampPulse => (math.sin(lampClock * math.pi * 8) + 1) / 2;
 
-  MachinePresentationSnapshot get _presentationSnapshot =>
+  MachinePresentationSnapshot _snapshotFor(AppLocalizations l10n) =>
       MachinePresentationSnapshot.fromState(
+        l10n: l10n,
         remainingBeads: _inventory.remaining,
         stake: stake,
         selectedMultiplier: selectedMultiplier,
@@ -1161,11 +1179,12 @@ class _DanzhuPageState extends State<DanzhuPage>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final best = AppStore.instance.record(GameCatalog.danzhu.id).bestScore ?? 0;
     final canSettle = !_finishing &&
         (phase == RoundPhase.inserting || phase == RoundPhase.complete);
     return GameScaffold(
-      title: GameCatalog.danzhu.copy(AppLocalizations.of(context)).name,
+      title: GameCatalog.danzhu.copy(l10n).name,
       scenery: Scenery.sunset,
       particles: _particles,
       actions: [
@@ -1226,7 +1245,7 @@ class _DanzhuPageState extends State<DanzhuPage>
               alignment: Alignment.center,
               child: SizedBox(
                 width: machineWidth,
-                child: _machine(compact: compact),
+                child: _machine(l10n: l10n, compact: compact),
               ),
             ),
           );
@@ -1239,18 +1258,18 @@ class _DanzhuPageState extends State<DanzhuPage>
         runSpacing: 6,
         children: [
           CandyChip(
-            label: '赢得 $_totalWonBeads',
+            label: l10n.gameDanzhuChipWon(_totalWonBeads),
             candy: Candy.sun,
             fontSize: 14,
           ),
           CandyChip(
-            label: '最高 $best',
+            label: l10n.gameDanzhuChipBest(best),
             candy: Candy.cream,
             fontSize: 14,
           ),
           CandyButton(
             key: DanzhuTestInterface.settle,
-            label: '结算领奖',
+            label: l10n.gameDanzhuButtonCashOut,
             icon: Icons.emoji_events_rounded,
             candy: Candy.mint,
             width: 132,
@@ -1265,7 +1284,7 @@ class _DanzhuPageState extends State<DanzhuPage>
     );
   }
 
-  Widget _machine({bool compact = false}) {
+  Widget _machine({required AppLocalizations l10n, bool compact = false}) {
     final canInsert =
         phase == RoundPhase.inserting || phase == RoundPhase.armed;
     final gap = SizedBox(height: compact ? 6 : 8);
@@ -1294,7 +1313,7 @@ class _DanzhuPageState extends State<DanzhuPage>
                 child: Opacity(
                   opacity: 0,
                   child: Text(
-                    _badge,
+                    _badgeFor(l10n),
                     key: DanzhuTestInterface.phaseBadge,
                   ),
                 ),
@@ -1304,19 +1323,19 @@ class _DanzhuPageState extends State<DanzhuPage>
               gap,
               Semantics(
                 container: true,
-                label: '物理场',
+                label: l10n.gameDanzhuPanelField,
                 key: DanzhuTestInterface.ticker,
-                child: _playfield(),
+                child: _playfield(l10n),
               ),
               gap,
               _lampDriven(
                 (context) => MachineTicker(
-                  snapshot: _presentationSnapshot,
-                  message: _status,
+                  snapshot: _snapshotFor(l10n),
+                  message: _statusFor(l10n),
                 ),
               ),
               gap,
-              _console(canInsert: canInsert, compact: compact),
+              _console(canInsert: canInsert, l10n: l10n, compact: compact),
               gap,
               _outputs(compact: compact),
             ],
@@ -1349,13 +1368,13 @@ class _DanzhuPageState extends State<DanzhuPage>
         builder: (context, _, __) => builder(context),
       );
 
-  Widget _playfield() => LayoutBuilder(
+  Widget _playfield(AppLocalizations l10n) => LayoutBuilder(
         builder: (context, constraints) {
           final board = RepaintBoundary(
             child: ValueListenableBuilder<int>(
               valueListenable: _frameTick,
               builder: (context, _, __) => MachinePlayfieldView(
-                snapshot: _presentationSnapshot,
+                snapshot: _snapshotFor(l10n),
                 gateOpenProgress: gateOpenProgress,
               ),
             ),
@@ -1378,7 +1397,11 @@ class _DanzhuPageState extends State<DanzhuPage>
         },
       );
 
-  Widget _console({required bool canInsert, bool compact = false}) {
+  Widget _console({
+    required bool canInsert,
+    required AppLocalizations l10n,
+    bool compact = false,
+  }) {
     final isReplay = phase == RoundPhase.complete;
     final startEnabled = isReplay
         ? _inventory.canFundRound
@@ -1390,7 +1413,7 @@ class _DanzhuPageState extends State<DanzhuPage>
         children: [
           Expanded(
             child: _panel(
-              title: '投 珠 区',
+              title: l10n.gameDanzhuPanelInsert,
               compact: compact,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1406,7 +1429,7 @@ class _DanzhuPageState extends State<DanzhuPage>
                   ),
                   SizedBox(height: compact ? 8 : 10),
                   Expanded(
-                    child: _startButton(isReplay, startEnabled, compact),
+                    child: _startButton(isReplay, startEnabled, compact, l10n),
                   ),
                 ],
               ),
@@ -1416,7 +1439,7 @@ class _DanzhuPageState extends State<DanzhuPage>
           SizedBox(
             width: compact ? 92 : 106,
             child: _panel(
-              title: '拉 杆',
+              title: l10n.gameDanzhuPanelLever,
               compact: compact,
               centerTitle: true,
               child: Center(
@@ -1478,7 +1501,12 @@ class _DanzhuPageState extends State<DanzhuPage>
     );
   }
 
-  Widget _startButton(bool isReplay, bool enabled, bool compact) {
+  Widget _startButton(
+    bool isReplay,
+    bool enabled,
+    bool compact,
+    AppLocalizations l10n,
+  ) {
     final candy = isReplay ? Candy.mint : Candy.cherry;
     return ElevatedButton(
       key: DanzhuTestInterface.start,
@@ -1501,7 +1529,7 @@ class _DanzhuPageState extends State<DanzhuPage>
         shadowColor: candy.shade,
       ),
       child: Text(
-        isReplay ? '再来一局' : '开始',
+        isReplay ? l10n.commonPlayAgain : l10n.gameDanzhuButtonStart,
         textAlign: TextAlign.center,
         style: FunText.title(
           color: enabled

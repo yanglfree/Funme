@@ -22,7 +22,14 @@ import 'ludo_rules.dart';
 import '../../l10n/l10n.dart';
 
 const _posCandies = [Candy.cherry, Candy.sun, Candy.ocean, Candy.mint];
-const _posNames = ['红色', '黄色', '蓝色', '绿色'];
+
+/// Localized seat name of each airport, in board order.
+List<String> _posNames(AppLocalizations l10n) => [
+      l10n.gameLudoColorRed,
+      l10n.gameLudoColorYellow,
+      l10n.gameLudoColorBlue,
+      l10n.gameLudoColorGreen,
+    ];
 
 const _captureMs = 750;
 const _homeFxMs = 900;
@@ -86,6 +93,14 @@ class LudoController extends PartyController<LudoState, LudoAction> {
   final _random = math.Random();
   final ValueNotifier<LudoFx?> fx = ValueNotifier(null);
 
+  /// Set by the page so results and banners follow the current locale.
+  AppLocalizations? l10n;
+
+  /// Shows a banner only when a localized text is available.
+  void _flash(String? text, Candy candy) {
+    if (text != null && text.isNotEmpty) flash.show(text, candy: candy);
+  }
+
   @override
   LudoState initialState(PartySetup setup) => LudoState.initial(
         setup.seats.length,
@@ -117,7 +132,8 @@ class LudoController extends PartyController<LudoState, LudoAction> {
       if (ludoRaw is! Map) return false;
       final restoredState = LudoState.fromJson(ludoRaw.cast<String, dynamic>());
       restore(restoredSetup, restoredState);
-      flash.show('已恢复上次游戏进度', candy: Candy.mint);
+      final l = l10n;
+      if (l != null) flash.show(l.gameLudoProgressRestored, candy: Candy.mint);
       return true;
     } catch (_) {
       return false;
@@ -133,7 +149,8 @@ class LudoController extends PartyController<LudoState, LudoAction> {
   @override
   PartyOutcome? judge(LudoState state) {
     final w = state.winner;
-    return w == null ? null : PartyOutcome(w, '所有飞机都安全到家');
+    if (w == null) return null;
+    return PartyOutcome(w, l10n?.gameLudoWinAllHome ?? '');
   }
 
   @override
@@ -181,6 +198,7 @@ class LudoController extends PartyController<LudoState, LudoAction> {
 
   @override
   void onMovePlayed(LudoState before, LudoAction move, LudoState after) {
+    final l = l10n;
     if (move.isRoll) {
       Fx.play(Sfx.dice, buzz: Buzz.light);
       final penalty = after.last;
@@ -189,7 +207,7 @@ class LudoController extends PartyController<LudoState, LudoAction> {
           !identical(penalty, before.last)) {
         Timer(const Duration(milliseconds: 800), () {
           Fx.play(Sfx.crash, buzz: Buzz.heavy);
-          flash.show('三连六！罚回机库', candy: Candy.cherry);
+          _flash(l?.gameLudoTripleSix, Candy.cherry);
         });
       }
       return;
@@ -197,7 +215,7 @@ class LudoController extends PartyController<LudoState, LudoAction> {
     if (move.isPass) {
       Timer(const Duration(milliseconds: 650), () {
         Fx.play(Sfx.error, volume: 0.6);
-        flash.show('没有能走的飞机', candy: Candy.slate);
+        _flash(l?.gameLudoNoMoves, Candy.slate);
       });
       return;
     }
@@ -217,17 +235,17 @@ class LudoController extends PartyController<LudoState, LudoAction> {
             Fx.play(Sfx.hop, volume: 0.8);
           case LudoStepKind.takeoff:
             Fx.play(Sfx.fly, buzz: Buzz.light);
-            flash.show('起飞！', candy: Candy.ocean);
+            _flash(l?.gameLudoTakeoff, Candy.ocean);
             fx.value = LudoFx(LudoFxKind.takeoff, origin.$1, origin.$2, candy);
           case LudoStepKind.jump:
             Fx.play(Sfx.select, buzz: Buzz.light);
-            flash.show('跳！', candy: Candy.sun);
+            _flash(l?.gameLudoJump, Candy.sun);
           case LudoStepKind.fly:
             Fx.play(Sfx.fly, buzz: Buzz.medium);
-            flash.show('飞越！', candy: Candy.grape);
+            _flash(l?.gameLudoFly, Candy.grape);
           case LudoStepKind.home:
             Fx.play(Sfx.hop, volume: 0.8);
-            flash.show('到家啦！', candy: Candy.mint);
+            _flash(l?.gameLudoHome, Candy.mint);
         }
       });
       at(tl.ends[i], () {
@@ -251,7 +269,7 @@ class LudoController extends PartyController<LudoState, LudoAction> {
       for (final spot in info.bombSpots) {
         at(midTime, () {
           Fx.play(Sfx.crash, buzz: Buzz.heavy);
-          flash.show('航线轰炸！把对手炸回家！', candy: Candy.cherry);
+          _flash(l?.gameLudoBomb, Candy.cherry);
           fx.value = LudoFx(LudoFxKind.bomb, spot.$1, spot.$2, Candy.cherry);
         });
       }
@@ -261,7 +279,7 @@ class LudoController extends PartyController<LudoState, LudoAction> {
       final leg = info.route[i];
       at(tl.ends[i], () {
         Fx.play(Sfx.crash, buzz: Buzz.heavy);
-        flash.show('撞机！', candy: Candy.cherry);
+        _flash(l?.gameLudoCrash, Candy.cherry);
         fx.value = LudoFx(LudoFxKind.crash, leg.x, leg.y, Candy.cherry);
       });
     }
@@ -295,29 +313,37 @@ class _LudoPageState extends State<LudoPage> {
     super.dispose();
   }
 
-  List<PartySeat> _seats() => [
-        for (final pos in _controller.state.positions)
-          PartySeat(
-              _posNames[pos], _posCandies[pos], _PlaneToken(_posCandies[pos])),
-      ];
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _controller.l10n = AppLocalizations.of(context);
+  }
+
+  List<PartySeat> _seats(AppLocalizations l10n) {
+    final names = _posNames(l10n);
+    return [
+      for (final pos in _controller.state.positions)
+        PartySeat(names[pos], _posCandies[pos], _PlaneToken(_posCandies[pos])),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return PartyGameFrame<LudoState, LudoAction>(
       info: GameCatalog.ludo,
       controller: _controller,
       scenery: Scenery.sky,
       particles: _particles,
-      seats: _seats,
+      seats: () => _seats(l10n),
       setupGroups: [
-        ...partySetupGroups(AppLocalizations.of(context),
-            playerCounts: const [2, 3, 4], maxHumans: 4),
-        const SetupGroup(
+        ...partySetupGroups(l10n, playerCounts: const [2, 3, 4], maxHumans: 4),
+        SetupGroup(
           key: 'planes',
-          title: '每人几架飞机',
+          title: l10n.gameLudoPlanesTitle,
           choices: [
-            SetupChoice('2', '2 架（快速）', candy: Candy.mint),
-            SetupChoice('4', '4 架（标准）', candy: Candy.orange),
+            SetupChoice('2', l10n.gameLudoPlanesTwo, candy: Candy.mint),
+            SetupChoice('4', l10n.gameLudoPlanesFour, candy: Candy.orange),
           ],
         ),
       ],
@@ -373,6 +399,7 @@ class _DiceBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final s = controller.state;
     final seatPos = s.positions[s.turn];
     final human = controller.started &&
@@ -383,15 +410,16 @@ class _DiceBar extends StatelessWidget {
     if (!controller.started || controller.outcome != null) {
       prompt = '';
     } else if (!human) {
+      final seatName = _posNames(l10n)[seatPos];
       prompt = s.dice == null
-          ? '${_posNames[seatPos]}电脑掷骰子…'
-          : '${_posNames[seatPos]}电脑在想…';
+          ? l10n.gameLudoComputerRolling(seatName)
+          : l10n.gameLudoComputerThinking(seatName);
     } else if (s.dice == null) {
-      prompt = '点一下骰子！';
+      prompt = l10n.gameLudoTapDice;
     } else if (s.movablePlanes().isEmpty) {
-      prompt = '要掷到 1、3、5 或 6 才能起飞哦';
+      prompt = l10n.gameLudoNeedTakeoffRoll;
     } else {
-      prompt = '点一架发光的飞机';
+      prompt = l10n.gameLudoTapPlane;
     }
     final stacked = SidePanelScope.of(context);
     final promptText = AnimatedSwitcher(

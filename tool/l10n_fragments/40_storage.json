@@ -1,0 +1,222 @@
+{
+  "recordsMetricScore": {
+    "en": "Score",
+    "zh": "分数",
+    "description": "Records metric header for score games."
+  },
+  "recordsMetricHarvest": {
+    "en": "Haul",
+    "zh": "收获",
+    "description": "Records metric header for coin pusher."
+  },
+  "recordsMetricMarbles": {
+    "en": "Marbles won",
+    "zh": "赢珠",
+    "description": "Records metric header for pinball."
+  },
+  "recordsMetricTime": {
+    "en": "Time",
+    "zh": "用时",
+    "description": "Records metric header for timed games."
+  },
+  "recordsMetricMoves": {
+    "en": "Moves",
+    "zh": "步数",
+    "description": "Records metric header for board matches."
+  },
+  "recordsUnitPoints": {
+    "en": "pts",
+    "zh": "分",
+    "description": "Points unit."
+  },
+  "recordsUnitCoins": {
+    "en": "coins",
+    "zh": "币",
+    "description": "Coin unit."
+  },
+  "recordsUnitMarbles": {
+    "en": "marbles",
+    "zh": "珠",
+    "description": "Marble unit."
+  },
+  "recordsUnitSeconds": {
+    "en": "s",
+    "zh": "秒",
+    "description": "Seconds unit."
+  },
+  "recordsUnitMoves": {
+    "en": "moves",
+    "zh": "步",
+    "description": "Moves unit."
+  },
+  "recordsPointsValue": {
+    "en": "{n} pts",
+    "zh": "{n} 分",
+    "description": "Score value with unit.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsCoinsValue": {
+    "en": "{n} coins",
+    "zh": "{n} 币",
+    "description": "Coin value with unit.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsMarblesValue": {
+    "en": "{n} marbles",
+    "zh": "{n} 珠",
+    "description": "Marble value with unit.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsSecondsValue": {
+    "en": "{n} s",
+    "zh": "{n} 秒",
+    "description": "Seconds value with unit.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsMovesValue": {
+    "en": "{n} moves",
+    "zh": "{n} 步",
+    "description": "Move count with unit.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsOutcomeReached": {
+    "en": "Goal reached",
+    "zh": "达标",
+    "description": "Outcome label for a score-mode round."
+  },
+  "recordsOutcomeSettled": {
+    "en": "Settled",
+    "zh": "结算",
+    "description": "Outcome label for a settled score-mode round."
+  },
+  "recordsJsonEmpty": {
+    "en": "The JSON content is empty.",
+    "zh": "JSON 内容为空",
+    "description": "Import error: empty input."
+  },
+  "recordsJsonInvalid": {
+    "en": "This is not valid JSON. Check that you copied all of it.",
+    "zh": "JSON 格式不正确，请检查是否完整复制",
+    "description": "Import error: malformed JSON."
+  },
+  "recordsJsonNotObject": {
+    "en": "The top level of the JSON must be an object.",
+    "zh": "JSON 顶层结构必须是对象",
+    "description": "Import error: wrong root type."
+  },
+  "recordsJsonForeign": {
+    "en": "This is not a Funme record file.",
+    "zh": "这不是趣玩岛 (Funme) 的纪录文件",
+    "description": "Import error: wrong app marker."
+  },
+  "recordsJsonVersion": {
+    "en": "Unsupported record file version (v{version}).",
+    "zh": "不支持的纪录文件版本（v{version}）",
+    "description": "Import error: newer schema.",
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsJsonNoGames": {
+    "en": "The games record data is missing.",
+    "zh": "缺少 games 纪录数据",
+    "description": "Import error: missing games map."
+  },
+  "recordsJsonNoRecords": {
+    "en": "No valid game records were found in this file.",
+    "zh": "文件中没有找到有效的游戏纪录",
+    "description": "Import error: empty games map."
+  },
+  "recordsJsonNoCurrentGame": {
+    "en": "This file does not contain records for the current game.",
+    "zh": "导入文件中不包含当前游戏的纪录",
+    "description": "Import error: requested game absent."
+  },
+  "recordsFileSaved": {
+    "en": "JSON file saved",
+    "zh": "已保存 JSON 文件",
+    "description": "File export success message."
+  },
+  "recordsFileExportUnsupported": {
+    "en": "System file export is not available on this platform. Use Copy JSON instead.",
+    "zh": "当前平台暂不支持系统文件导出，请使用复制 JSON",
+    "description": "File export unsupported message."
+  },
+  "recordsFileExportFailed": {
+    "en": "Could not export the file.",
+    "zh": "导出文件失败",
+    "description": "File export failure fallback."
+  },
+  "recordsFileReadFailed": {
+    "en": "Could not read the JSON file.",
+    "zh": "读取 JSON 文件内容失败",
+    "description": "File import failure message."
+  },
+  "recordsFileImportUnsupported": {
+    "en": "System file picking is not available on this platform. Use Paste JSON instead.",
+    "zh": "当前平台暂不支持系统文件选择，请使用粘贴 JSON",
+    "description": "File import unsupported message."
+  },
+  "recordsFileImportFailed": {
+    "en": "Could not import the file.",
+    "zh": "导入文件失败",
+    "description": "File import failure fallback."
+  },
+  "recordsFileDownloadStarted": {
+    "en": "JSON file download started",
+    "zh": "已触发 JSON 文件下载",
+    "description": "Browser export success message."
+  },
+  "recordsFileBrowserExportFailed": {
+    "en": "Browser export failed: {error}",
+    "zh": "浏览器导出失败：{error}",
+    "description": "Browser export failure with detail.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsFileBrowserReadFailed": {
+    "en": "Could not read the file contents.",
+    "zh": "读取文件内容失败",
+    "description": "Browser read failure."
+  },
+  "recordsFileBrowserReadError": {
+    "en": "Something went wrong while reading the file.",
+    "zh": "读取文件出错",
+    "description": "Browser read error."
+  },
+  "recordsFileBrowserPickFailed": {
+    "en": "Browser file picker failed: {error}",
+    "zh": "浏览器选择文件失败：{error}",
+    "description": "Browser picker failure with detail.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
+}

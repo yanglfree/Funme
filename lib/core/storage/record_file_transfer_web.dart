@@ -3,6 +3,7 @@ import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 
 import 'record_file_transfer.dart';
+import '../../l10n/gen/app_localizations.dart';
 
 @JS('Blob')
 extension type _JsBlob._(JSObject _) implements JSObject {
@@ -28,6 +29,7 @@ extension type _JsFileReader._(JSObject _) implements JSObject {
 Future<FileExportResult> exportJsonFileImpl({
   required String fileName,
   required String content,
+  required AppLocalizations l10n,
 }) async {
   try {
     final parts = <JSAny>[content.toJS].toJS;
@@ -41,19 +43,21 @@ Future<FileExportResult> exportJsonFileImpl({
     anchor.callMethod<JSAny?>('click'.toJS);
     _JsUrl.revokeObjectURL(url);
 
-    return const FileExportResult(
+    return FileExportResult(
       status: FileTransferStatus.success,
-      message: '已触发 JSON 文件下载',
+      message: l10n.recordsFileDownloadStarted,
     );
   } on Object catch (e) {
     return FileExportResult(
       status: FileTransferStatus.error,
-      message: '浏览器导出失败：$e',
+      message: l10n.recordsFileBrowserExportFailed('$e'),
     );
   }
 }
 
-Future<FileImportResult> importJsonFileImpl() async {
+Future<FileImportResult> importJsonFileImpl({
+  required AppLocalizations l10n,
+}) async {
   try {
     final completer = Completer<FileImportResult>();
     final input = _document.callMethod<JSObject>('createElement'.toJS, 'input'.toJS);
@@ -86,9 +90,9 @@ Future<FileImportResult> importJsonFileImpl() async {
           (() {
             final text = (reader.result as JSString?)?.toDart;
             if (text == null) {
-              finish(const FileImportResult(
+              finish(FileImportResult(
                 status: FileTransferStatus.error,
-                message: '读取文件内容失败',
+                message: l10n.recordsFileBrowserReadFailed,
               ));
             } else {
               finish(FileImportResult(
@@ -102,9 +106,9 @@ Future<FileImportResult> importJsonFileImpl() async {
         (reader as JSObject).setProperty(
           'onerror'.toJS,
           (() {
-            finish(const FileImportResult(
+            finish(FileImportResult(
               status: FileTransferStatus.error,
-              message: '读取文件出错',
+              message: l10n.recordsFileBrowserReadError,
             ));
           }).toJS,
         );
@@ -124,7 +128,7 @@ Future<FileImportResult> importJsonFileImpl() async {
   } on Object catch (e) {
     return FileImportResult(
       status: FileTransferStatus.error,
-      message: '浏览器选择文件失败：$e',
+      message: l10n.recordsFileBrowserPickFailed('$e'),
     );
   }
 }

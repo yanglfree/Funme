@@ -10,6 +10,7 @@ import '../../core/widgets/duel_frame.dart';
 import '../../core/widgets/sky_background.dart';
 import '../catalog.dart';
 import 'connect4_rules.dart';
+import '../../l10n/l10n.dart';
 
 const _discs = [Candy.cherry, Candy.sun];
 
@@ -26,8 +27,8 @@ class Connect4Controller extends DuelController<C4State, int> {
   @override
   DuelOutcome? judge(C4State state) {
     final w = state.winner;
-    if (w != null) return DuelOutcome.win(w, '四颗连成一条线');
-    if (state.isFull) return const DuelOutcome.draw('格子都放满啦');
+    if (w != null) return DuelOutcome.win(w);
+    if (state.isFull) return const DuelOutcome.draw();
     return null;
   }
 
@@ -98,14 +99,20 @@ class _Connect4PageState extends State<Connect4Page> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return DuelGameFrame<C4State, int>(
       info: GameCatalog.connect4,
       controller: _controller,
       scenery: Scenery.sky,
-      sides: const [
-        DuelSide('红色', _DiscToken(0), candy: Candy.cherry),
-        DuelSide('黄色', _DiscToken(1), candy: Candy.sun),
+      sides: [
+        DuelSide(l10n.gameConnect4Red, const _DiscToken(0),
+            candy: Candy.cherry),
+        DuelSide(l10n.gameConnect4Yellow, const _DiscToken(1),
+            candy: Candy.sun),
       ],
+      describe: (outcome) => outcome.winner == null
+          ? l10n.gameConnect4BoardFullReason
+          : l10n.gameConnect4LineReason,
       board: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 560, maxHeight: 560),
         child: AspectRatio(

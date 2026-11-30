@@ -1,12 +1,14 @@
 import 'package:flutter/services.dart';
 
 import 'record_file_transfer.dart';
+import '../../l10n/gen/app_localizations.dart';
 
 const _channel = MethodChannel('funme/record_files');
 
 Future<FileExportResult> exportJsonFileImpl({
   required String fileName,
   required String content,
+  required AppLocalizations l10n,
 }) async {
   try {
     final saved = await _channel.invokeMethod<bool>('exportJson', {
@@ -14,26 +16,28 @@ Future<FileExportResult> exportJsonFileImpl({
       'content': content,
     });
     if (saved == true) {
-      return const FileExportResult(
+      return FileExportResult(
         status: FileTransferStatus.success,
-        message: '已保存 JSON 文件',
+        message: l10n.recordsFileSaved,
       );
     }
     return const FileExportResult(status: FileTransferStatus.cancelled);
   } on MissingPluginException {
-    return const FileExportResult(
+    return FileExportResult(
       status: FileTransferStatus.unsupported,
-      message: '当前平台暂不支持系统文件导出，请使用复制 JSON',
+      message: l10n.recordsFileExportUnsupported,
     );
   } on PlatformException catch (e) {
     return FileExportResult(
       status: FileTransferStatus.error,
-      message: e.message ?? '导出文件失败',
+      message: e.message ?? l10n.recordsFileExportFailed,
     );
   }
 }
 
-Future<FileImportResult> importJsonFileImpl() async {
+Future<FileImportResult> importJsonFileImpl({
+  required AppLocalizations l10n,
+}) async {
   try {
     final raw = await _channel.invokeMethod<Object?>('importJson');
     if (raw == null) {
@@ -55,19 +59,19 @@ Future<FileImportResult> importJsonFileImpl() async {
         content: raw,
       );
     }
-    return const FileImportResult(
+    return FileImportResult(
       status: FileTransferStatus.error,
-      message: '读取 JSON 文件内容失败',
+      message: l10n.recordsFileReadFailed,
     );
   } on MissingPluginException {
-    return const FileImportResult(
+    return FileImportResult(
       status: FileTransferStatus.unsupported,
-      message: '当前平台暂不支持系统文件选择，请使用粘贴 JSON',
+      message: l10n.recordsFileImportUnsupported,
     );
   } on PlatformException catch (e) {
     return FileImportResult(
       status: FileTransferStatus.error,
-      message: e.message ?? '导入文件失败',
+      message: e.message ?? l10n.recordsFileImportFailed,
     );
   }
 }

@@ -354,7 +354,7 @@ class AppStore extends ChangeNotifier {
     if (onlyGameId != null) {
       final snap = pkg.games[onlyGameId];
       if (snap == null) {
-        throw const FormatException('导入文件中不包含当前游戏的纪录');
+        throw const RecordFormatException(RecordFormatError.gameNotInFile);
       }
       incoming = {onlyGameId: snap};
     } else {

@@ -103,15 +103,16 @@ class _Merge2048PageState extends State<Merge2048Page> {
   }
 
   Future<void> _openSetup() async {
+    final l10n = AppLocalizations.of(context);
     final raw = AppStore.instance.setup(GameCatalog.merge2048.id) ?? const {};
     final values = await showSetupSheet(
       context,
-      title: '2048',
+      title: GameCatalog.merge2048.copy(l10n).name,
       initial: {for (final e in raw.entries) e.key: '${e.value}'},
-      groups: const [
-        SetupGroup(key: 'size', title: '棋盘', choices: [
-          SetupChoice('4', '经典 4×4', candy: Candy.orange),
-          SetupChoice('5', '轻松 5×5', candy: Candy.mint),
+      groups: [
+        SetupGroup(key: 'size', title: l10n.gameMerge2048BoardTitle, choices: [
+          SetupChoice('4', l10n.gameMerge2048SizeClassic, candy: Candy.orange),
+          SetupChoice('5', l10n.gameMerge2048SizeRelaxed, candy: Candy.mint),
         ]),
       ],
     );
@@ -212,6 +213,7 @@ class _Merge2048PageState extends State<Merge2048Page> {
     AppStore.instance.clearSession(GameCatalog.merge2048.id);
     await Future<void>.delayed(const Duration(milliseconds: 700));
     if (!mounted) return;
+    final l10n = AppLocalizations.of(context);
     final top = _game.maxTile;
     final stars = Merge2048.starsFor(top);
     final id = GameCatalog.merge2048.id;
@@ -224,20 +226,29 @@ class _Merge2048PageState extends State<Merge2048Page> {
       outcome: (win || stars > 0) ? RoundOutcome.win : RoundOutcome.lose,
       durationSeconds: elapsed > 0 ? elapsed : null,
       mode: '${_game.size}×${_game.size}',
-      summary: '最大方块 $top',
+      summary: l10n.gameMerge2048Summary(top),
       stats: {'maxTile': top, 'size': _game.size},
     );
     final best = AppStore.instance.record(id).bestScore ?? _game.score;
     final action = await showResultOverlay(
       context,
       kind: win || stars > 0 ? ResultKind.win : ResultKind.lose,
-      title: win ? '2048 达成！' : (stars > 0 ? '好厉害！' : '没有空位啦'),
-      message: win ? '你合成了 2048，太棒了！' : '再来一局，合成更大的数字吧',
+      title: win
+          ? l10n.gameMerge2048WinTitle
+          : (stars > 0
+              ? l10n.gameMerge2048GreatTitle
+              : l10n.gameMerge2048NoSpaceTitle),
+      message:
+          win ? l10n.gameMerge2048WinMessage : l10n.gameMerge2048LoseMessage,
       stars: win ? 3 : stars,
       newRecord: outcome.newBestScore,
       bestRank: outcome.bestRank,
-      nextLabel: win ? '继续冲刺' : null,
-      stats: [('分数', '${_game.score}'), ('最大', '$top'), ('最高', '$best')],
+      nextLabel: win ? l10n.gameMerge2048KeepGoing : null,
+      stats: [
+        (l10n.commonScoreLabel, '${_game.score}'),
+        (l10n.commonMaxLabel, '$top'),
+        (l10n.commonBestLabel, '$best'),
+      ],
     );
     if (!mounted) return;
     switch (action) {
@@ -277,6 +288,8 @@ class _Merge2048PageState extends State<Merge2048Page> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final copy = GameCatalog.merge2048.copy(l10n);
     final best =
         AppStore.instance.record(GameCatalog.merge2048.id).bestScore ?? 0;
     return Focus(
@@ -284,9 +297,9 @@ class _Merge2048PageState extends State<Merge2048Page> {
       autofocus: true,
       onKeyEvent: _onKey,
       child: GameScaffold(
-        title: '2048',
+        title: copy.name,
         scenery: Scenery.sunset,
-        rules: GameCatalog.merge2048.copy(AppLocalizations.of(context)).rules,
+        rules: copy.rules,
         onRecords: _openRecords,
         onRestart: _openSetup,
         onConfirmRestart: _confirmRestart,
@@ -306,10 +319,15 @@ class _Merge2048PageState extends State<Merge2048Page> {
           runSpacing: 6,
           children: [
             CandyChip(
-                label: '分数 ${_game.score}', candy: Candy.sun, fontSize: 16),
-            CandyChip(label: '最高 $best', candy: Candy.cream, fontSize: 16),
+                label: '${l10n.commonScoreLabel} ${_game.score}',
+                candy: Candy.sun,
+                fontSize: 16),
             CandyChip(
-                label: '最大 ${_game.maxTile}',
+                label: '${l10n.commonBestLabel} $best',
+                candy: Candy.cream,
+                fontSize: 16),
+            CandyChip(
+                label: '${l10n.commonMaxLabel} ${_game.maxTile}',
                 candy: Candy.orange,
                 fontSize: 16),
           ],
@@ -341,9 +359,9 @@ class _Merge2048PageState extends State<Merge2048Page> {
             }),
           ),
         ),
-        footer: const Text('滑动屏幕，相同的数字会合在一起',
+        footer: Text(l10n.gameMerge2048Footer,
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: const TextStyle(
                 color: Palette.ink, fontWeight: FontWeight.w800, fontSize: 14)),
       ),
     );

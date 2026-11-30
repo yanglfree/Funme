@@ -20,8 +20,9 @@ class ParentCenterPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = AppStore.instance;
+    final l10n = AppLocalizations.of(context);
     return GameScaffold(
-      title: '家长中心',
+      title: l10n.parentsTitle,
       scenery: Scenery.mint,
       body: ListenableBuilder(
         listenable: store,
@@ -32,13 +33,13 @@ class ParentCenterPage extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 24),
               children: [
                 _Section(
-                  title: '声音与震动',
+                  title: l10n.parentsSoundSection,
                   children: [
                     _VolumeControlRow(store: store),
                     const SizedBox(height: 6),
                     _ToggleRow(
                       icon: Icons.volume_up_rounded,
-                      label: '游戏音效',
+                      label: l10n.parentsSoundEffects,
                       value: store.soundOn,
                       onChanged: (v) {
                         if (v && store.volume <= 0) store.volume = 0.8;
@@ -47,7 +48,7 @@ class ParentCenterPage extends StatelessWidget {
                     ),
                     _ToggleRow(
                       icon: Icons.music_note_rounded,
-                      label: '背景音乐',
+                      label: l10n.parentsBackgroundMusic,
                       value: store.musicOn,
                       onChanged: (v) {
                         if (v && store.volume <= 0) store.volume = 0.8;
@@ -56,17 +57,17 @@ class ParentCenterPage extends StatelessWidget {
                     ),
                     _ToggleRow(
                       icon: Icons.vibration_rounded,
-                      label: '触感震动',
+                      label: l10n.parentsHaptics,
                       value: store.hapticsOn,
                       onChanged: (v) => store.hapticsOn = v,
                     ),
                   ],
                 ),
                 _Section(
-                  title: '护眼提醒',
+                  title: l10n.parentsEyeBreakTitle,
                   children: [
                     Text(
-                      '连续游戏到设定时长后，会提醒孩子休息，需要家长解锁才能继续。',
+                      l10n.parentsEyeBreakDescription,
                       style: FunText.caption(),
                     ),
                     const SizedBox(height: 10),
@@ -76,7 +77,9 @@ class ParentCenterPage extends StatelessWidget {
                       children: [
                         for (final m in _limits)
                           _LimitChip(
-                            label: m == 0 ? '关闭' : '$m 分钟',
+                            label: m == 0
+                                ? l10n.parentsEyeBreakOff
+                                : l10n.parentsEyeBreakMinutes(m),
                             selected: store.playLimitMinutes == m,
                             onTap: () => store.playLimitMinutes = m,
                           ),
@@ -85,17 +88,17 @@ class ParentCenterPage extends StatelessWidget {
                   ],
                 ),
                 _Section(
-                  title: '游戏时长',
+                  title: l10n.parentsGameTimeTitle,
                   children: [_PlayTimeSummary(store: store)],
                 ),
                 _Section(
-                  title: '隐私与安全',
+                  title: l10n.parentsPrivacyTitle,
                   children: [
-                    for (final line in const [
-                      '完全离线运行，不联网、不需要账号。',
-                      '不收集、不上传任何个人信息或使用数据。',
-                      '没有广告，没有内购，没有外部链接。',
-                      '游戏记录只保存在本机，可随时清除。',
+                    for (final line in [
+                      l10n.parentsPrivacyOffline,
+                      l10n.parentsPrivacyNoData,
+                      l10n.parentsPrivacyNoAds,
+                      l10n.parentsPrivacyLocalRecords,
                     ])
                       Padding(
                         padding: const EdgeInsets.only(bottom: 6),
@@ -114,10 +117,11 @@ class ParentCenterPage extends StatelessWidget {
                   ],
                 ),
                 _Section(
-                  title: '游戏记录',
+                  title: l10n.parentsRecordsTitle,
                   children: [
                     Text(
-                      '当前共获得 ${store.totalStars} 颗星星，已记录 ${store.totalRoundCount()} 局对局。',
+                      l10n.parentsRecordsSummary(
+                          store.totalStars, store.totalRoundCount()),
                       style: FunText.body(size: 14),
                     ),
                     const SizedBox(height: 10),
@@ -126,7 +130,7 @@ class ParentCenterPage extends StatelessWidget {
                         Expanded(
                           child: CandyButton(
                             key: const ValueKey('parent-export-json'),
-                            label: '导出 JSON',
+                            label: l10n.parentsExportJson,
                             icon: Icons.upload_file_rounded,
                             candy: Candy.sun,
                             height: 48,
@@ -138,7 +142,7 @@ class ParentCenterPage extends StatelessWidget {
                         Expanded(
                           child: CandyButton(
                             key: const ValueKey('parent-import-json'),
-                            label: '导入 JSON',
+                            label: l10n.parentsImportJson,
                             icon: Icons.download_rounded,
                             candy: Candy.ocean,
                             foreground: Colors.white,
@@ -151,7 +155,7 @@ class ParentCenterPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     CandyButton(
-                      label: '清除全部记录',
+                      label: l10n.parentsClearAllRecords,
                       icon: Icons.delete_outline_rounded,
                       candy: Candy.cherry,
                       foreground: Colors.white,
@@ -163,7 +167,7 @@ class ParentCenterPage extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
-                    '趣玩岛 Funme v1.0.0',
+                    l10n.parentsAppVersion,
                     textAlign: TextAlign.center,
                     style: FunText.caption(color: Palette.ink.withOpacity(0.6)),
                   ),
@@ -179,12 +183,13 @@ class ParentCenterPage extends StatelessWidget {
   Future<void> _importAllJson(BuildContext context) async {
     final result = await showRecordImportDialog(context);
     if (result == null || !context.mounted) return;
+    final l10n = AppLocalizations.of(context);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
         backgroundColor: Palette.ink,
         content: Text(
-          '导入完成：${result.importedGames} 款游戏，新增 ${result.addedRounds} 局纪录',
+          l10n.recordsImportDone(result.importedGames, result.addedRounds),
           style: FunText.body(color: Colors.white, size: 14),
         ),
       ),
@@ -192,20 +197,24 @@ class ParentCenterPage extends StatelessWidget {
   }
 
   Future<void> _confirmClear(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: Palette.cream,
-        title: Text('清除全部记录？', style: FunText.title()),
-        content: Text('星星、最佳成绩和游戏时长都会被清空，无法恢复。', style: FunText.body(size: 15)),
+        title: Text(l10n.parentsClearAllTitle, style: FunText.title()),
+        content: Text(l10n.parentsClearAllMessage,
+            style: FunText.body(size: 15)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: Text('取消', style: FunText.body(color: Palette.inkSoft)),
+            child: Text(l10n.commonCancel,
+                style: FunText.body(color: Palette.inkSoft)),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: Text('清除', style: FunText.body(color: Candy.cherry.shade)),
+            child: Text(l10n.parentsClearConfirm,
+                style: FunText.body(color: Candy.cherry.shade)),
           ),
         ],
       ),
@@ -214,13 +223,19 @@ class ParentCenterPage extends StatelessWidget {
   }
 }
 
-String formatPlayTime(int seconds) {
-  if (seconds < 60) return seconds == 0 ? '0 分钟' : '不到 1 分钟';
+String formatPlayTime(AppLocalizations l10n, int seconds) {
+  if (seconds < 60) {
+    return seconds == 0
+        ? l10n.parentsPlayTimeZero
+        : l10n.parentsPlayTimeUnderMinute;
+  }
   final minutes = seconds ~/ 60;
-  if (minutes < 60) return '$minutes 分钟';
+  if (minutes < 60) return l10n.parentsPlayTimeMinutes(minutes);
   final h = minutes ~/ 60;
   final m = minutes % 60;
-  return m == 0 ? '$h 小时' : '$h 小时 $m 分钟';
+  return m == 0
+      ? l10n.parentsPlayTimeHours(h)
+      : l10n.parentsPlayTimeHoursMinutes(h, m);
 }
 
 class _PlayTimeSummary extends StatelessWidget {
@@ -230,6 +245,7 @@ class _PlayTimeSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final rows = [
       for (final g in GameCatalog.all)
         (
@@ -245,9 +261,13 @@ class _PlayTimeSummary extends StatelessWidget {
       children: [
         Row(
           children: [
-            _Stat(label: '今天', seconds: store.playSeconds()),
-            _Stat(label: '近 7 天', seconds: store.playSeconds(days: 7)),
-            _Stat(label: '累计', seconds: store.totalPlaySeconds()),
+            _Stat(label: l10n.parentsToday, seconds: store.playSeconds()),
+            _Stat(
+                label: l10n.parentsLast7Days,
+                seconds: store.playSeconds(days: 7)),
+            _Stat(
+                label: l10n.parentsAllTime,
+                seconds: store.totalPlaySeconds()),
           ],
         ),
         const SizedBox(height: 12),
@@ -265,7 +285,10 @@ class _PlayTimeSummary extends StatelessWidget {
                           style: FunText.body(size: 15)),
                     ),
                     Text(
-                      '今天 ${formatPlayTime(r.today)} · 累计 ${formatPlayTime(r.total)}',
+                      l10n.parentsPlayTimeTodayTotal(
+                        formatPlayTime(l10n, r.today),
+                        formatPlayTime(l10n, r.total),
+                      ),
                       style: FunText.caption(),
                     ),
                   ],
@@ -284,7 +307,7 @@ class _PlayTimeSummary extends StatelessWidget {
             ),
           ),
         const SizedBox(height: 6),
-        Text('仅统计游戏页面内的前台时间，只保存在本机。', style: FunText.caption()),
+        Text(l10n.parentsPlayTimeFootnote, style: FunText.caption()),
       ],
     );
   }
@@ -298,13 +321,14 @@ class _Stat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Expanded(
       child: Column(
         children: [
           FittedBox(
             fit: BoxFit.scaleDown,
-            child:
-                Text(formatPlayTime(seconds), style: FunText.title(size: 18)),
+            child: Text(formatPlayTime(l10n, seconds),
+                style: FunText.title(size: 18)),
           ),
           Text(label, style: FunText.caption()),
         ],
@@ -379,7 +403,9 @@ class _VolumeControlRow extends StatelessWidget {
                 color: Palette.ink,
               ),
               const SizedBox(width: 10),
-              Expanded(child: Text('应用音量', style: FunText.body())),
+              Expanded(
+                  child: Text(AppLocalizations.of(context).parentsVolumeLabel,
+                      style: FunText.body())),
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 3),

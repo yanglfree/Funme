@@ -1,0 +1,262 @@
+{
+  "gameJungleSideRed": {
+    "en": "Red team",
+    "zh": "红队",
+    "description": "Side name of the red team in Jungle Chess."
+  },
+  "gameJungleSideBlue": {
+    "en": "Blue team",
+    "zh": "蓝队",
+    "description": "Side name of the blue team in Jungle Chess."
+  },
+  "gameJungleWinDen": {
+    "en": "Charged into the enemy den",
+    "zh": "冲进了对方的兽穴",
+    "description": "Result reason in Jungle Chess when a den is captured."
+  },
+  "gameJungleWinNoMoves": {
+    "en": "The opponent has no moves left",
+    "zh": "对方无路可走",
+    "description": "Result reason in Jungle Chess when the opponent is stuck."
+  },
+  "gameJungleDrawQuiet": {
+    "en": "Fifty rounds with no captures",
+    "zh": "五十回合没有吃子",
+    "description": "Result reason in Jungle Chess when the round ends in a draw."
+  },
+  "gameJungleMouseEatsElephant": {
+    "en": "Mouse eats elephant!",
+    "zh": "老鼠吃大象！",
+    "description": "Flash banner in Jungle Chess when the mouse captures the elephant."
+  },
+  "gameJungleLionJumpsRiver": {
+    "en": "Lion jumps the river!",
+    "zh": "狮子跳河！",
+    "description": "Flash banner in Jungle Chess when the lion jumps across the river."
+  },
+  "gameJungleTigerJumpsRiver": {
+    "en": "Tiger jumps the river!",
+    "zh": "老虎跳河！",
+    "description": "Flash banner in Jungle Chess when the tiger jumps across the river."
+  },
+  "gameJunqiSideRed": {
+    "en": "Red side",
+    "zh": "红方",
+    "description": "Side name of the red side in Army Chess."
+  },
+  "gameJunqiSideBlue": {
+    "en": "Blue side",
+    "zh": "蓝方",
+    "description": "Side name of the blue side in Army Chess."
+  },
+  "gameJunqiFirstMover": {
+    "en": "First to move",
+    "zh": "先手",
+    "description": "Side name before the first piece is flipped in Army Chess."
+  },
+  "gameJunqiSecondMover": {
+    "en": "Second to move",
+    "zh": "后手",
+    "description": "Side name of the second player before colors are known in Army Chess."
+  },
+  "gameJunqiWinFlag": {
+    "en": "Carried off the enemy flag",
+    "zh": "扛走了对方的军旗",
+    "description": "Result reason in Army Chess when a flag is captured."
+  },
+  "gameJunqiWinNoMoves": {
+    "en": "The opponent has no moves left",
+    "zh": "对方没有能走的棋了",
+    "description": "Result reason in Army Chess when the opponent is stuck."
+  },
+  "gameJunqiDrawQuiet": {
+    "en": "Forty rounds with no captures",
+    "zh": "四十回合没有吃子",
+    "description": "Result reason in Army Chess when the round ends in a draw."
+  },
+  "gameJunqiFlashTrade": {
+    "en": "Both pieces are gone!",
+    "zh": "同归于尽！",
+    "description": "Flash banner in Army Chess when equal ranks both disappear."
+  },
+  "gameJunqiFlashBomb": {
+    "en": "Boom!",
+    "zh": "轰！",
+    "description": "Flash banner in Army Chess when a bomb explodes."
+  },
+  "gameJunqiFlashMine": {
+    "en": "Stepped on a mine!",
+    "zh": "踩到地雷！",
+    "description": "Flash banner in Army Chess when a piece steps on a mine."
+  },
+  "gameJunqiFlashDig": {
+    "en": "Engineer clears the mine!",
+    "zh": "工兵排雷！",
+    "description": "Flash banner in Army Chess when an engineer clears a mine."
+  },
+  "gameJunqiFlashFlag": {
+    "en": "Flag captured!",
+    "zh": "扛旗！",
+    "description": "Flash banner in Army Chess when a flag is captured."
+  },
+  "gameCheckersCampRed": {
+    "en": "Red",
+    "zh": "红色",
+    "description": "Seat name of the red camp in Chinese Checkers."
+  },
+  "gameCheckersCampYellow": {
+    "en": "Yellow",
+    "zh": "黄色",
+    "description": "Seat name of the yellow camp in Chinese Checkers."
+  },
+  "gameCheckersCampGreen": {
+    "en": "Green",
+    "zh": "绿色",
+    "description": "Seat name of the green camp in Chinese Checkers."
+  },
+  "gameCheckersCampBlue": {
+    "en": "Blue",
+    "zh": "蓝色",
+    "description": "Seat name of the blue camp in Chinese Checkers."
+  },
+  "gameCheckersCampPurple": {
+    "en": "Purple",
+    "zh": "紫色",
+    "description": "Seat name of the purple camp in Chinese Checkers."
+  },
+  "gameCheckersCampOrange": {
+    "en": "Orange",
+    "zh": "橙色",
+    "description": "Seat name of the orange camp in Chinese Checkers."
+  },
+  "gameCheckersWinAllHome": {
+    "en": "Every marble hopped into the opposite camp",
+    "zh": "弹珠全部跳进了对面的营地",
+    "description": "Result reason in Chinese Checkers when a seat fills its camp."
+  },
+  "gameCheckersWinFarthest": {
+    "en": "Travelled the furthest",
+    "zh": "走得最远",
+    "description": "Result reason in Chinese Checkers when time runs out."
+  },
+  "gameLudoColorRed": {
+    "en": "Red",
+    "zh": "红色",
+    "description": "Seat name of the red airport in Ludo."
+  },
+  "gameLudoColorYellow": {
+    "en": "Yellow",
+    "zh": "黄色",
+    "description": "Seat name of the yellow airport in Ludo."
+  },
+  "gameLudoColorBlue": {
+    "en": "Blue",
+    "zh": "蓝色",
+    "description": "Seat name of the blue airport in Ludo."
+  },
+  "gameLudoColorGreen": {
+    "en": "Green",
+    "zh": "绿色",
+    "description": "Seat name of the green airport in Ludo."
+  },
+  "gameLudoProgressRestored": {
+    "en": "Picked up your last game",
+    "zh": "已恢复上次游戏进度",
+    "description": "Flash banner when a saved Ludo round is restored."
+  },
+  "gameLudoWinAllHome": {
+    "en": "All planes made it home safely",
+    "zh": "所有飞机都安全到家",
+    "description": "Result reason in Ludo when every plane is home."
+  },
+  "gameLudoTripleSix": {
+    "en": "Three 6s in a row! Back to the hangar",
+    "zh": "三连六！罚回机库",
+    "description": "Flash banner in Ludo for the three-6s penalty."
+  },
+  "gameLudoNoMoves": {
+    "en": "No plane can move",
+    "zh": "没有能走的飞机",
+    "description": "Flash banner in Ludo when the roll cannot move any plane."
+  },
+  "gameLudoTakeoff": {
+    "en": "Takeoff!",
+    "zh": "起飞！",
+    "description": "Flash banner in Ludo when a plane leaves the hangar."
+  },
+  "gameLudoJump": {
+    "en": "Jump!",
+    "zh": "跳！",
+    "description": "Flash banner in Ludo when a plane jumps forward on its own color."
+  },
+  "gameLudoFly": {
+    "en": "Flying over!",
+    "zh": "飞越！",
+    "description": "Flash banner in Ludo when a plane flies along the dotted line."
+  },
+  "gameLudoHome": {
+    "en": "Home!",
+    "zh": "到家啦！",
+    "description": "Flash banner in Ludo when a plane reaches the center."
+  },
+  "gameLudoBomb": {
+    "en": "Air strike! Send them home!",
+    "zh": "航线轰炸！把对手炸回家！",
+    "description": "Flash banner in Ludo when a flight path knocks planes back."
+  },
+  "gameLudoCrash": {
+    "en": "Crash!",
+    "zh": "撞机！",
+    "description": "Flash banner in Ludo when a plane is knocked back to its airport."
+  },
+  "gameLudoPlanesTitle": {
+    "en": "Planes per player",
+    "zh": "每人几架飞机",
+    "description": "Setup group title in Ludo."
+  },
+  "gameLudoPlanesTwo": {
+    "en": "2 planes (quick)",
+    "zh": "2 架（快速）",
+    "description": "Setup choice for a short Ludo round."
+  },
+  "gameLudoPlanesFour": {
+    "en": "4 planes (standard)",
+    "zh": "4 架（标准）",
+    "description": "Setup choice for a standard Ludo round."
+  },
+  "gameLudoComputerRolling": {
+    "en": "{color} computer is rolling…",
+    "zh": "{color}电脑掷骰子…",
+    "description": "Dice prompt while the computer rolls in Ludo.",
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "gameLudoComputerThinking": {
+    "en": "{color} computer is thinking…",
+    "zh": "{color}电脑在想…",
+    "description": "Dice prompt while the computer picks a plane in Ludo.",
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "gameLudoTapDice": {
+    "en": "Tap the dice!",
+    "zh": "点一下骰子！",
+    "description": "Dice prompt when it is the player's turn to roll in Ludo."
+  },
+  "gameLudoNeedTakeoffRoll": {
+    "en": "Roll a 1, 3, 5 or 6 to take off",
+    "zh": "要掷到 1、3、5 或 6 才能起飞哦",
+    "description": "Dice prompt when no plane can move in Ludo."
+  },
+  "gameLudoTapPlane": {
+    "en": "Tap a glowing plane",
+    "zh": "点一架发光的飞机",
+    "description": "Dice prompt when the player must pick a plane in Ludo."
+  }
+}

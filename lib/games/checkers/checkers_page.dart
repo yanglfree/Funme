@@ -24,10 +24,22 @@ const _campCandies = [
   Candy.grape,
   Candy.orange
 ];
-const _campNames = ['红色', '黄色', '绿色', '蓝色', '紫色', '橙色'];
 const _hopMs = 190;
 
+/// Localized seat name of each camp, in board order.
+List<String> _campNames(AppLocalizations l10n) => [
+      l10n.gameCheckersCampRed,
+      l10n.gameCheckersCampYellow,
+      l10n.gameCheckersCampGreen,
+      l10n.gameCheckersCampBlue,
+      l10n.gameCheckersCampPurple,
+      l10n.gameCheckersCampOrange,
+    ];
+
 class CheckersController extends PartyController<CcState, CcMove> {
+  /// Set by the page so result reasons follow the current locale.
+  AppLocalizations? l10n;
+
   @override
   CcState initialState(PartySetup setup) => CcState.initial(setup.seats.length);
 
@@ -41,7 +53,11 @@ class CheckersController extends PartyController<CcState, CcMove> {
   PartyOutcome? judge(CcState state) {
     final w = state.winner;
     if (w == null) return null;
-    return PartyOutcome(w, state.finished(w) ? '弹珠全部跳进了对面的营地' : '走得最远');
+    final l = l10n;
+    final reason = state.finished(w)
+        ? (l?.gameCheckersWinAllHome ?? '')
+        : (l?.gameCheckersWinFarthest ?? '');
+    return PartyOutcome(w, reason);
   }
 
   @override
@@ -135,24 +151,31 @@ class _CheckersPageState extends State<CheckersPage> {
     super.dispose();
   }
 
-  List<PartySeat> _seats() {
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _controller.l10n = AppLocalizations.of(context);
+  }
+
+  List<PartySeat> _seats(AppLocalizations l10n) {
     final camps = _controller.state.camps;
+    final names = _campNames(l10n);
     return [
       for (final camp in camps)
-        PartySeat(
-            _campNames[camp], _campCandies[camp], _Marble(_campCandies[camp])),
+        PartySeat(names[camp], _campCandies[camp], _Marble(_campCandies[camp])),
     ];
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return PartyGameFrame<CcState, CcMove>(
       info: GameCatalog.checkers,
       controller: _controller,
       scenery: Scenery.grape,
-      seats: _seats,
+      seats: () => _seats(l10n),
       setupGroups: [
-        ...partySetupGroups(AppLocalizations.of(context),
+        ...partySetupGroups(l10n,
             playerCounts: const [2, 3, 4, 6], maxHumans: 4),
       ],
       toSetup: (values) => PartySetup.fromMap(values),
@@ -172,7 +195,7 @@ class _CheckersPageState extends State<CheckersPage> {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 128),
                 child: CandyButton(
-                  label: '悔棋',
+                  label: l10n.commonUndo,
                   icon: Icons.undo_rounded,
                   candy: Candy.ocean,
                   width: double.infinity,

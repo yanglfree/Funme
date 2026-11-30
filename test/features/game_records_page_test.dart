@@ -8,6 +8,7 @@ import 'package:funme/core/theme/fun_theme.dart';
 import 'package:funme/features/records/game_records_page.dart';
 import 'package:funme/games/catalog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:funme/l10n/gen/app_localizations_en.dart';
 import 'package:funme/l10n/l10n.dart';
 
 Widget _app(Widget home) => MaterialApp(
@@ -187,13 +188,15 @@ void main() {
   test(
       'RecordFileTransfer returns unsupported gracefully when no plugin exists',
       () async {
+    final l10n = AppLocalizationsEn();
     final exp = await RecordFileTransfer.exportJsonFile(
       fileName: 'test.json',
       content: '{}',
+      l10n: l10n,
     );
     expect(exp.status, FileTransferStatus.unsupported);
 
-    final imp = await RecordFileTransfer.importJsonFile();
+    final imp = await RecordFileTransfer.importJsonFile(l10n: l10n);
     expect(imp.status, FileTransferStatus.unsupported);
   });
 

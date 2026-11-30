@@ -21,11 +21,15 @@ class PusherPainter extends CustomPainter {
   PusherPainter(
       {required this.game,
       required this.aim,
+      required this.trayLabel,
       required ValueNotifier<int> frame})
       : super(repaint: frame);
 
   final PusherGame Function() game;
   final double Function() aim;
+
+  /// Localized label painted on the front payout tray.
+  final String trayLabel;
   static const _metal = Color(0xFFC7D4E2);
   static const _dark = Color(0xFF243449);
 
@@ -144,7 +148,7 @@ class PusherPainter extends CustomPainter {
           f.kind.radius * (1 - 0.25 * t), f.kind, t * math.pi * 2);
       canvas.restore();
     }
-    _label(canvas, '落入前槽返币', const Offset(5, 11.35), 0.27, Colors.white);
+    _label(canvas, trayLabel, const Offset(5, 11.35), 0.27, Colors.white);
     for (var i = 0; i < 8; i++) {
       final active = ((g.time * 3).floor() + i) % 4 == 0;
       canvas.drawCircle(Offset(0.6 + i * 1.25, 11.7), 0.055,

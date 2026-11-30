@@ -6,31 +6,27 @@ import '../theme/palette.dart';
 import 'shapes.dart';
 
 enum Animal {
-  elephant('大象'),
-  lion('狮子'),
-  tiger('老虎'),
-  leopard('豹子'),
-  wolf('灰狼'),
-  dog('小狗'),
-  cat('小猫'),
-  mouse('老鼠'),
-  rabbit('兔子'),
-  panda('熊猫'),
-  frog('青蛙'),
-  pig('小猪'),
-  bear('小熊'),
-  chick('小鸡'),
-  fox('狐狸'),
-  cow('奶牛'),
-  monkey('猴子'),
-  koala('考拉'),
-  penguin('企鹅'),
-  owl('猫头鹰'),
-  mole('地鼠');
-
-  const Animal(this.label);
-
-  final String label;
+  elephant,
+  lion,
+  tiger,
+  leopard,
+  wolf,
+  dog,
+  cat,
+  mouse,
+  rabbit,
+  panda,
+  frog,
+  pig,
+  bear,
+  chick,
+  fox,
+  cow,
+  monkey,
+  koala,
+  penguin,
+  owl,
+  mole;
 }
 
 /// Paints a cartoon animal face filling [rect]. Every species is built from

@@ -676,5 +676,1979 @@
   "gameDanzhuRule2": "点“开始”抽取本轮幸运倍率，对应颜色的奖孔灯会全部点亮。",
   "gameDanzhuRule3": "向下拖动（或轻点）右侧拉杆蓄力，松手把钢珠发射进钉阵！",
   "gameDanzhuRule4": "钢珠落进亮灯的奖孔，就能赢得“投入数 × 倍率”的弹珠，还有机会掉出幸运积分卡。",
-  "gameDanzhuRule5": "随时可以点下方的“结算领奖”看看本次收获和星星评价，中途退出也会自动保存进度。"
+  "gameDanzhuRule5": "随时可以点下方的“结算领奖”看看本次收获和星星评价，中途退出也会自动保存进度。",
+  "gameTictactoeTeamCross": "叉叉队",
+  "@gameTictactoeTeamCross": {
+    "description": "Side name for the X player in Tic-Tac-Toe."
+  },
+  "gameTictactoeTeamCircle": "圈圈队",
+  "@gameTictactoeTeamCircle": {
+    "description": "Side name for the O player in Tic-Tac-Toe."
+  },
+  "gameTictactoeLineReason": "三个连成一条线",
+  "@gameTictactoeLineReason": {
+    "description": "Winning reason in Tic-Tac-Toe."
+  },
+  "gameTictactoeBoardFullReason": "棋盘下满啦",
+  "@gameTictactoeBoardFullReason": {
+    "description": "Draw reason in Tic-Tac-Toe."
+  },
+  "gameGomokuBlack": "黑棋",
+  "@gameGomokuBlack": {
+    "description": "Name of the black side in Gomoku."
+  },
+  "gameGomokuWhite": "白棋",
+  "@gameGomokuWhite": {
+    "description": "Name of the white side in Gomoku."
+  },
+  "gameGomokuFiveInRowReason": "五子连珠",
+  "@gameGomokuFiveInRowReason": {
+    "description": "Winning reason in Gomoku."
+  },
+  "gameGomokuBoardFullReason": "棋盘下满啦",
+  "@gameGomokuBoardFullReason": {
+    "description": "Draw reason in Gomoku."
+  },
+  "gameGomokuBoardSize": "棋盘大小",
+  "@gameGomokuBoardSize": {
+    "description": "Setup group title for the board size in Gomoku."
+  },
+  "gameGomokuSizeSmall": "小 9×9",
+  "@gameGomokuSizeSmall": {
+    "description": "Smallest Gomoku board size choice."
+  },
+  "gameGomokuSizeMedium": "中 13×13",
+  "@gameGomokuSizeMedium": {
+    "description": "Medium Gomoku board size choice."
+  },
+  "gameGomokuSizeLarge": "大 15×15",
+  "@gameGomokuSizeLarge": {
+    "description": "Largest Gomoku board size choice."
+  },
+  "gameWeiqiBlack": "黑棋",
+  "@gameWeiqiBlack": {
+    "description": "Name of the black side in Go."
+  },
+  "gameWeiqiWhite": "白棋",
+  "@gameWeiqiWhite": {
+    "description": "Name of the white side in Go."
+  },
+  "gameWeiqiScore": "黑 {black} 目 · 白 {white} 目",
+  "@gameWeiqiScore": {
+    "description": "Final score line of a Go game; the totals are already formatted numbers.",
+    "placeholders": {
+      "black": {
+        "type": "String"
+      },
+      "white": {
+        "type": "String"
+      }
+    }
+  },
+  "gameWeiqiBoardSize": "棋盘大小",
+  "@gameWeiqiBoardSize": {
+    "description": "Setup group title for the board size in Go."
+  },
+  "gameWeiqiSizeSmall": "小 9×9",
+  "@gameWeiqiSizeSmall": {
+    "description": "Smallest Go board size choice."
+  },
+  "gameWeiqiSizeMedium": "中 13×13",
+  "@gameWeiqiSizeMedium": {
+    "description": "Medium Go board size choice."
+  },
+  "gameWeiqiSizeStandard": "标准 19×19",
+  "@gameWeiqiSizeStandard": {
+    "description": "Full size Go board choice."
+  },
+  "gameWeiqiLibertiesTitle": "显示气数",
+  "@gameWeiqiLibertiesTitle": {
+    "description": "Setup group title and toggle label for the liberty counters in Go."
+  },
+  "gameWeiqiLibertiesOff": "关闭",
+  "@gameWeiqiLibertiesOff": {
+    "description": "Setup choice that hides the liberty counters in Go."
+  },
+  "gameWeiqiLibertiesOn": "开启",
+  "@gameWeiqiLibertiesOn": {
+    "description": "Setup choice that shows the liberty counters in Go."
+  },
+  "gameWeiqiLibertiesShort": "气数",
+  "@gameWeiqiLibertiesShort": {
+    "description": "Short label of the liberty counter toggle above the Go board."
+  },
+  "gameWeiqiSwitchOn": "开",
+  "@gameWeiqiSwitchOn": {
+    "description": "Tiny switch caption when the liberty display is on."
+  },
+  "gameWeiqiSwitchOff": "关",
+  "@gameWeiqiSwitchOff": {
+    "description": "Tiny switch caption when the liberty display is off."
+  },
+  "gameWeiqiPass": "停一手",
+  "@gameWeiqiPass": {
+    "description": "Button that passes the turn in Go."
+  },
+  "gameWeiqiHintPass": "建议：停一手",
+  "@gameWeiqiHintPass": {
+    "description": "Banner shown when the best hint in Go is to pass."
+  },
+  "gameWeiqiBothPass": "双方停一手，数子结算！",
+  "@gameWeiqiBothPass": {
+    "description": "Banner shown when two passes in a row end the Go game."
+  },
+  "gameWeiqiPassBlack": "黑棋停一手",
+  "@gameWeiqiPassBlack": {
+    "description": "Banner shown when the black side passes in Go."
+  },
+  "gameWeiqiPassWhite": "白棋停一手",
+  "@gameWeiqiPassWhite": {
+    "description": "Banner shown when the white side passes in Go."
+  },
+  "gameWeiqiCaptureFlash": "提掉 {n} 子！",
+  "@gameWeiqiCaptureFlash": {
+    "description": "Banner shown after capturing several stones in Go.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameWeiqiCapturesLabel": "提 {n}",
+  "@gameWeiqiCapturesLabel": {
+    "description": "Capture counter next to each side in the Go status bar.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameWeiqiKomi": "贴 {komi} 目",
+  "@gameWeiqiKomi": {
+    "description": "Komi value shown in the Go status bar.",
+    "placeholders": {
+      "komi": {
+        "type": "String"
+      }
+    }
+  },
+  "gameWeiqiKoWarning": "打劫，不能立刻提回！",
+  "@gameWeiqiKoWarning": {
+    "description": "Banner shown when the player tries an illegal ko recapture in Go."
+  },
+  "gameWeiqiSuicideWarning": "禁着点，不能自杀哦！",
+  "@gameWeiqiSuicideWarning": {
+    "description": "Banner shown when the player tries a suicide move in Go."
+  },
+  "gameXiangqiRed": "红方",
+  "@gameXiangqiRed": {
+    "description": "Name of the red side in Chinese Chess."
+  },
+  "gameXiangqiBlack": "黑方",
+  "@gameXiangqiBlack": {
+    "description": "Name of the black side in Chinese Chess."
+  },
+  "gameXiangqiCheckmateReason": "将死对方",
+  "@gameXiangqiCheckmateReason": {
+    "description": "Winning reason in Chinese Chess."
+  },
+  "gameXiangqiStalemateReason": "对方无棋可走（困毙）",
+  "@gameXiangqiStalemateReason": {
+    "description": "Winning reason in Chinese Chess when the loser is stuck."
+  },
+  "gameXiangqiRepetitionReason": "同一局面出现三次",
+  "@gameXiangqiRepetitionReason": {
+    "description": "Draw reason in Chinese Chess."
+  },
+  "gameXiangqiQuietReason": "六十回合没有吃子",
+  "@gameXiangqiQuietReason": {
+    "description": "Draw reason in Chinese Chess when no piece was captured for a long time."
+  },
+  "gameXiangqiCheck": "将军！",
+  "@gameXiangqiCheck": {
+    "description": "Banner shown when a move puts the rival general in check."
+  },
+  "gameReversiBlackScore": "黑棋 {n}",
+  "@gameReversiBlackScore": {
+    "description": "Black side name with its stone count in Reversi.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameReversiWhiteScore": "白棋 {n}",
+  "@gameReversiWhiteScore": {
+    "description": "White side name with its stone count in Reversi.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameReversiScore": "{black} 比 {white}",
+  "@gameReversiScore": {
+    "description": "Final score line of a Reversi game, winner count first.",
+    "placeholders": {
+      "black": {
+        "type": "String"
+      },
+      "white": {
+        "type": "String"
+      }
+    }
+  },
+  "gameReversiSkipWhite": "白棋没地方下，跳过！",
+  "@gameReversiSkipWhite": {
+    "description": "Banner shown when the white side has to skip a turn in Reversi."
+  },
+  "gameReversiSkipBlack": "黑棋没地方下，跳过！",
+  "@gameReversiSkipBlack": {
+    "description": "Banner shown when the black side has to skip a turn in Reversi."
+  },
+  "gameConnect4Red": "红色",
+  "@gameConnect4Red": {
+    "description": "Name of the red side in Connect Four."
+  },
+  "gameConnect4Yellow": "黄色",
+  "@gameConnect4Yellow": {
+    "description": "Name of the yellow side in Connect Four."
+  },
+  "gameConnect4LineReason": "四颗连成一条线",
+  "@gameConnect4LineReason": {
+    "description": "Winning reason in Connect Four."
+  },
+  "gameConnect4BoardFullReason": "格子都放满啦",
+  "@gameConnect4BoardFullReason": {
+    "description": "Draw reason in Connect Four."
+  },
+  "gameJungleSideRed": "红队",
+  "@gameJungleSideRed": {
+    "description": "Side name of the red team in Jungle Chess."
+  },
+  "gameJungleSideBlue": "蓝队",
+  "@gameJungleSideBlue": {
+    "description": "Side name of the blue team in Jungle Chess."
+  },
+  "gameJungleWinDen": "冲进了对方的兽穴",
+  "@gameJungleWinDen": {
+    "description": "Result reason in Jungle Chess when a den is captured."
+  },
+  "gameJungleWinNoMoves": "对方无路可走",
+  "@gameJungleWinNoMoves": {
+    "description": "Result reason in Jungle Chess when the opponent is stuck."
+  },
+  "gameJungleDrawQuiet": "五十回合没有吃子",
+  "@gameJungleDrawQuiet": {
+    "description": "Result reason in Jungle Chess when the round ends in a draw."
+  },
+  "gameJungleMouseEatsElephant": "老鼠吃大象！",
+  "@gameJungleMouseEatsElephant": {
+    "description": "Flash banner in Jungle Chess when the mouse captures the elephant."
+  },
+  "gameJungleLionJumpsRiver": "狮子跳河！",
+  "@gameJungleLionJumpsRiver": {
+    "description": "Flash banner in Jungle Chess when the lion jumps across the river."
+  },
+  "gameJungleTigerJumpsRiver": "老虎跳河！",
+  "@gameJungleTigerJumpsRiver": {
+    "description": "Flash banner in Jungle Chess when the tiger jumps across the river."
+  },
+  "gameJunqiSideRed": "红方",
+  "@gameJunqiSideRed": {
+    "description": "Side name of the red side in Army Chess."
+  },
+  "gameJunqiSideBlue": "蓝方",
+  "@gameJunqiSideBlue": {
+    "description": "Side name of the blue side in Army Chess."
+  },
+  "gameJunqiFirstMover": "先手",
+  "@gameJunqiFirstMover": {
+    "description": "Side name before the first piece is flipped in Army Chess."
+  },
+  "gameJunqiSecondMover": "后手",
+  "@gameJunqiSecondMover": {
+    "description": "Side name of the second player before colors are known in Army Chess."
+  },
+  "gameJunqiWinFlag": "扛走了对方的军旗",
+  "@gameJunqiWinFlag": {
+    "description": "Result reason in Army Chess when a flag is captured."
+  },
+  "gameJunqiWinNoMoves": "对方没有能走的棋了",
+  "@gameJunqiWinNoMoves": {
+    "description": "Result reason in Army Chess when the opponent is stuck."
+  },
+  "gameJunqiDrawQuiet": "四十回合没有吃子",
+  "@gameJunqiDrawQuiet": {
+    "description": "Result reason in Army Chess when the round ends in a draw."
+  },
+  "gameJunqiFlashTrade": "同归于尽！",
+  "@gameJunqiFlashTrade": {
+    "description": "Flash banner in Army Chess when equal ranks both disappear."
+  },
+  "gameJunqiFlashBomb": "轰！",
+  "@gameJunqiFlashBomb": {
+    "description": "Flash banner in Army Chess when a bomb explodes."
+  },
+  "gameJunqiFlashMine": "踩到地雷！",
+  "@gameJunqiFlashMine": {
+    "description": "Flash banner in Army Chess when a piece steps on a mine."
+  },
+  "gameJunqiFlashDig": "工兵排雷！",
+  "@gameJunqiFlashDig": {
+    "description": "Flash banner in Army Chess when an engineer clears a mine."
+  },
+  "gameJunqiFlashFlag": "扛旗！",
+  "@gameJunqiFlashFlag": {
+    "description": "Flash banner in Army Chess when a flag is captured."
+  },
+  "gameCheckersCampRed": "红色",
+  "@gameCheckersCampRed": {
+    "description": "Seat name of the red camp in Chinese Checkers."
+  },
+  "gameCheckersCampYellow": "黄色",
+  "@gameCheckersCampYellow": {
+    "description": "Seat name of the yellow camp in Chinese Checkers."
+  },
+  "gameCheckersCampGreen": "绿色",
+  "@gameCheckersCampGreen": {
+    "description": "Seat name of the green camp in Chinese Checkers."
+  },
+  "gameCheckersCampBlue": "蓝色",
+  "@gameCheckersCampBlue": {
+    "description": "Seat name of the blue camp in Chinese Checkers."
+  },
+  "gameCheckersCampPurple": "紫色",
+  "@gameCheckersCampPurple": {
+    "description": "Seat name of the purple camp in Chinese Checkers."
+  },
+  "gameCheckersCampOrange": "橙色",
+  "@gameCheckersCampOrange": {
+    "description": "Seat name of the orange camp in Chinese Checkers."
+  },
+  "gameCheckersWinAllHome": "弹珠全部跳进了对面的营地",
+  "@gameCheckersWinAllHome": {
+    "description": "Result reason in Chinese Checkers when a seat fills its camp."
+  },
+  "gameCheckersWinFarthest": "走得最远",
+  "@gameCheckersWinFarthest": {
+    "description": "Result reason in Chinese Checkers when time runs out."
+  },
+  "gameLudoColorRed": "红色",
+  "@gameLudoColorRed": {
+    "description": "Seat name of the red airport in Ludo."
+  },
+  "gameLudoColorYellow": "黄色",
+  "@gameLudoColorYellow": {
+    "description": "Seat name of the yellow airport in Ludo."
+  },
+  "gameLudoColorBlue": "蓝色",
+  "@gameLudoColorBlue": {
+    "description": "Seat name of the blue airport in Ludo."
+  },
+  "gameLudoColorGreen": "绿色",
+  "@gameLudoColorGreen": {
+    "description": "Seat name of the green airport in Ludo."
+  },
+  "gameLudoProgressRestored": "已恢复上次游戏进度",
+  "@gameLudoProgressRestored": {
+    "description": "Flash banner when a saved Ludo round is restored."
+  },
+  "gameLudoWinAllHome": "所有飞机都安全到家",
+  "@gameLudoWinAllHome": {
+    "description": "Result reason in Ludo when every plane is home."
+  },
+  "gameLudoTripleSix": "三连六！罚回机库",
+  "@gameLudoTripleSix": {
+    "description": "Flash banner in Ludo for the three-6s penalty."
+  },
+  "gameLudoNoMoves": "没有能走的飞机",
+  "@gameLudoNoMoves": {
+    "description": "Flash banner in Ludo when the roll cannot move any plane."
+  },
+  "gameLudoTakeoff": "起飞！",
+  "@gameLudoTakeoff": {
+    "description": "Flash banner in Ludo when a plane leaves the hangar."
+  },
+  "gameLudoJump": "跳！",
+  "@gameLudoJump": {
+    "description": "Flash banner in Ludo when a plane jumps forward on its own color."
+  },
+  "gameLudoFly": "飞越！",
+  "@gameLudoFly": {
+    "description": "Flash banner in Ludo when a plane flies along the dotted line."
+  },
+  "gameLudoHome": "到家啦！",
+  "@gameLudoHome": {
+    "description": "Flash banner in Ludo when a plane reaches the center."
+  },
+  "gameLudoBomb": "航线轰炸！把对手炸回家！",
+  "@gameLudoBomb": {
+    "description": "Flash banner in Ludo when a flight path knocks planes back."
+  },
+  "gameLudoCrash": "撞机！",
+  "@gameLudoCrash": {
+    "description": "Flash banner in Ludo when a plane is knocked back to its airport."
+  },
+  "gameLudoPlanesTitle": "每人几架飞机",
+  "@gameLudoPlanesTitle": {
+    "description": "Setup group title in Ludo."
+  },
+  "gameLudoPlanesTwo": "2 架（快速）",
+  "@gameLudoPlanesTwo": {
+    "description": "Setup choice for a short Ludo round."
+  },
+  "gameLudoPlanesFour": "4 架（标准）",
+  "@gameLudoPlanesFour": {
+    "description": "Setup choice for a standard Ludo round."
+  },
+  "gameLudoComputerRolling": "{color}电脑掷骰子…",
+  "@gameLudoComputerRolling": {
+    "description": "Dice prompt while the computer rolls in Ludo.",
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "gameLudoComputerThinking": "{color}电脑在想…",
+  "@gameLudoComputerThinking": {
+    "description": "Dice prompt while the computer picks a plane in Ludo.",
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "gameLudoTapDice": "点一下骰子！",
+  "@gameLudoTapDice": {
+    "description": "Dice prompt when it is the player's turn to roll in Ludo."
+  },
+  "gameLudoNeedTakeoffRoll": "要掷到 1、3、5 或 6 才能起飞哦",
+  "@gameLudoNeedTakeoffRoll": {
+    "description": "Dice prompt when no plane can move in Ludo."
+  },
+  "gameLudoTapPlane": "点一架发光的飞机",
+  "@gameLudoTapPlane": {
+    "description": "Dice prompt when the player must pick a plane in Ludo."
+  },
+  "gameSnakeSpeedTitle": "速度",
+  "@gameSnakeSpeedTitle": {
+    "description": "Setup sheet group title for the snake speed."
+  },
+  "gameSnakeSpeedSlow": "慢慢爬 🐢",
+  "@gameSnakeSpeedSlow": {
+    "description": "Setup choice for the slowest snake speed."
+  },
+  "gameSnakeSpeedNormal": "普通",
+  "@gameSnakeSpeedNormal": {
+    "description": "Setup choice for the normal snake speed."
+  },
+  "gameSnakeSpeedFast": "飞快 ⚡",
+  "@gameSnakeSpeedFast": {
+    "description": "Setup choice for the fastest snake speed."
+  },
+  "gameSnakeWallTitle": "墙壁",
+  "@gameSnakeWallTitle": {
+    "description": "Setup sheet group title for wall behavior."
+  },
+  "gameSnakeWallSolid": "撞墙会输",
+  "@gameSnakeWallSolid": {
+    "description": "Setup choice: solid walls."
+  },
+  "gameSnakeWallWrap": "可以穿墙",
+  "@gameSnakeWallWrap": {
+    "description": "Setup choice: wrap-around walls."
+  },
+  "gameSnakeControlsTitle": "操作",
+  "@gameSnakeControlsTitle": {
+    "description": "Setup sheet group title for the control scheme."
+  },
+  "gameSnakeControlsBoth": "方向键 + 滑动",
+  "@gameSnakeControlsBoth": {
+    "description": "Setup choice: arrow pad plus swipe."
+  },
+  "gameSnakeControlsSwipe": "只用滑动",
+  "@gameSnakeControlsSwipe": {
+    "description": "Setup choice: swipe only."
+  },
+  "gameSnakeSpeedLabelSlow": "慢速",
+  "@gameSnakeSpeedLabelSlow": {
+    "description": "Speed label in the snake round record."
+  },
+  "gameSnakeSpeedLabelFast": "快速",
+  "@gameSnakeSpeedLabelFast": {
+    "description": "Speed label in the snake round record."
+  },
+  "gameSnakeSpeedLabelStandard": "标准",
+  "@gameSnakeSpeedLabelStandard": {
+    "description": "Speed label in the snake round record."
+  },
+  "gameSnakeModeClassic": "经典·{speed}",
+  "@gameSnakeModeClassic": {
+    "description": "Snake round mode with solid walls and a speed.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "gameSnakeModeWrap": "穿墙·{speed}",
+  "@gameSnakeModeWrap": {
+    "description": "Snake round mode with wrap-around walls and a speed.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "gameSnakeSummary": "水果 {fruit} · 长度 {length}",
+  "@gameSnakeSummary": {
+    "description": "Snake round summary shown in the records.",
+    "placeholders": {
+      "fruit": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "gameSnakeWinTitle": "好厉害！",
+  "@gameSnakeWinTitle": {
+    "description": "Result title when the snake round earns stars."
+  },
+  "gameSnakeCrashTitle": "撞到啦！",
+  "@gameSnakeCrashTitle": {
+    "description": "Result title when the snake crashes."
+  },
+  "gameSnakeWinMessage": "小蛇吃得饱饱的～",
+  "@gameSnakeWinMessage": {
+    "description": "Result message after a good snake round."
+  },
+  "gameSnakeLoseMessage": "再来一次，吃更多水果吧",
+  "@gameSnakeLoseMessage": {
+    "description": "Result message after the snake crashes."
+  },
+  "gameSnakePaused": "暂停中 · 点一下继续",
+  "@gameSnakePaused": {
+    "description": "Paused overlay in Snake."
+  },
+  "gameSnakeGo": "开始！",
+  "@gameSnakeGo": {
+    "description": "Countdown text when a snake round starts."
+  },
+  "gameMerge2048BoardTitle": "棋盘",
+  "@gameMerge2048BoardTitle": {
+    "description": "Setup sheet group title for the board size."
+  },
+  "gameMerge2048SizeClassic": "经典 4×4",
+  "@gameMerge2048SizeClassic": {
+    "description": "Setup choice for the classic 4×4 board."
+  },
+  "gameMerge2048SizeRelaxed": "轻松 5×5",
+  "@gameMerge2048SizeRelaxed": {
+    "description": "Setup choice for the easier 5×5 board."
+  },
+  "gameMerge2048Summary": "最大方块 {tile}",
+  "@gameMerge2048Summary": {
+    "description": "Merge2048 round summary shown in the records.",
+    "placeholders": {
+      "tile": {
+        "type": "int"
+      }
+    }
+  },
+  "gameMerge2048WinTitle": "2048 达成！",
+  "@gameMerge2048WinTitle": {
+    "description": "Result title when the player reaches 2048."
+  },
+  "gameMerge2048GreatTitle": "好厉害！",
+  "@gameMerge2048GreatTitle": {
+    "description": "Result title when the board fills up but stars were earned."
+  },
+  "gameMerge2048NoSpaceTitle": "没有空位啦",
+  "@gameMerge2048NoSpaceTitle": {
+    "description": "Result title when no moves remain."
+  },
+  "gameMerge2048WinMessage": "你合成了 2048，太棒了！",
+  "@gameMerge2048WinMessage": {
+    "description": "Result message after reaching 2048."
+  },
+  "gameMerge2048LoseMessage": "再来一局，合成更大的数字吧",
+  "@gameMerge2048LoseMessage": {
+    "description": "Result message after the board fills up."
+  },
+  "gameMerge2048KeepGoing": "继续冲刺",
+  "@gameMerge2048KeepGoing": {
+    "description": "Result button that continues the same 2048 round."
+  },
+  "gameMerge2048Footer": "滑动屏幕，相同的数字会合在一起",
+  "@gameMerge2048Footer": {
+    "description": "Footer hint under the 2048 board."
+  },
+  "gameSudokuLevelEasy": "简单",
+  "@gameSudokuLevelEasy": {
+    "description": "Sudoku setup choice and level label."
+  },
+  "gameSudokuLevelNormal": "普通",
+  "@gameSudokuLevelNormal": {
+    "description": "Sudoku setup choice and level label."
+  },
+  "gameSudokuLevelHard": "挑战",
+  "@gameSudokuLevelHard": {
+    "description": "Sudoku setup choice and level label."
+  },
+  "gameSudokuSummaryNoHints": "无提示通关",
+  "@gameSudokuSummaryNoHints": {
+    "description": "Sudoku round summary when no hints were used."
+  },
+  "gameSudokuSummaryHints": "使用 {hints} 次提示",
+  "@gameSudokuSummaryHints": {
+    "description": "Sudoku round summary with the hint count.",
+    "placeholders": {
+      "hints": {
+        "type": "int"
+      }
+    }
+  },
+  "gameSudokuWinTitle": "解开啦！",
+  "@gameSudokuWinTitle": {
+    "description": "Result title after finishing a sudoku."
+  },
+  "gameSudokuWinMessageNoHints": "一个提示都没用，太厉害了！",
+  "@gameSudokuWinMessageNoHints": {
+    "description": "Result message when the sudoku was solved without hints."
+  },
+  "gameSudokuWinMessageHints": "用了 {hints} 次提示，下次试试不用提示吧",
+  "@gameSudokuWinMessageHints": {
+    "description": "Result message when the sudoku was solved with hints.",
+    "placeholders": {
+      "hints": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherSetupModeTitle": "游玩模式",
+  "@gamePusherSetupModeTitle": {
+    "description": "Setup sheet group title for the Coin Pusher mode."
+  },
+  "gamePusherModeEndlessChoice": "街机 · 不限时",
+  "@gamePusherModeEndlessChoice": {
+    "description": "Setup choice for the untimed Coin Pusher mode."
+  },
+  "gamePusherModeTimedChoice": "90 秒挑战",
+  "@gamePusherModeTimedChoice": {
+    "description": "Setup choice for the timed Coin Pusher mode."
+  },
+  "gamePusherSetupCoinsTitle": "起始硬币",
+  "@gamePusherSetupCoinsTitle": {
+    "description": "Setup sheet group title for the starting coin count."
+  },
+  "gamePusherCoins20": "20 枚",
+  "@gamePusherCoins20": {
+    "description": "Setup choice for 20 starting coins."
+  },
+  "gamePusherCoins30": "30 枚",
+  "@gamePusherCoins30": {
+    "description": "Setup choice for 30 starting coins."
+  },
+  "gamePusherCoins40": "40 枚",
+  "@gamePusherCoins40": {
+    "description": "Setup choice for 40 starting coins."
+  },
+  "gamePusherSetupSpeedTitle": "推板速度",
+  "@gamePusherSetupSpeedTitle": {
+    "description": "Setup sheet group title for the pusher plate speed."
+  },
+  "gamePusherSpeedSlow": "慢慢推 🐢",
+  "@gamePusherSpeedSlow": {
+    "description": "Setup choice for a slow pusher."
+  },
+  "gamePusherSpeedNormal": "普通",
+  "@gamePusherSpeedNormal": {
+    "description": "Setup choice for a normal pusher speed."
+  },
+  "gamePusherSpeedFast": "飞快 ⚡",
+  "@gamePusherSpeedFast": {
+    "description": "Setup choice for a fast pusher."
+  },
+  "gamePusherModeTimed": "90秒挑战",
+  "@gamePusherModeTimed": {
+    "description": "Mode name recorded for a timed Coin Pusher round."
+  },
+  "gamePusherModeArcade": "街机模式",
+  "@gamePusherModeArcade": {
+    "description": "Mode name recorded for an untimed Coin Pusher round."
+  },
+  "gamePusherSummary": "宝石 {gems} · 回收 {lost}",
+  "@gamePusherSummary": {
+    "description": "Round summary shown in the game records.",
+    "placeholders": {
+      "gems": {
+        "type": "int"
+      },
+      "lost": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherResultTimeUp": "挑战完成",
+  "@gamePusherResultTimeUp": {
+    "description": "Result title when the timed challenge ends."
+  },
+  "gamePusherResultOutOfCoins": "硬币用完啦",
+  "@gamePusherResultOutOfCoins": {
+    "description": "Result title when the player runs out of coins."
+  },
+  "gamePusherResultGain": "本次收获",
+  "@gamePusherResultGain": {
+    "description": "Result title for the coins collected this round."
+  },
+  "gamePusherResultMessage": "收获了 {score} 个币，找准落点再来一局吧！",
+  "@gamePusherResultMessage": {
+    "description": "Result message summarizing the coins won.",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherLabelWon": "赢得",
+  "@gamePusherLabelWon": {
+    "description": "Result stat label for the coins won."
+  },
+  "gamePusherLabelGems": "宝石",
+  "@gamePusherLabelGems": {
+    "description": "Result stat label for gem coins."
+  },
+  "gamePusherLabelRecycled": "回收",
+  "@gamePusherLabelRecycled": {
+    "description": "Result stat label for coins lost to the side slots."
+  },
+  "gamePusherChipHeld": "手上 {n}",
+  "@gamePusherChipHeld": {
+    "description": "HUD chip showing the coins left to drop.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherChipWon": "赢得 {n}",
+  "@gamePusherChipWon": {
+    "description": "HUD chip showing the coins won.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherChipPaused": "已暂停",
+  "@gamePusherChipPaused": {
+    "description": "HUD chip shown while the game is paused."
+  },
+  "gamePusherChipSettling": "等待落币…",
+  "@gamePusherChipSettling": {
+    "description": "HUD chip shown while coins are still falling."
+  },
+  "gamePusherChipTime": "时间 {n}",
+  "@gamePusherChipTime": {
+    "description": "HUD chip showing the seconds left in the challenge.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherChipBest": "最高 {n}",
+  "@gamePusherChipBest": {
+    "description": "HUD chip showing the best score.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherHintPaused": "点击播放按钮继续",
+  "@gamePusherHintPaused": {
+    "description": "Footer hint shown while the game is paused."
+  },
+  "gamePusherHintSettling": "推板归位后结算，请稍候",
+  "@gamePusherHintSettling": {
+    "description": "Footer hint shown while the pusher plate returns."
+  },
+  "gamePusherHintAim": "拖动选落点 · 松手投币 · 侧槽不返币",
+  "@gamePusherHintAim": {
+    "description": "Footer hint explaining how to drop a coin."
+  },
+  "gamePusherButtonDrop": "投币！",
+  "@gamePusherButtonDrop": {
+    "description": "Main action button in Coin Pusher."
+  },
+  "gamePusherButtonWaiting": "等待落币",
+  "@gamePusherButtonWaiting": {
+    "description": "Disabled drop button label while coins are falling."
+  },
+  "gamePusherButtonCollect": "收币结算",
+  "@gamePusherButtonCollect": {
+    "description": "Button that collects the coins and settles the round."
+  },
+  "gamePusherTrayLabel": "落入前槽返币",
+  "@gamePusherTrayLabel": {
+    "description": "Label painted on the front payout tray of the cabinet."
+  },
+  "gameDanzhuModeRounds": "共 {n} 轮",
+  "@gameDanzhuModeRounds": {
+    "description": "Mode name recorded after playing several rounds.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuSummary": "积分卡 {cards} · 余珠 {remaining}",
+  "@gameDanzhuSummary": {
+    "description": "Round summary shown in the game records.",
+    "placeholders": {
+      "cards": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuResultOutOfBeads": "弹珠用完啦",
+  "@gameDanzhuResultOutOfBeads": {
+    "description": "Result title when the player runs out of beads."
+  },
+  "gameDanzhuResultGain": "本次收获",
+  "@gameDanzhuResultGain": {
+    "description": "Result title for the beads won this session."
+  },
+  "gameDanzhuResultMessage": "一共赢了 {score} 颗弹珠，收集 {cards} 张积分卡！",
+  "@gameDanzhuResultMessage": {
+    "description": "Result message summarizing beads and cards won.",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "cards": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuLabelWon": "赢得",
+  "@gameDanzhuLabelWon": {
+    "description": "Result stat label for the beads won."
+  },
+  "gameDanzhuLabelCards": "积分卡",
+  "@gameDanzhuLabelCards": {
+    "description": "Result stat label for collected score cards."
+  },
+  "gameDanzhuLabelRemaining": "余珠",
+  "@gameDanzhuLabelRemaining": {
+    "description": "Result stat label for the beads still in hand."
+  },
+  "gameDanzhuBadgeEmpty": "珠量耗尽",
+  "@gameDanzhuBadgeEmpty": {
+    "description": "Phase badge shown when the bead inventory is empty."
+  },
+  "gameDanzhuBadgeInsert": "投珠",
+  "@gameDanzhuBadgeInsert": {
+    "description": "Phase badge shown while inserting beads."
+  },
+  "gameDanzhuBadgeWeakPull": "拉力不足",
+  "@gameDanzhuBadgeWeakPull": {
+    "description": "Phase badge shown after a weak lever pull."
+  },
+  "gameDanzhuBadgeLocked": "倍率已锁定",
+  "@gameDanzhuBadgeLocked": {
+    "description": "Phase badge shown once the lucky multiplier is drawn."
+  },
+  "gameDanzhuBadgeRunning": "运行中",
+  "@gameDanzhuBadgeRunning": {
+    "description": "Phase badge shown while the ball is moving."
+  },
+  "gameDanzhuBadgeReturning": "回收中",
+  "@gameDanzhuBadgeReturning": {
+    "description": "Phase badge shown while the ball returns to the launcher."
+  },
+  "gameDanzhuLabelSettling": "结算中",
+  "@gameDanzhuLabelSettling": {
+    "description": "Phase label and badge shown while prizes settle."
+  },
+  "gameDanzhuBadgeDone": "已完成",
+  "@gameDanzhuBadgeDone": {
+    "description": "Phase badge shown after a completed round."
+  },
+  "gameDanzhuStatusEmpty": "余珠不足 {n} 颗，点“结算领奖”或重开吧！",
+  "@gameDanzhuStatusEmpty": {
+    "description": "Ticker message when fewer than the minimum beads remain.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuStatusInsert": "投至少 {n} 颗弹珠，点“开始”抽幸运倍率！",
+  "@gameDanzhuStatusInsert": {
+    "description": "Ticker message prompting the player to insert beads.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuStatusWeakPull": "力气小了一点，再往下拉多一些试试！",
+  "@gameDanzhuStatusWeakPull": {
+    "description": "Ticker message after a weak lever pull."
+  },
+  "gameDanzhuStatusLocked": "幸运倍率已锁定，向下拉动拉杆发射！",
+  "@gameDanzhuStatusLocked": {
+    "description": "Ticker message once the multiplier is drawn."
+  },
+  "gameDanzhuStatusLaunching": "弹珠冲出去啦！",
+  "@gameDanzhuStatusLaunching": {
+    "description": "Ticker message while the ball launches."
+  },
+  "gameDanzhuStatusReturning": "弹珠正在滑回发射槽…",
+  "@gameDanzhuStatusReturning": {
+    "description": "Ticker message while the ball returns."
+  },
+  "gameDanzhuStatusWin": "太棒啦！赢得 {n} 颗弹珠！",
+  "@gameDanzhuStatusWin": {
+    "description": "Ticker message after a winning drop.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuStatusLose": "差一点点，下次一定行！",
+  "@gameDanzhuStatusLose": {
+    "description": "Ticker message after a losing drop."
+  },
+  "gameDanzhuStatusComplete": "本轮完成，点“再来一局”继续玩！",
+  "@gameDanzhuStatusComplete": {
+    "description": "Ticker message after a completed round."
+  },
+  "gameDanzhuStatusCompleteEmpty": "弹珠用完啦，点“结算领奖”看看成绩吧！",
+  "@gameDanzhuStatusCompleteEmpty": {
+    "description": "Ticker message when the beads run out."
+  },
+  "gameDanzhuChipWon": "赢得 {n}",
+  "@gameDanzhuChipWon": {
+    "description": "Footer chip showing the beads won.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuChipBest": "最高 {n}",
+  "@gameDanzhuChipBest": {
+    "description": "Footer chip showing the best score.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuButtonCashOut": "结算领奖",
+  "@gameDanzhuButtonCashOut": {
+    "description": "Button that settles the session and shows the result."
+  },
+  "gameDanzhuPanelField": "物理场",
+  "@gameDanzhuPanelField": {
+    "description": "Accessibility label for the physics playfield."
+  },
+  "gameDanzhuPanelInsert": "投 珠 区",
+  "@gameDanzhuPanelInsert": {
+    "description": "Title of the bead insertion panel."
+  },
+  "gameDanzhuPanelLever": "拉 杆",
+  "@gameDanzhuPanelLever": {
+    "description": "Title of the lever panel."
+  },
+  "gameDanzhuButtonStart": "开始",
+  "@gameDanzhuButtonStart": {
+    "description": "Button that draws the lucky multiplier."
+  },
+  "gameDanzhuWinFlash": "中奖!",
+  "@gameDanzhuWinFlash": {
+    "description": "Flash text painted over a winning gate."
+  },
+  "gameDanzhuCardsPill": "积分卡 {n}",
+  "@gameDanzhuCardsPill": {
+    "description": "Header pill showing the collected score cards.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuMultiplierUndecided": "倍率未定",
+  "@gameDanzhuMultiplierUndecided": {
+    "description": "Accessibility label before the multiplier is drawn."
+  },
+  "gameDanzhuMultiplierValue": "{n}倍",
+  "@gameDanzhuMultiplierValue": {
+    "description": "Accessibility label for a multiplier value.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuGateLabel": "{n}倍奖孔",
+  "@gameDanzhuGateLabel": {
+    "description": "Accessibility label for a prize gate.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuGateLit": "{n}倍奖孔，已点亮",
+  "@gameDanzhuGateLit": {
+    "description": "Accessibility label for a lit prize gate.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuGateSelected": "{n}倍奖孔，当前倍率",
+  "@gameDanzhuGateSelected": {
+    "description": "Accessibility label for the gate of the current multiplier.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuBeadUnit": "颗",
+  "@gameDanzhuBeadUnit": {
+    "description": "Unit shown after the inserted bead count."
+  },
+  "gameDanzhuButtonRefund": "退珠",
+  "@gameDanzhuButtonRefund": {
+    "description": "Button that refunds the inserted beads before starting."
+  },
+  "gameDanzhuPlungerSemantics": "向下拉动弹簧拉杆发射",
+  "@gameDanzhuPlungerSemantics": {
+    "description": "Accessibility label for the enabled plunger."
+  },
+  "gameDanzhuPlungerDisabled": "拉杆已禁用",
+  "@gameDanzhuPlungerDisabled": {
+    "description": "Accessibility label for the disabled plunger."
+  },
+  "gameDanzhuPlungerHint": "点击快速发射，或向下拖动蓄力",
+  "@gameDanzhuPlungerHint": {
+    "description": "Accessibility hint for the plunger."
+  },
+  "gameDanzhuLeverLocked": "锁定",
+  "@gameDanzhuLeverLocked": {
+    "description": "Overlay text on the locked plunger."
+  },
+  "gameDanzhuLeverPullMe": "拉我",
+  "@gameDanzhuLeverPullMe": {
+    "description": "Text painted on the plunger knob."
+  },
+  "gameDanzhuTraySemantics": "奖励托盘，奖励珠 {beads}，积分卡 {cards}",
+  "@gameDanzhuTraySemantics": {
+    "description": "Accessibility label for the prize tray.",
+    "placeholders": {
+      "beads": {
+        "type": "int"
+      },
+      "cards": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuTrayBeadsLabel": "出 珠 口",
+  "@gameDanzhuTrayBeadsLabel": {
+    "description": "Label of the bead output tray."
+  },
+  "gameDanzhuTrayBeadsCount": "奖励珠 {n}",
+  "@gameDanzhuTrayBeadsCount": {
+    "description": "Counter shown on the bead output tray.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuTrayCardsLabel": "出 卡 口",
+  "@gameDanzhuTrayCardsLabel": {
+    "description": "Label of the card output slot."
+  },
+  "gameDanzhuCardFace": "幸运奖卡",
+  "@gameDanzhuCardFace": {
+    "description": "Text printed on a lucky score card."
+  },
+  "gameDanzhuCardCollectSemantics": "积分卡已从出卡口送出，点击收集",
+  "@gameDanzhuCardCollectSemantics": {
+    "description": "Accessibility label for a collectable score card."
+  },
+  "gameDanzhuPayoutMouth": "奖励出珠口",
+  "@gameDanzhuPayoutMouth": {
+    "description": "Accessibility label for the prize bead outlet."
+  },
+  "gameDanzhuPhaseInserting": "投入弹珠",
+  "@gameDanzhuPhaseInserting": {
+    "description": "Ticker phase label while inserting beads."
+  },
+  "gameDanzhuPhaseArmed": "拉动拉杆",
+  "@gameDanzhuPhaseArmed": {
+    "description": "Ticker phase label once the lever is armed."
+  },
+  "gameDanzhuPhaseLaunching": "弹珠飞行中",
+  "@gameDanzhuPhaseLaunching": {
+    "description": "Ticker phase label while the ball flies."
+  },
+  "gameDanzhuPhaseReturning": "返回出口",
+  "@gameDanzhuPhaseReturning": {
+    "description": "Ticker phase label while the ball returns."
+  },
+  "gameDanzhuPhasePayout": "正在发放奖励",
+  "@gameDanzhuPhasePayout": {
+    "description": "Ticker phase label while prizes are paid out."
+  },
+  "gameDanzhuPhaseComplete": "本轮完成",
+  "@gameDanzhuPhaseComplete": {
+    "description": "Ticker phase label after a completed round."
+  },
+  "gameDanzhuActionReleaseLever": "松开拉杆",
+  "@gameDanzhuActionReleaseLever": {
+    "description": "Action label shown while the lever is held."
+  },
+  "gameDanzhuActionWait": "等待结果",
+  "@gameDanzhuActionWait": {
+    "description": "Action label shown while the ball flies."
+  },
+  "gameDanzhuActionPayout": "奖励发放中",
+  "@gameDanzhuActionPayout": {
+    "description": "Action label shown while prizes are paid out."
+  },
+  "parentsTitle": "家长中心",
+  "@parentsTitle": {
+    "description": "Title of the parent center page."
+  },
+  "parentsSoundSection": "声音与震动",
+  "@parentsSoundSection": {
+    "description": "Parent center section title for sound settings."
+  },
+  "parentsSoundEffects": "游戏音效",
+  "@parentsSoundEffects": {
+    "description": "Toggle label for game sound effects."
+  },
+  "parentsBackgroundMusic": "背景音乐",
+  "@parentsBackgroundMusic": {
+    "description": "Toggle label for background music."
+  },
+  "parentsHaptics": "触感震动",
+  "@parentsHaptics": {
+    "description": "Toggle label for vibration feedback."
+  },
+  "parentsVolumeLabel": "应用音量",
+  "@parentsVolumeLabel": {
+    "description": "Label of the app volume slider row."
+  },
+  "parentsEyeBreakTitle": "护眼提醒",
+  "@parentsEyeBreakTitle": {
+    "description": "Parent center section title for the eye-break reminder."
+  },
+  "parentsEyeBreakDescription": "连续游戏到设定时长后，会提醒孩子休息，需要家长解锁才能继续。",
+  "@parentsEyeBreakDescription": {
+    "description": "Privacy/eye-break description in the parent center."
+  },
+  "parentsEyeBreakOff": "关闭",
+  "@parentsEyeBreakOff": {
+    "description": "Duration chip that disables the eye-break reminder."
+  },
+  "parentsEyeBreakMinutes": "{n} 分钟",
+  "@parentsEyeBreakMinutes": {
+    "description": "Eye-break duration choice in minutes.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "parentsGameTimeTitle": "游戏时长",
+  "@parentsGameTimeTitle": {
+    "description": "Parent center section title for play-time statistics."
+  },
+  "parentsPrivacyTitle": "隐私与安全",
+  "@parentsPrivacyTitle": {
+    "description": "Parent center section title for privacy notes."
+  },
+  "parentsPrivacyOffline": "完全离线运行，不联网、不需要账号。",
+  "@parentsPrivacyOffline": {
+    "description": "Privacy bullet: offline operation."
+  },
+  "parentsPrivacyNoData": "不收集、不上传任何个人信息或使用数据。",
+  "@parentsPrivacyNoData": {
+    "description": "Privacy bullet: no data collection."
+  },
+  "parentsPrivacyNoAds": "没有广告，没有内购，没有外部链接。",
+  "@parentsPrivacyNoAds": {
+    "description": "Privacy bullet: no ads or purchases."
+  },
+  "parentsPrivacyLocalRecords": "游戏记录只保存在本机，可随时清除。",
+  "@parentsPrivacyLocalRecords": {
+    "description": "Privacy bullet: records stay local."
+  },
+  "parentsRecordsTitle": "游戏记录",
+  "@parentsRecordsTitle": {
+    "description": "Parent center section title for record actions."
+  },
+  "parentsRecordsSummary": "当前共获得 {stars} 颗星星，已记录 {rounds} 局对局。",
+  "@parentsRecordsSummary": {
+    "description": "Summary line with total stars and recorded rounds.",
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "parentsExportJson": "导出 JSON",
+  "@parentsExportJson": {
+    "description": "Button that exports records as JSON."
+  },
+  "parentsImportJson": "导入 JSON",
+  "@parentsImportJson": {
+    "description": "Button that imports records from JSON."
+  },
+  "parentsClearAllRecords": "清除全部记录",
+  "@parentsClearAllRecords": {
+    "description": "Button that clears every record."
+  },
+  "parentsClearAllTitle": "清除全部记录？",
+  "@parentsClearAllTitle": {
+    "description": "Title of the clear-all confirmation dialog."
+  },
+  "parentsClearAllMessage": "星星、最佳成绩和游戏时长都会被清空，无法恢复。",
+  "@parentsClearAllMessage": {
+    "description": "Body of the clear-all confirmation dialog."
+  },
+  "parentsClearConfirm": "清除",
+  "@parentsClearConfirm": {
+    "description": "Confirm button of the clear-all dialog."
+  },
+  "parentsPlayTimeZero": "0 分钟",
+  "@parentsPlayTimeZero": {
+    "description": "Play time of exactly zero."
+  },
+  "parentsPlayTimeUnderMinute": "不到 1 分钟",
+  "@parentsPlayTimeUnderMinute": {
+    "description": "Play time between 1 and 59 seconds."
+  },
+  "parentsPlayTimeMinutes": "{n} 分钟",
+  "@parentsPlayTimeMinutes": {
+    "description": "Play time in whole minutes.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "parentsPlayTimeHours": "{n} 小时",
+  "@parentsPlayTimeHours": {
+    "description": "Play time in whole hours.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "parentsPlayTimeHoursMinutes": "{h} 小时 {m} 分钟",
+  "@parentsPlayTimeHoursMinutes": {
+    "description": "Play time in hours and minutes.",
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "parentsToday": "今天",
+  "@parentsToday": {
+    "description": "Play-time stat label for today."
+  },
+  "parentsLast7Days": "近 7 天",
+  "@parentsLast7Days": {
+    "description": "Play-time stat label for the last seven days."
+  },
+  "parentsAllTime": "累计",
+  "@parentsAllTime": {
+    "description": "Play-time stat label for the total."
+  },
+  "parentsPlayTimeTodayTotal": "今天 {today} · 累计 {total}",
+  "@parentsPlayTimeTodayTotal": {
+    "description": "Per-game play-time line with today and total values.",
+    "placeholders": {
+      "today": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "parentsPlayTimeFootnote": "仅统计游戏页面内的前台时间，只保存在本机。",
+  "@parentsPlayTimeFootnote": {
+    "description": "Footnote under the per-game play-time list."
+  },
+  "parentsAppVersion": "趣玩岛 Funme v1.0.0",
+  "@parentsAppVersion": {
+    "description": "App version line at the bottom of the parent center."
+  },
+  "recordsTitle": "{name}纪录",
+  "@recordsTitle": {
+    "description": "Title of the per-game records page.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsImportDone": "导入完成：{games} 款游戏，新增 {rounds} 局纪录",
+  "@recordsImportDone": {
+    "description": "Snackbar shown after importing records.",
+    "placeholders": {
+      "games": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsClearGameTitle": "清空 {name} 纪录？",
+  "@recordsClearGameTitle": {
+    "description": "Title of the clear-game-records dialog.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsClearGameMessage": "该游戏的最佳榜、每局纪录与星星都会被清空，建议先导出 JSON 备份。",
+  "@recordsClearGameMessage": {
+    "description": "Body of the clear-game-records dialog."
+  },
+  "recordsClearConfirm": "清空",
+  "@recordsClearConfirm": {
+    "description": "Confirm button of the clear-game-records dialog."
+  },
+  "recordsSummaryPlays": "总局数",
+  "@recordsSummaryPlays": {
+    "description": "Summary ribbon label for total rounds played."
+  },
+  "recordsSummaryReached": "达标",
+  "@recordsSummaryReached": {
+    "description": "Summary ribbon label for reached goals."
+  },
+  "recordsSummaryWins": "胜场",
+  "@recordsSummaryWins": {
+    "description": "Summary ribbon label for wins."
+  },
+  "recordsSummaryBestStars": "最高星",
+  "@recordsSummaryBestStars": {
+    "description": "Summary ribbon label for the best star rating."
+  },
+  "recordsSummaryBest": "最佳",
+  "@recordsSummaryBest": {
+    "description": "Summary ribbon label for the best result."
+  },
+  "recordsTabBest": "最佳榜 Top 10 ({count})",
+  "@recordsTabBest": {
+    "description": "Tab label for the best leaderboard.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsTabHistory": "每局纪录 ({count})",
+  "@recordsTabHistory": {
+    "description": "Tab label for the round history.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsEmptyBestTitle": "还没有最佳纪录哦",
+  "@recordsEmptyBestTitle": {
+    "description": "Empty state title for the best leaderboard."
+  },
+  "recordsEmptyBestSubtitleScore": "快去玩一局 {name}，冲击冠亚季领奖台吧！",
+  "@recordsEmptyBestSubtitleScore": {
+    "description": "Empty state subtitle for score games.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsEmptyBestSubtitleWin": "赢下一局 {name}，就能登上冠亚季领奖台！",
+  "@recordsEmptyBestSubtitleWin": {
+    "description": "Empty state subtitle for match games.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsPodiumTitle": "冠亚季领奖台",
+  "@recordsPodiumTitle": {
+    "description": "Header of the gold/silver/bronze podium panel."
+  },
+  "recordsTop3Title": "前三名详情",
+  "@recordsTop3Title": {
+    "description": "Header of the top three detail panel."
+  },
+  "recordsRanksFromFourth": "第 4 – {end} 名",
+  "@recordsRanksFromFourth": {
+    "description": "Header of the rank 4 to last panel.",
+    "placeholders": {
+      "end": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsPodiumVacant": "虚位以待",
+  "@recordsPodiumVacant": {
+    "description": "Placeholder on an empty podium position."
+  },
+  "recordsEmptyHistoryTitle": "还没有对局纪录",
+  "@recordsEmptyHistoryTitle": {
+    "description": "Empty state title for the round history."
+  },
+  "recordsEmptyHistorySubtitle": "每完成一局，结果都会自动保存在本地，方便随时回顾！",
+  "@recordsEmptyHistorySubtitle": {
+    "description": "Empty state subtitle for the round history."
+  },
+  "recordsHistoryTitle": "每局结果纪录",
+  "@recordsHistoryTitle": {
+    "description": "Header of the round history panel."
+  },
+  "recordsHistoryCount": "共 {n} 局",
+  "@recordsHistoryCount": {
+    "description": "Round count shown next to the history header.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsTopRank": "Top {rank}",
+  "@recordsTopRank": {
+    "description": "Chip label for a round inside the top ten.",
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsMetaTime": "用时 {time}",
+  "@recordsMetaTime": {
+    "description": "Meta line fragment with a formatted duration.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsExportTitle": "导出 JSON 纪录",
+  "@recordsExportTitle": {
+    "description": "Title of the export dialog."
+  },
+  "recordsExportScopeSingle": "仅 {name}",
+  "@recordsExportScopeSingle": {
+    "description": "Export scope pill for one game.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsExportScopeAll": "全部游戏",
+  "@recordsExportScopeAll": {
+    "description": "Export scope pill for every game."
+  },
+  "recordsChipGames": "{n} 款游戏",
+  "@recordsChipGames": {
+    "description": "Export summary chip with the game count.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsChipBest": "{n} 条最佳",
+  "@recordsChipBest": {
+    "description": "Export summary chip with the best record count.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsChipHistory": "{n} 局历史",
+  "@recordsChipHistory": {
+    "description": "Export summary chip with the history count.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsExportSavedFile": "已保存 {fileName}",
+  "@recordsExportSavedFile": {
+    "description": "Export status when the file was written.",
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsExportCancelled": "已取消保存",
+  "@recordsExportCancelled": {
+    "description": "Export status when the user cancelled."
+  },
+  "recordsExportFailed": "保存文件失败，可直接点击“复制 JSON”",
+  "@recordsExportFailed": {
+    "description": "Export error fallback."
+  },
+  "recordsExportCopied": "已复制 JSON 到剪贴板",
+  "@recordsExportCopied": {
+    "description": "Status after copying the JSON."
+  },
+  "recordsExportSaving": "保存中…",
+  "@recordsExportSaving": {
+    "description": "Busy label on the save button."
+  },
+  "recordsExportSaveFile": "保存文件",
+  "@recordsExportSaveFile": {
+    "description": "Save-file button in the export dialog."
+  },
+  "recordsExportCopyJson": "复制 JSON",
+  "@recordsExportCopyJson": {
+    "description": "Copy-JSON button in the export dialog."
+  },
+  "recordsImportTitle": "导入 JSON 纪录",
+  "@recordsImportTitle": {
+    "description": "Title of the import dialog."
+  },
+  "recordsImportReading": "读取中…",
+  "@recordsImportReading": {
+    "description": "Busy label on the choose-file button."
+  },
+  "recordsImportPickFile": "选择文件",
+  "@recordsImportPickFile": {
+    "description": "Button that opens the file picker."
+  },
+  "recordsImportPaste": "粘贴剪贴板",
+  "@recordsImportPaste": {
+    "description": "Button that pastes from the clipboard."
+  },
+  "recordsImportFileLoaded": "已读取文件：{name}",
+  "@recordsImportFileLoaded": {
+    "description": "Hint shown after reading a file.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsImportFileLoadedNoName": "已读取 JSON 文件",
+  "@recordsImportFileLoadedNoName": {
+    "description": "Hint shown after reading a file without a name."
+  },
+  "recordsImportPickFailed": "选择文件失败，可点击“粘贴剪贴板”导入",
+  "@recordsImportPickFailed": {
+    "description": "Import error fallback when the picker fails."
+  },
+  "recordsImportClipboardEmpty": "剪贴板里没有文本内容",
+  "@recordsImportClipboardEmpty": {
+    "description": "Import error when the clipboard is empty."
+  },
+  "recordsImportPasted": "已从剪贴板粘贴",
+  "@recordsImportPasted": {
+    "description": "Hint shown after pasting."
+  },
+  "recordsImportHint": "选择 .json 文件，或在此粘贴导出的 JSON 内容…",
+  "@recordsImportHint": {
+    "description": "Placeholder of the JSON text field."
+  },
+  "recordsImportScopeSingle": "仅导入 {name}",
+  "@recordsImportScopeSingle": {
+    "description": "Import scope pill for one game.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsImportScopeAll": "导入全部 {n} 款",
+  "@recordsImportScopeAll": {
+    "description": "Import scope pill for every game in the file.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsImportModeTitle": "导入方式",
+  "@recordsImportModeTitle": {
+    "description": "Label above the import mode choices."
+  },
+  "recordsImportModeMerge": "合并去重（推荐）",
+  "@recordsImportModeMerge": {
+    "description": "Import mode that merges and dedupes."
+  },
+  "recordsImportModeReplace": "覆盖本地纪录",
+  "@recordsImportModeReplace": {
+    "description": "Import mode that replaces local records."
+  },
+  "recordsImportConfirm": "确认导入",
+  "@recordsImportConfirm": {
+    "description": "Confirm button of the import dialog."
+  },
+  "recordsImportValidated": "校验通过 · 共 {games} 款游戏，{rounds} 局历史，{bests} 条最佳",
+  "@recordsImportValidated": {
+    "description": "Validation summary of the parsed import file.",
+    "placeholders": {
+      "games": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      },
+      "bests": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsImportIncluded": "包含：{names}",
+  "@recordsImportIncluded": {
+    "description": "Line listing the games inside the import file.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsImportMoreGames": "{list} 等 {total} 款游戏",
+  "@recordsImportMoreGames": {
+    "description": "Truncated list of game names in the import file.",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsNameSeparator": "、",
+  "@recordsNameSeparator": {
+    "description": "Separator placed between game names."
+  },
+  "recordsMetricScore": "分数",
+  "@recordsMetricScore": {
+    "description": "Records metric header for score games."
+  },
+  "recordsMetricHarvest": "收获",
+  "@recordsMetricHarvest": {
+    "description": "Records metric header for coin pusher."
+  },
+  "recordsMetricMarbles": "赢珠",
+  "@recordsMetricMarbles": {
+    "description": "Records metric header for pinball."
+  },
+  "recordsMetricTime": "用时",
+  "@recordsMetricTime": {
+    "description": "Records metric header for timed games."
+  },
+  "recordsMetricMoves": "步数",
+  "@recordsMetricMoves": {
+    "description": "Records metric header for board matches."
+  },
+  "recordsUnitPoints": "分",
+  "@recordsUnitPoints": {
+    "description": "Points unit."
+  },
+  "recordsUnitCoins": "币",
+  "@recordsUnitCoins": {
+    "description": "Coin unit."
+  },
+  "recordsUnitMarbles": "珠",
+  "@recordsUnitMarbles": {
+    "description": "Marble unit."
+  },
+  "recordsUnitSeconds": "秒",
+  "@recordsUnitSeconds": {
+    "description": "Seconds unit."
+  },
+  "recordsUnitMoves": "步",
+  "@recordsUnitMoves": {
+    "description": "Moves unit."
+  },
+  "recordsPointsValue": "{n} 分",
+  "@recordsPointsValue": {
+    "description": "Score value with unit.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsCoinsValue": "{n} 币",
+  "@recordsCoinsValue": {
+    "description": "Coin value with unit.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsMarblesValue": "{n} 珠",
+  "@recordsMarblesValue": {
+    "description": "Marble value with unit.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsSecondsValue": "{n} 秒",
+  "@recordsSecondsValue": {
+    "description": "Seconds value with unit.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsMovesValue": "{n} 步",
+  "@recordsMovesValue": {
+    "description": "Move count with unit.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsOutcomeReached": "达标",
+  "@recordsOutcomeReached": {
+    "description": "Outcome label for a score-mode round."
+  },
+  "recordsOutcomeSettled": "结算",
+  "@recordsOutcomeSettled": {
+    "description": "Outcome label for a settled score-mode round."
+  },
+  "recordsJsonEmpty": "JSON 内容为空",
+  "@recordsJsonEmpty": {
+    "description": "Import error: empty input."
+  },
+  "recordsJsonInvalid": "JSON 格式不正确，请检查是否完整复制",
+  "@recordsJsonInvalid": {
+    "description": "Import error: malformed JSON."
+  },
+  "recordsJsonNotObject": "JSON 顶层结构必须是对象",
+  "@recordsJsonNotObject": {
+    "description": "Import error: wrong root type."
+  },
+  "recordsJsonForeign": "这不是趣玩岛 (Funme) 的纪录文件",
+  "@recordsJsonForeign": {
+    "description": "Import error: wrong app marker."
+  },
+  "recordsJsonVersion": "不支持的纪录文件版本（v{version}）",
+  "@recordsJsonVersion": {
+    "description": "Import error: newer schema.",
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsJsonNoGames": "缺少 games 纪录数据",
+  "@recordsJsonNoGames": {
+    "description": "Import error: missing games map."
+  },
+  "recordsJsonNoRecords": "文件中没有找到有效的游戏纪录",
+  "@recordsJsonNoRecords": {
+    "description": "Import error: empty games map."
+  },
+  "recordsJsonNoCurrentGame": "导入文件中不包含当前游戏的纪录",
+  "@recordsJsonNoCurrentGame": {
+    "description": "Import error: requested game absent."
+  },
+  "recordsFileSaved": "已保存 JSON 文件",
+  "@recordsFileSaved": {
+    "description": "File export success message."
+  },
+  "recordsFileExportUnsupported": "当前平台暂不支持系统文件导出，请使用复制 JSON",
+  "@recordsFileExportUnsupported": {
+    "description": "File export unsupported message."
+  },
+  "recordsFileExportFailed": "导出文件失败",
+  "@recordsFileExportFailed": {
+    "description": "File export failure fallback."
+  },
+  "recordsFileReadFailed": "读取 JSON 文件内容失败",
+  "@recordsFileReadFailed": {
+    "description": "File import failure message."
+  },
+  "recordsFileImportUnsupported": "当前平台暂不支持系统文件选择，请使用粘贴 JSON",
+  "@recordsFileImportUnsupported": {
+    "description": "File import unsupported message."
+  },
+  "recordsFileImportFailed": "导入文件失败",
+  "@recordsFileImportFailed": {
+    "description": "File import failure fallback."
+  },
+  "recordsFileDownloadStarted": "已触发 JSON 文件下载",
+  "@recordsFileDownloadStarted": {
+    "description": "Browser export success message."
+  },
+  "recordsFileBrowserExportFailed": "浏览器导出失败：{error}",
+  "@recordsFileBrowserExportFailed": {
+    "description": "Browser export failure with detail.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsFileBrowserReadFailed": "读取文件内容失败",
+  "@recordsFileBrowserReadFailed": {
+    "description": "Browser read failure."
+  },
+  "recordsFileBrowserReadError": "读取文件出错",
+  "@recordsFileBrowserReadError": {
+    "description": "Browser read error."
+  },
+  "recordsFileBrowserPickFailed": "浏览器选择文件失败：{error}",
+  "@recordsFileBrowserPickFailed": {
+    "description": "Browser picker failure with detail.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "artGalleryTitle": "美术图鉴",
+  "@artGalleryTitle": {
+    "description": "Title of the debug art gallery page."
+  },
+  "artMascots": "吉祥物",
+  "@artMascots": {
+    "description": "Art gallery section title."
+  },
+  "artAnimals": "动物",
+  "@artAnimals": {
+    "description": "Art gallery section title."
+  },
+  "artGameIcons": "游戏图标",
+  "@artGameIcons": {
+    "description": "Art gallery section title."
+  },
+  "animalElephant": "大象",
+  "@animalElephant": {
+    "description": "Localized animal name for the elephant illustration."
+  },
+  "animalLion": "狮子",
+  "@animalLion": {
+    "description": "Localized animal name for the lion illustration."
+  },
+  "animalTiger": "老虎",
+  "@animalTiger": {
+    "description": "Localized animal name for the tiger illustration."
+  },
+  "animalLeopard": "豹子",
+  "@animalLeopard": {
+    "description": "Localized animal name for the leopard illustration."
+  },
+  "animalWolf": "灰狼",
+  "@animalWolf": {
+    "description": "Localized animal name for the wolf illustration."
+  },
+  "animalDog": "小狗",
+  "@animalDog": {
+    "description": "Localized animal name for the dog illustration."
+  },
+  "animalCat": "小猫",
+  "@animalCat": {
+    "description": "Localized animal name for the cat illustration."
+  },
+  "animalMouse": "老鼠",
+  "@animalMouse": {
+    "description": "Localized animal name for the mouse illustration."
+  },
+  "animalRabbit": "兔子",
+  "@animalRabbit": {
+    "description": "Localized animal name for the rabbit illustration."
+  },
+  "animalPanda": "熊猫",
+  "@animalPanda": {
+    "description": "Localized animal name for the panda illustration."
+  },
+  "animalFrog": "青蛙",
+  "@animalFrog": {
+    "description": "Localized animal name for the frog illustration."
+  },
+  "animalPig": "小猪",
+  "@animalPig": {
+    "description": "Localized animal name for the pig illustration."
+  },
+  "animalBear": "小熊",
+  "@animalBear": {
+    "description": "Localized animal name for the bear illustration."
+  },
+  "animalChick": "小鸡",
+  "@animalChick": {
+    "description": "Localized animal name for the chick illustration."
+  },
+  "animalFox": "狐狸",
+  "@animalFox": {
+    "description": "Localized animal name for the fox illustration."
+  },
+  "animalCow": "奶牛",
+  "@animalCow": {
+    "description": "Localized animal name for the cow illustration."
+  },
+  "animalMonkey": "猴子",
+  "@animalMonkey": {
+    "description": "Localized animal name for the monkey illustration."
+  },
+  "animalKoala": "考拉",
+  "@animalKoala": {
+    "description": "Localized animal name for the koala illustration."
+  },
+  "animalPenguin": "企鹅",
+  "@animalPenguin": {
+    "description": "Localized animal name for the penguin illustration."
+  },
+  "animalOwl": "猫头鹰",
+  "@animalOwl": {
+    "description": "Localized animal name for the owl illustration."
+  },
+  "animalMole": "地鼠",
+  "@animalMole": {
+    "description": "Localized animal name for the mole illustration."
+  }
 }

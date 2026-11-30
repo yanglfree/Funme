@@ -143,16 +143,17 @@ class _SudokuPageState extends State<SudokuPage> {
   }
 
   Future<void> _openSetup() async {
+    final l10n = AppLocalizations.of(context);
     final raw = AppStore.instance.setup(GameCatalog.sudoku.id) ?? const {};
     final values = await showSetupSheet(
       context,
-      title: '数独',
+      title: GameCatalog.sudoku.copy(l10n).name,
       initial: {for (final e in raw.entries) e.key: '${e.value}'},
-      groups: const [
-        SetupGroup(key: 'level', title: '难度', choices: [
-          SetupChoice('easy', '简单', candy: Candy.mint),
-          SetupChoice('normal', '普通', candy: Candy.sun),
-          SetupChoice('hard', '挑战', candy: Candy.cherry),
+      groups: [
+        SetupGroup(key: 'level', title: l10n.commonLevelLabel, choices: [
+          SetupChoice('easy', l10n.gameSudokuLevelEasy, candy: Candy.mint),
+          SetupChoice('normal', l10n.gameSudokuLevelNormal, candy: Candy.sun),
+          SetupChoice('hard', l10n.gameSudokuLevelHard, candy: Candy.cherry),
         ]),
       ],
     );
@@ -325,6 +326,7 @@ class _SudokuPageState extends State<SudokuPage> {
   Future<void> _finish() async {
     await Future<void>.delayed(const Duration(milliseconds: 600));
     if (!mounted) return;
+    final l10n = AppLocalizations.of(context);
     final stars = Sudoku.starsFor(level: _level, hints: _hints);
     final outcome = AppStore.instance.submit(
       GameCatalog.sudoku.id,
@@ -334,22 +336,26 @@ class _SudokuPageState extends State<SudokuPage> {
       lowerIsBetter: true,
       outcome: RoundOutcome.win,
       durationSeconds: _seconds,
-      mode: _levelLabel(_level),
-      summary: _hints == 0 ? '无提示通关' : '使用 $_hints 次提示',
+      mode: _levelLabel(l10n, _level),
+      summary: _hints == 0
+          ? l10n.gameSudokuSummaryNoHints
+          : l10n.gameSudokuSummaryHints(_hints),
       stats: {'level': _level, 'hints': _hints},
     );
     final action = await showResultOverlay(
       context,
       kind: ResultKind.win,
-      title: '解开啦！',
-      message: _hints == 0 ? '一个提示都没用，太厉害了！' : '用了 $_hints 次提示，下次试试不用提示吧',
+      title: l10n.gameSudokuWinTitle,
+      message: _hints == 0
+          ? l10n.gameSudokuWinMessageNoHints
+          : l10n.gameSudokuWinMessageHints(_hints),
       stars: stars,
       newRecord: outcome.newBestScore,
       bestRank: outcome.bestRank,
       stats: [
-        ('用时', _clock(_seconds)),
-        ('难度', _levelLabel(_level)),
-        ('提示', '$_hints'),
+        (l10n.commonTimeLabel, _clock(_seconds)),
+        (l10n.commonLevelLabel, _levelLabel(l10n, _level)),
+        (l10n.commonHintsLabel, '$_hints'),
       ],
     );
     if (!mounted) return;
@@ -396,6 +402,8 @@ class _SudokuPageState extends State<SudokuPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final copy = GameCatalog.sudoku.copy(l10n);
     final remaining = List.filled(10, 9);
     for (final v in _grid) {
       if (v != 0) remaining[v]--;
@@ -405,9 +413,9 @@ class _SudokuPageState extends State<SudokuPage> {
       autofocus: true,
       onKeyEvent: _onKey,
       child: GameScaffold(
-        title: '数独',
+        title: copy.name,
         scenery: Scenery.grape,
-        rules: GameCatalog.sudoku.copy(AppLocalizations.of(context)).rules,
+        rules: copy.rules,
         onRecords: _openRecords,
         onRestart: _openSetup,
         onConfirmRestart: _confirmRestart,
@@ -420,9 +428,14 @@ class _SudokuPageState extends State<SudokuPage> {
           runSpacing: 6,
           children: [
             CandyChip(
-                label: _levelLabel(_level), candy: Candy.grape, fontSize: 16),
+                label: _levelLabel(l10n, _level),
+                candy: Candy.grape,
+                fontSize: 16),
             CandyChip(label: _clock(_seconds), candy: Candy.sun, fontSize: 16),
-            CandyChip(label: '提示 $_hints', candy: Candy.cream, fontSize: 16),
+            CandyChip(
+                label: '${l10n.commonHintsLabel} $_hints',
+                candy: Candy.cream,
+                fontSize: 16),
           ],
         ),
         body: Center(
@@ -514,10 +527,10 @@ class _SudokuPageState extends State<SudokuPage> {
 String _clock(int s) =>
     '${(s ~/ 60).toString().padLeft(2, '0')}:${(s % 60).toString().padLeft(2, '0')}';
 
-String _levelLabel(String l) => switch (l) {
-      'easy' => '简单',
-      'normal' => '普通',
-      _ => '挑战',
+String _levelLabel(AppLocalizations l10n, String l) => switch (l) {
+      'easy' => l10n.gameSudokuLevelEasy,
+      'normal' => l10n.gameSudokuLevelNormal,
+      _ => l10n.gameSudokuLevelHard,
     };
 
 class _SudokuPainter extends CustomPainter {

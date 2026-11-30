@@ -11,6 +11,7 @@ import '../../core/widgets/duel_frame.dart';
 import '../../core/widgets/sky_background.dart';
 import '../catalog.dart';
 import 'tictactoe_rules.dart';
+import '../../l10n/l10n.dart';
 
 class TicTacToeController extends DuelController<TttState, int> {
   @override
@@ -25,8 +26,8 @@ class TicTacToeController extends DuelController<TttState, int> {
   @override
   DuelOutcome? judge(TttState state) {
     final winner = state.winner;
-    if (winner != null) return DuelOutcome.win(winner, '三个连成一条线');
-    if (state.isFull) return const DuelOutcome.draw('棋盘下满啦');
+    if (winner != null) return DuelOutcome.win(winner);
+    if (state.isFull) return const DuelOutcome.draw();
     return null;
   }
 
@@ -98,14 +99,20 @@ class _TicTacToePageState extends State<TicTacToePage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return DuelGameFrame<TttState, int>(
       info: GameCatalog.tictactoe,
       controller: _controller,
       scenery: Scenery.candy,
-      sides: const [
-        DuelSide('叉叉队', _MarkToken(0), candy: Candy.berry),
-        DuelSide('圈圈队', _MarkToken(1), candy: Candy.ocean),
+      sides: [
+        DuelSide(l10n.gameTictactoeTeamCross, const _MarkToken(0),
+            candy: Candy.berry),
+        DuelSide(l10n.gameTictactoeTeamCircle, const _MarkToken(1),
+            candy: Candy.ocean),
       ],
+      describe: (outcome) => outcome.winner == null
+          ? l10n.gameTictactoeBoardFullReason
+          : l10n.gameTictactoeLineReason,
       board: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520, maxHeight: 520),
         child: AspectRatio(

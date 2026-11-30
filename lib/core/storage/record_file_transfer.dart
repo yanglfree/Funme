@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import '../../l10n/gen/app_localizations.dart';
+
 import 'record_file_transfer_native.dart'
     if (dart.library.js_interop) 'record_file_transfer_web.dart' as platform;
 
@@ -42,11 +44,15 @@ abstract final class RecordFileTransfer {
   static Future<FileExportResult> exportJsonFile({
     required String fileName,
     required String content,
+    required AppLocalizations l10n,
   }) =>
-      platform.exportJsonFileImpl(fileName: fileName, content: content);
+      platform.exportJsonFileImpl(
+          fileName: fileName, content: content, l10n: l10n);
 
-  static Future<FileImportResult> importJsonFile() =>
-      platform.importJsonFileImpl();
+  static Future<FileImportResult> importJsonFile({
+    required AppLocalizations l10n,
+  }) =>
+      platform.importJsonFileImpl(l10n: l10n);
 
   /// Builds a clean timestamped `.json` filename such as
   /// `funme_records_snake_20261129.json`.

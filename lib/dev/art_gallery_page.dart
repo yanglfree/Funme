@@ -31,11 +31,12 @@ class _ArtGalleryPageState extends State<ArtGalleryPage>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return GameScaffold(
-      title: '美术图鉴',
+      title: l10n.artGalleryTitle,
       body: ListView(
         children: [
-          Text('吉祥物', style: FunText.title()),
+          Text(l10n.artMascots, style: FunText.title()),
           Wrap(
             children: [
               for (final mood in MascotMood.values)
@@ -46,7 +47,7 @@ class _ArtGalleryPageState extends State<ArtGalleryPage>
             ],
           ),
           const SizedBox(height: 12),
-          Text('动物', style: FunText.title()),
+          Text(l10n.artAnimals, style: FunText.title()),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -57,14 +58,14 @@ class _ArtGalleryPageState extends State<ArtGalleryPage>
                     color: Colors.white54,
                     child: AnimalFace(a, size: 80),
                   ),
-                  Text(a.label, style: FunText.caption()),
+                  Text(animalLabel(l10n, a), style: FunText.caption()),
                 ]),
               for (final a in Animal.values.take(4))
                 AnimalFace(a, size: 80, happy: true),
             ],
           ),
           const SizedBox(height: 12),
-          Text('游戏图标', style: FunText.title()),
+          Text(l10n.artGameIcons, style: FunText.title()),
           Wrap(
             spacing: 8,
             runSpacing: 8,

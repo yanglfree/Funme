@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../core/theme/palette.dart';
+import '../../l10n/l10n.dart';
 import 'danzhu_rules.dart';
 import 'danzhu_theme.dart';
 import 'danzhu_view_model.dart';
@@ -76,6 +77,7 @@ class DanzhuCabinetHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final bulbCount = compact ? 7 : 9;
     return Container(
       padding: EdgeInsets.symmetric(
@@ -93,7 +95,7 @@ class DanzhuCabinetHeader extends StatelessWidget {
             key: cardCountKey,
             child: _CounterPill(
               icon: Icons.star_rounded,
-              label: '积分卡 $cumulativeCards',
+              label: l10n.gameDanzhuCardsPill(cumulativeCards),
               candy: Candy.sun,
               compact: compact,
             ),
@@ -217,6 +219,7 @@ class _AnimatedBeadPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final digits = '$value'.split('');
     final textStyle = FunText.caption(
       color: Palette.ink,
@@ -237,7 +240,7 @@ class _AnimatedBeadPill extends StatelessWidget {
         children: [
           Icon(Icons.circle, color: Palette.ink, size: compact ? 8 : 9),
           const SizedBox(width: 4),
-          Text('余珠 ', style: textStyle),
+          Text('${l10n.gameDanzhuLabelRemaining} ', style: textStyle),
           Stack(
             clipBehavior: Clip.none,
             children: [
@@ -473,6 +476,7 @@ class _MultiplierDisplay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final activeColor = value == null
         ? Candy.cream.face.withOpacity(0.35)
         : DanzhuCandyTokens.multiplierColor(value!);
@@ -496,7 +500,9 @@ class _MultiplierDisplay extends StatelessWidget {
                 : value == null
                     ? '--'
                     : '$value',
-            semanticsLabel: value == null ? '倍率未定' : '$value倍',
+            semanticsLabel: value == null
+                ? l10n.gameDanzhuMultiplierUndecided
+                : l10n.gameDanzhuMultiplierValue(value!),
             style: FunText.display(
               color: activeColor,
               size: value != null && value! >= 10
@@ -544,10 +550,14 @@ class MultiplierGate extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final active = isLit || isSelected;
     final color = DanzhuCandyTokens.multiplierColor(multiplier);
-    final label =
-        '$multiplier倍奖孔${isLit ? '，已点亮' : isSelected ? '，当前倍率' : ''}';
+    final label = isLit
+        ? l10n.gameDanzhuGateLit(multiplier)
+        : isSelected
+            ? l10n.gameDanzhuGateSelected(multiplier)
+            : l10n.gameDanzhuGateLabel(multiplier);
     return Semantics(
       button: onTap != null,
       enabled: enabled,
@@ -589,7 +599,7 @@ class MultiplierGate extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(
-                '$multiplier倍',
+                l10n.gameDanzhuMultiplierValue(multiplier),
                 style: FunText.caption(
                   color: Palette.ink,
                   size: titleSize,
@@ -626,6 +636,7 @@ class MachineBeadFeeder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final canInsert = enabled && remaining > 0;
     return Row(
       children: [
@@ -650,7 +661,7 @@ class MachineBeadFeeder extends StatelessWidget {
               ),
               const SizedBox(width: 2),
               Text(
-                '颗',
+                l10n.gameDanzhuBeadUnit,
                 style: FunText.caption(
                   color: Candy.mint.light,
                   size: compact ? 10 : 11,
@@ -688,7 +699,7 @@ class MachineBeadFeeder extends StatelessWidget {
               ),
               const SizedBox(width: 4),
               _chip(
-                '退珠',
+                l10n.gameDanzhuButtonRefund,
                 const ValueKey('danzhu-refund'),
                 Candy.cream,
                 canRefund && onRefund != null,
@@ -866,12 +877,15 @@ class MachinePlungerControlState extends State<MachinePlungerControl> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final height = widget.compact ? 114.0 : 146.0;
     return Semantics(
       button: true,
       enabled: widget.enabled,
-      label: widget.enabled ? '向下拉动弹簧拉杆发射' : '拉杆已禁用',
-      hint: widget.enabled ? '点击快速发射，或向下拖动蓄力' : null,
+      label: widget.enabled
+          ? l10n.gameDanzhuPlungerSemantics
+          : l10n.gameDanzhuPlungerDisabled,
+      hint: widget.enabled ? l10n.gameDanzhuPlungerHint : null,
       child: GestureDetector(
         key: MachinePlungerControl.gestureKey,
         behavior: HitTestBehavior.opaque,
@@ -891,13 +905,14 @@ class MachinePlungerControlState extends State<MachinePlungerControl> {
               strength: _strength,
               enabled: widget.enabled,
               reducedMotion: widget.reducedMotion,
+              pullLabel: l10n.gameDanzhuLeverPullMe,
             ),
             child: widget.enabled
                 ? null
                 : Align(
                     alignment: const Alignment(0, -0.5),
                     child: Text(
-                      '锁定',
+                      l10n.gameDanzhuLeverLocked,
                       style: FunText.caption(
                         color: Colors.white,
                         size: 11,
@@ -916,11 +931,13 @@ class _MachinePlungerPainter extends CustomPainter {
     required this.strength,
     required this.enabled,
     required this.reducedMotion,
+    required this.pullLabel,
   });
 
   final double strength;
   final bool enabled;
   final bool reducedMotion;
+  final String pullLabel;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -999,7 +1016,7 @@ class _MachinePlungerPainter extends CustomPainter {
     if (enabled) {
       final label = TextPainter(
         text: TextSpan(
-          text: '拉我',
+          text: pullLabel,
           style: FunText.caption(color: Colors.white, size: 11),
         ),
         textDirection: TextDirection.ltr,
@@ -1061,7 +1078,8 @@ class _MachinePlungerPainter extends CustomPainter {
   bool shouldRepaint(covariant _MachinePlungerPainter oldDelegate) =>
       oldDelegate.strength != strength ||
       oldDelegate.enabled != enabled ||
-      oldDelegate.reducedMotion != reducedMotion;
+      oldDelegate.reducedMotion != reducedMotion ||
+      oldDelegate.pullLabel != pullLabel;
 }
 
 /// Candy-styled output row: 出珠口 bead tray on the left + 出卡口 card slot.
@@ -1082,6 +1100,7 @@ class MachineOutputTray extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final safeBeads = math.max(0, beads);
     final safeCards = math.max(0, cards);
     final height = compact ? 62.0 : 74.0;
@@ -1098,7 +1117,7 @@ class MachineOutputTray extends StatelessWidget {
           Transform.scale(scale: scale, child: child),
       child: Semantics(
         container: true,
-        label: '奖励托盘，奖励珠 $safeBeads，积分卡 $safeCards',
+        label: l10n.gameDanzhuTraySemantics(safeBeads, safeCards),
         child: Row(
           children: [
             Expanded(
@@ -1128,13 +1147,14 @@ class MachineOutputTray extends StatelessWidget {
                     Positioned(
                       top: 4,
                       left: 10,
-                      child: Text('出 珠 口', style: labelStyle),
+                      child: Text(l10n.gameDanzhuTrayBeadsLabel,
+                          style: labelStyle),
                     ),
                     Positioned(
                       top: 3,
                       right: 10,
                       child: Text(
-                        '奖励珠 $safeBeads',
+                        l10n.gameDanzhuTrayBeadsCount(safeBeads),
                         style: FunText.caption(
                           color: Candy.sun.face,
                           size: compact ? 11.5 : 13,
@@ -1161,7 +1181,7 @@ class MachineOutputTray extends StatelessWidget {
                     top: 4,
                     left: 10,
                     child: Text(
-                      '出 卡 口',
+                      l10n.gameDanzhuTrayCardsLabel,
                       style: FunText.caption(
                         color: Palette.ink,
                         size: compact ? 10 : 11,
@@ -1207,7 +1227,7 @@ class MachineOutputTray extends StatelessWidget {
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
-                              '幸运奖卡',
+                              l10n.gameDanzhuCardFace,
                               style: FunText.caption(
                                 color: Palette.ink,
                                 size: compact ? 8.5 : 9.5,
@@ -1239,6 +1259,7 @@ class MachineRewardCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final endTop = -48.0 - index * 6.0;
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 28.0, end: endTop),
@@ -1260,7 +1281,7 @@ class MachineRewardCard extends StatelessWidget {
                 onTap: () => onTap(cardContext),
                 child: Semantics(
                   button: true,
-                  label: '积分卡已从出卡口送出，点击收集',
+                  label: l10n.gameDanzhuCardCollectSemantics,
                   child: _OutputCardFace(index: index),
                 ),
               ),
@@ -1407,7 +1428,7 @@ class PayoutMouth extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: '奖励出珠口',
+      label: AppLocalizations.of(context).gameDanzhuPayoutMouth,
       child: Container(
         width: compact ? 68 : 88,
         height: compact ? 10 : 12,

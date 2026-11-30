@@ -66,6 +66,7 @@ class _RecordExportDialogState extends State<_RecordExportDialog> {
 
   Future<void> _exportFile() async {
     if (_busy) return;
+    final l10n = AppLocalizations.of(context);
     setState(() {
       _busy = true;
       _statusMessage = null;
@@ -75,6 +76,7 @@ class _RecordExportDialogState extends State<_RecordExportDialog> {
     final res = await RecordFileTransfer.exportJsonFile(
       fileName: fileName,
       content: json,
+      l10n: l10n,
     );
     if (!mounted) return;
     setState(() {
@@ -82,14 +84,14 @@ class _RecordExportDialogState extends State<_RecordExportDialog> {
       switch (res.status) {
         case FileTransferStatus.success:
           Fx.play(Sfx.star, buzz: Buzz.light);
-          _statusMessage = res.message ?? '已保存 $fileName';
+          _statusMessage = res.message ?? l10n.recordsExportSavedFile(fileName);
           _statusIsError = false;
         case FileTransferStatus.cancelled:
-          _statusMessage = '已取消保存';
+          _statusMessage = l10n.recordsExportCancelled;
           _statusIsError = false;
         case FileTransferStatus.unsupported:
         case FileTransferStatus.error:
-          _statusMessage = res.message ?? '保存文件失败，可直接点击“复制 JSON”';
+          _statusMessage = res.message ?? l10n.recordsExportFailed;
           _statusIsError = true;
       }
     });
@@ -100,13 +102,14 @@ class _RecordExportDialogState extends State<_RecordExportDialog> {
     Fx.play(Sfx.pop, buzz: Buzz.light);
     if (!mounted) return;
     setState(() {
-      _statusMessage = '已复制 JSON 到剪贴板';
+      _statusMessage = AppLocalizations.of(context).recordsExportCopied;
       _statusIsError = false;
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final json = _jsonText;
     final pkg = _tryDecode(json);
     final maxH = MediaQuery.sizeOf(context).height * 0.85;
@@ -128,7 +131,8 @@ class _RecordExportDialogState extends State<_RecordExportDialog> {
                         color: Candy.orange.shade, size: 26),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text('导出 JSON 纪录', style: FunText.title(size: 20)),
+                      child: Text(l10n.recordsExportTitle,
+                          style: FunText.title(size: 20)),
                     ),
                     CandyIconButton(
                       icon: Icons.close_rounded,
@@ -143,8 +147,8 @@ class _RecordExportDialogState extends State<_RecordExportDialog> {
                     children: [
                       Expanded(
                         child: _ScopePill(
-                          label:
-                              '仅 ${widget.game!.copy(AppLocalizations.of(context)).name}',
+                          label: l10n.recordsExportScopeSingle(
+                              widget.game!.copy(l10n).name),
                           selected: _singleGame,
                           candy: Candy.sun,
                           onTap: () => setState(() {
@@ -156,7 +160,7 @@ class _RecordExportDialogState extends State<_RecordExportDialog> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: _ScopePill(
-                          label: '全部游戏',
+                          label: l10n.recordsExportScopeAll,
                           selected: !_singleGame,
                           candy: Candy.ocean,
                           onTap: () => setState(() {
@@ -174,17 +178,18 @@ class _RecordExportDialogState extends State<_RecordExportDialog> {
                   runSpacing: 6,
                   children: [
                     CandyChip(
-                      label: '${pkg?.gameCount ?? 0} 款游戏',
+                      label: l10n.recordsChipGames(pkg?.gameCount ?? 0),
                       candy: Candy.sun,
                       fontSize: 12,
                     ),
                     CandyChip(
-                      label: '${pkg?.totalBestCount ?? 0} 条最佳',
+                      label: l10n.recordsChipBest(pkg?.totalBestCount ?? 0),
                       candy: Candy.mint,
                       fontSize: 12,
                     ),
                     CandyChip(
-                      label: '${pkg?.totalHistoryCount ?? 0} 局历史',
+                      label:
+                          l10n.recordsChipHistory(pkg?.totalHistoryCount ?? 0),
                       candy: Candy.ocean,
                       fontSize: 12,
                     ),
@@ -224,7 +229,9 @@ class _RecordExportDialogState extends State<_RecordExportDialog> {
                   children: [
                     Expanded(
                       child: CandyButton(
-                        label: _busy ? '保存中…' : '保存文件',
+                        label: _busy
+                            ? l10n.recordsExportSaving
+                            : l10n.recordsExportSaveFile,
                         icon: Icons.save_alt_rounded,
                         candy: Candy.mint,
                         height: 48,
@@ -235,7 +242,7 @@ class _RecordExportDialogState extends State<_RecordExportDialog> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: CandyButton(
-                        label: '复制 JSON',
+                        label: l10n.recordsExportCopyJson,
                         icon: Icons.copy_rounded,
                         candy: Candy.sun,
                         height: 48,
@@ -303,6 +310,7 @@ class _RecordImportDialogState extends State<_RecordImportDialog> {
       });
       return;
     }
+    final l10n = AppLocalizations.of(context);
     try {
       final pkg = RecordExportPackage.decode(text);
       final currentId = widget.game?.id;
@@ -317,18 +325,19 @@ class _RecordImportDialogState extends State<_RecordImportDialog> {
     } on FormatException catch (e) {
       setState(() {
         _parsed = null;
-        _error = e.message;
+        _error = recordFormatErrorMessage(l10n, e);
       });
     }
   }
 
   Future<void> _pickFile() async {
     if (_busy) return;
+    final l10n = AppLocalizations.of(context);
     setState(() {
       _busy = true;
       _sourceHint = null;
     });
-    final res = await RecordFileTransfer.importJsonFile();
+    final res = await RecordFileTransfer.importJsonFile(l10n: l10n);
     if (!mounted) return;
     setState(() => _busy = false);
     switch (res.status) {
@@ -336,8 +345,9 @@ class _RecordImportDialogState extends State<_RecordImportDialog> {
         if (res.content != null) {
           _controller.text = res.content!;
           setState(() {
-            _sourceHint =
-                res.fileName != null ? '已读取文件：${res.fileName}' : '已读取 JSON 文件';
+            _sourceHint = res.fileName != null
+                ? l10n.recordsImportFileLoaded(res.fileName!)
+                : l10n.recordsImportFileLoadedNoName;
           });
         }
       case FileTransferStatus.cancelled:
@@ -345,22 +355,23 @@ class _RecordImportDialogState extends State<_RecordImportDialog> {
       case FileTransferStatus.unsupported:
       case FileTransferStatus.error:
         setState(() {
-          _error = res.message ?? '选择文件失败，可点击“粘贴剪贴板”导入';
+          _error = res.message ?? l10n.recordsImportPickFailed;
         });
     }
   }
 
   Future<void> _pasteClipboard() async {
+    final l10n = AppLocalizations.of(context);
     final data = await Clipboard.getData(Clipboard.kTextPlain);
     if (!mounted) return;
     final text = data?.text;
     if (text == null || text.trim().isEmpty) {
-      setState(() => _error = '剪贴板里没有文本内容');
+      setState(() => _error = l10n.recordsImportClipboardEmpty);
       return;
     }
     Fx.tap();
     _controller.text = text;
-    setState(() => _sourceHint = '已从剪贴板粘贴');
+    setState(() => _sourceHint = l10n.recordsImportPasted);
   }
 
   void _confirmImport() {
@@ -376,12 +387,14 @@ class _RecordImportDialogState extends State<_RecordImportDialog> {
       Fx.play(Sfx.star, buzz: Buzz.medium);
       Navigator.of(context).pop(res);
     } on FormatException catch (e) {
-      setState(() => _error = e.message);
+      setState(() => _error =
+          recordFormatErrorMessage(AppLocalizations.of(context), e));
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final pkg = _parsed;
     final currentId = widget.game?.id;
     final showCurrentToggle = pkg != null &&
@@ -407,7 +420,8 @@ class _RecordImportDialogState extends State<_RecordImportDialog> {
                       color: Candy.ocean.shade, size: 26),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text('导入 JSON 纪录', style: FunText.title(size: 20)),
+                    child: Text(l10n.recordsImportTitle,
+                        style: FunText.title(size: 20)),
                   ),
                   CandyIconButton(
                     icon: Icons.close_rounded,
@@ -427,7 +441,9 @@ class _RecordImportDialogState extends State<_RecordImportDialog> {
                         children: [
                           Expanded(
                             child: CandyButton(
-                              label: _busy ? '读取中…' : '选择文件',
+                              label: _busy
+                                  ? l10n.recordsImportReading
+                                  : l10n.recordsImportPickFile,
                               icon: Icons.folder_open_rounded,
                               candy: Candy.ocean,
                               foreground: Colors.white,
@@ -439,7 +455,7 @@ class _RecordImportDialogState extends State<_RecordImportDialog> {
                           const SizedBox(width: 10),
                           Expanded(
                             child: CandyButton(
-                              label: '粘贴剪贴板',
+                              label: l10n.recordsImportPaste,
                               icon: Icons.content_paste_rounded,
                               candy: Candy.sun,
                               height: 44,
@@ -464,7 +480,7 @@ class _RecordImportDialogState extends State<_RecordImportDialog> {
                           color: Palette.ink,
                         ),
                         decoration: InputDecoration(
-                          hintText: '选择 .json 文件，或在此粘贴导出的 JSON 内容…',
+                          hintText: l10n.recordsImportHint,
                           hintStyle: FunText.caption(size: 13),
                           filled: true,
                           fillColor: Colors.white,
@@ -503,8 +519,8 @@ class _RecordImportDialogState extends State<_RecordImportDialog> {
                           children: [
                             Expanded(
                               child: _ScopePill(
-                                label:
-                                    '仅导入 ${widget.game!.copy(AppLocalizations.of(context)).name}',
+                                label: l10n.recordsImportScopeSingle(
+                                    widget.game!.copy(l10n).name),
                                 selected: _onlyCurrentGame,
                                 candy: Candy.sun,
                                 onTap: () =>
@@ -514,7 +530,8 @@ class _RecordImportDialogState extends State<_RecordImportDialog> {
                             const SizedBox(width: 8),
                             Expanded(
                               child: _ScopePill(
-                                label: '导入全部 ${pkg.gameCount} 款',
+                                label:
+                                    l10n.recordsImportScopeAll(pkg.gameCount),
                                 selected: !_onlyCurrentGame,
                                 candy: Candy.ocean,
                                 onTap: () =>
@@ -525,13 +542,14 @@ class _RecordImportDialogState extends State<_RecordImportDialog> {
                         ),
                       ],
                       const SizedBox(height: 12),
-                      Text('导入方式', style: FunText.caption(size: 13)),
+                      Text(l10n.recordsImportModeTitle,
+                          style: FunText.caption(size: 13)),
                       const SizedBox(height: 6),
                       Row(
                         children: [
                           Expanded(
                             child: _ScopePill(
-                              label: '合并去重（推荐）',
+                              label: l10n.recordsImportModeMerge,
                               selected: _mode == RecordImportMode.merge,
                               candy: Candy.mint,
                               onTap: () => setState(
@@ -541,7 +559,7 @@ class _RecordImportDialogState extends State<_RecordImportDialog> {
                           const SizedBox(width: 8),
                           Expanded(
                             child: _ScopePill(
-                              label: '覆盖本地纪录',
+                              label: l10n.recordsImportModeReplace,
                               selected: _mode == RecordImportMode.replace,
                               candy: Candy.berry,
                               onTap: () => setState(
@@ -556,7 +574,7 @@ class _RecordImportDialogState extends State<_RecordImportDialog> {
               ),
               const SizedBox(height: 14),
               CandyButton(
-                label: '确认导入',
+                label: l10n.recordsImportConfirm,
                 icon: Icons.check_circle_rounded,
                 candy: Candy.mint,
                 height: 50,
@@ -579,18 +597,20 @@ class _ImportPreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final targetMap = onlyGameId != null && pkg.games.containsKey(onlyGameId)
         ? {onlyGameId!: pkg.games[onlyGameId]!}
         : pkg.games;
     final names = [
-      for (final id in targetMap.keys)
-        _gameName(AppLocalizations.of(context), id)
+      for (final id in targetMap.keys) _gameName(l10n, id)
     ];
     final rounds = targetMap.values.fold(0, (sum, g) => sum + g.history.length);
     final bests = targetMap.values.fold(0, (sum, g) => sum + g.best.length);
+    final separator = l10n.recordsNameSeparator;
     final nameSummary = names.length <= 4
-        ? names.join('、')
-        : '${names.take(4).join('、')} 等 ${names.length} 款游戏';
+        ? names.join(separator)
+        : l10n.recordsImportMoreGames(
+            names.take(4).join(separator), names.length);
 
     return Container(
       padding: const EdgeInsets.all(10),
@@ -608,14 +628,16 @@ class _ImportPreviewCard extends StatelessWidget {
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  '校验通过 · 共 ${targetMap.length} 款游戏，$rounds 局历史，$bests 条最佳',
+                  l10n.recordsImportValidated(
+                      targetMap.length, rounds, bests),
                   style: FunText.body(size: 13),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 4),
-          Text('包含：$nameSummary', style: FunText.caption(size: 12)),
+          Text(l10n.recordsImportIncluded(nameSummary),
+              style: FunText.caption(size: 12)),
         ],
       ),
     );

@@ -16,6 +16,7 @@ import '../../core/widgets/piece_layer.dart';
 import '../../core/widgets/sky_background.dart';
 import '../catalog.dart';
 import 'jungle_rules.dart';
+import '../../l10n/l10n.dart';
 
 const _animals = [
   Animal.mouse, // placeholder for index 0
@@ -35,6 +36,14 @@ class JungleController extends DuelController<JgState, JgMove> {
   final flash = FlashController();
   final ValueNotifier<int?> captureAt = ValueNotifier(null);
 
+  /// Set by the page so results and banners follow the current locale.
+  AppLocalizations? l10n;
+
+  /// Shows a banner only when a localized text is available.
+  void _flash(String? text, Candy candy) {
+    if (text != null && text.isNotEmpty) flash.show(text, candy: candy);
+  }
+
   @override
   JgState initialState() => JgState.initial();
 
@@ -46,13 +55,18 @@ class JungleController extends DuelController<JgState, JgMove> {
 
   @override
   DuelOutcome? judge(JgState state) {
+    final l = l10n;
     final winner = state.winner;
     if (winner != null) {
       final denTaken = state.board[Jg.den(1 - winner)] != 0;
-      return DuelOutcome.win(winner, denTaken ? '冲进了对方的兽穴' : '对方无路可走');
+      return DuelOutcome.win(
+          winner,
+          denTaken
+              ? (l?.gameJungleWinDen ?? '')
+              : (l?.gameJungleWinNoMoves ?? ''));
     }
     if (state.quiet >= JgState.quietLimit) {
-      return const DuelOutcome.draw('五十回合没有吃子');
+      return DuelOutcome.draw(l?.gameJungleDrawQuiet ?? '');
     }
     return null;
   }
@@ -65,6 +79,7 @@ class JungleController extends DuelController<JgState, JgMove> {
 
   @override
   void onMovePlayed(JgState before, JgMove move, JgState after) {
+    final l = l10n;
     final mover = before.board[move.from];
     final jumped = (move.from % 7 - move.to % 7).abs() > 1 ||
         (move.from ~/ 7 - move.to ~/ 7).abs() > 1;
@@ -73,12 +88,15 @@ class JungleController extends DuelController<JgState, JgMove> {
       captureAt.value = move.to;
       if (Jg.rank(mover) == Jg.mouse &&
           Jg.rank(after.lastCapture!) == Jg.elephant) {
-        flash.show('老鼠吃大象！', candy: Candy.sun);
+        _flash(l?.gameJungleMouseEatsElephant, Candy.sun);
       }
     } else if (jumped) {
       Fx.play(Sfx.fly, buzz: Buzz.light);
-      flash.show(Jg.rank(mover) == Jg.lion ? '狮子跳河！' : '老虎跳河！',
-          candy: Candy.ocean);
+      _flash(
+          Jg.rank(mover) == Jg.lion
+              ? l?.gameJungleLionJumpsRiver
+              : l?.gameJungleTigerJumpsRiver,
+          Candy.ocean);
     } else {
       Fx.play(Jg.isWater(move.to) ? Sfx.slide : Sfx.hop, buzz: Buzz.light);
     }
@@ -155,15 +173,24 @@ class _JunglePageState extends State<JunglePage> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _controller.l10n = AppLocalizations.of(context);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return DuelGameFrame<JgState, JgMove>(
       info: GameCatalog.jungle,
       controller: _controller,
       scenery: Scenery.meadow,
       particles: _particles,
-      sides: const [
-        DuelSide('红队', _JungleToken(Jg.lion | 0), candy: Candy.cherry),
-        DuelSide('蓝队', _JungleToken(Jg.lion | 16), candy: Candy.ocean),
+      sides: [
+        DuelSide(l10n.gameJungleSideRed, const _JungleToken(Jg.lion | 0),
+            candy: Candy.cherry),
+        DuelSide(l10n.gameJungleSideBlue, const _JungleToken(Jg.lion | 16),
+            candy: Candy.ocean),
       ],
       board: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520, maxHeight: 680),

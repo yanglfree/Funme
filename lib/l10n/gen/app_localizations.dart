@@ -1518,6 +1518,2364 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap \"Cash out\" below at any time to see your winnings and star rating; progress is saved automatically if you leave.'**
   String get gameDanzhuRule5;
+
+  /// Side name for the X player in Tic-Tac-Toe.
+  ///
+  /// In en, this message translates to:
+  /// **'Team Cross'**
+  String get gameTictactoeTeamCross;
+
+  /// Side name for the O player in Tic-Tac-Toe.
+  ///
+  /// In en, this message translates to:
+  /// **'Team Circle'**
+  String get gameTictactoeTeamCircle;
+
+  /// Winning reason in Tic-Tac-Toe.
+  ///
+  /// In en, this message translates to:
+  /// **'Three in a row'**
+  String get gameTictactoeLineReason;
+
+  /// Draw reason in Tic-Tac-Toe.
+  ///
+  /// In en, this message translates to:
+  /// **'The board is full'**
+  String get gameTictactoeBoardFullReason;
+
+  /// Name of the black side in Gomoku.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get gameGomokuBlack;
+
+  /// Name of the white side in Gomoku.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get gameGomokuWhite;
+
+  /// Winning reason in Gomoku.
+  ///
+  /// In en, this message translates to:
+  /// **'Five in a row'**
+  String get gameGomokuFiveInRowReason;
+
+  /// Draw reason in Gomoku.
+  ///
+  /// In en, this message translates to:
+  /// **'The board is full'**
+  String get gameGomokuBoardFullReason;
+
+  /// Setup group title for the board size in Gomoku.
+  ///
+  /// In en, this message translates to:
+  /// **'Board size'**
+  String get gameGomokuBoardSize;
+
+  /// Smallest Gomoku board size choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Small 9×9'**
+  String get gameGomokuSizeSmall;
+
+  /// Medium Gomoku board size choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium 13×13'**
+  String get gameGomokuSizeMedium;
+
+  /// Largest Gomoku board size choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Large 15×15'**
+  String get gameGomokuSizeLarge;
+
+  /// Name of the black side in Go.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get gameWeiqiBlack;
+
+  /// Name of the white side in Go.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get gameWeiqiWhite;
+
+  /// Final score line of a Go game; the totals are already formatted numbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Black {black} points · White {white} points'**
+  String gameWeiqiScore(String black, String white);
+
+  /// Setup group title for the board size in Go.
+  ///
+  /// In en, this message translates to:
+  /// **'Board size'**
+  String get gameWeiqiBoardSize;
+
+  /// Smallest Go board size choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Small 9×9'**
+  String get gameWeiqiSizeSmall;
+
+  /// Medium Go board size choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium 13×13'**
+  String get gameWeiqiSizeMedium;
+
+  /// Full size Go board choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard 19×19'**
+  String get gameWeiqiSizeStandard;
+
+  /// Setup group title and toggle label for the liberty counters in Go.
+  ///
+  /// In en, this message translates to:
+  /// **'Show liberties'**
+  String get gameWeiqiLibertiesTitle;
+
+  /// Setup choice that hides the liberty counters in Go.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get gameWeiqiLibertiesOff;
+
+  /// Setup choice that shows the liberty counters in Go.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get gameWeiqiLibertiesOn;
+
+  /// Short label of the liberty counter toggle above the Go board.
+  ///
+  /// In en, this message translates to:
+  /// **'Liberties'**
+  String get gameWeiqiLibertiesShort;
+
+  /// Tiny switch caption when the liberty display is on.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get gameWeiqiSwitchOn;
+
+  /// Tiny switch caption when the liberty display is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get gameWeiqiSwitchOff;
+
+  /// Button that passes the turn in Go.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get gameWeiqiPass;
+
+  /// Banner shown when the best hint in Go is to pass.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint: pass this turn'**
+  String get gameWeiqiHintPass;
+
+  /// Banner shown when two passes in a row end the Go game.
+  ///
+  /// In en, this message translates to:
+  /// **'Both sides passed. Counting time!'**
+  String get gameWeiqiBothPass;
+
+  /// Banner shown when the black side passes in Go.
+  ///
+  /// In en, this message translates to:
+  /// **'Black passes'**
+  String get gameWeiqiPassBlack;
+
+  /// Banner shown when the white side passes in Go.
+  ///
+  /// In en, this message translates to:
+  /// **'White passes'**
+  String get gameWeiqiPassWhite;
+
+  /// Banner shown after capturing several stones in Go.
+  ///
+  /// In en, this message translates to:
+  /// **'Captured {n} stones!'**
+  String gameWeiqiCaptureFlash(int n);
+
+  /// Capture counter next to each side in the Go status bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Captured {n}'**
+  String gameWeiqiCapturesLabel(int n);
+
+  /// Komi value shown in the Go status bar.
+  ///
+  /// In en, this message translates to:
+  /// **'White bonus {komi}'**
+  String gameWeiqiKomi(String komi);
+
+  /// Banner shown when the player tries an illegal ko recapture in Go.
+  ///
+  /// In en, this message translates to:
+  /// **'Ko! You cannot recapture right away.'**
+  String get gameWeiqiKoWarning;
+
+  /// Banner shown when the player tries a suicide move in Go.
+  ///
+  /// In en, this message translates to:
+  /// **'No liberties there. Try another spot!'**
+  String get gameWeiqiSuicideWarning;
+
+  /// Name of the red side in Chinese Chess.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get gameXiangqiRed;
+
+  /// Name of the black side in Chinese Chess.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get gameXiangqiBlack;
+
+  /// Winning reason in Chinese Chess.
+  ///
+  /// In en, this message translates to:
+  /// **'checkmate'**
+  String get gameXiangqiCheckmateReason;
+
+  /// Winning reason in Chinese Chess when the loser is stuck.
+  ///
+  /// In en, this message translates to:
+  /// **'no legal moves left'**
+  String get gameXiangqiStalemateReason;
+
+  /// Draw reason in Chinese Chess.
+  ///
+  /// In en, this message translates to:
+  /// **'the same position appeared three times'**
+  String get gameXiangqiRepetitionReason;
+
+  /// Draw reason in Chinese Chess when no piece was captured for a long time.
+  ///
+  /// In en, this message translates to:
+  /// **'no capture in 60 moves'**
+  String get gameXiangqiQuietReason;
+
+  /// Banner shown when a move puts the rival general in check.
+  ///
+  /// In en, this message translates to:
+  /// **'Check!'**
+  String get gameXiangqiCheck;
+
+  /// Black side name with its stone count in Reversi.
+  ///
+  /// In en, this message translates to:
+  /// **'Black {n}'**
+  String gameReversiBlackScore(int n);
+
+  /// White side name with its stone count in Reversi.
+  ///
+  /// In en, this message translates to:
+  /// **'White {n}'**
+  String gameReversiWhiteScore(int n);
+
+  /// Final score line of a Reversi game, winner count first.
+  ///
+  /// In en, this message translates to:
+  /// **'{black} to {white}'**
+  String gameReversiScore(String black, String white);
+
+  /// Banner shown when the white side has to skip a turn in Reversi.
+  ///
+  /// In en, this message translates to:
+  /// **'White has no move. Skipped!'**
+  String get gameReversiSkipWhite;
+
+  /// Banner shown when the black side has to skip a turn in Reversi.
+  ///
+  /// In en, this message translates to:
+  /// **'Black has no move. Skipped!'**
+  String get gameReversiSkipBlack;
+
+  /// Name of the red side in Connect Four.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get gameConnect4Red;
+
+  /// Name of the yellow side in Connect Four.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get gameConnect4Yellow;
+
+  /// Winning reason in Connect Four.
+  ///
+  /// In en, this message translates to:
+  /// **'Four in a row'**
+  String get gameConnect4LineReason;
+
+  /// Draw reason in Connect Four.
+  ///
+  /// In en, this message translates to:
+  /// **'The board is full'**
+  String get gameConnect4BoardFullReason;
+
+  /// Side name of the red team in Jungle Chess.
+  ///
+  /// In en, this message translates to:
+  /// **'Red team'**
+  String get gameJungleSideRed;
+
+  /// Side name of the blue team in Jungle Chess.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue team'**
+  String get gameJungleSideBlue;
+
+  /// Result reason in Jungle Chess when a den is captured.
+  ///
+  /// In en, this message translates to:
+  /// **'Charged into the enemy den'**
+  String get gameJungleWinDen;
+
+  /// Result reason in Jungle Chess when the opponent is stuck.
+  ///
+  /// In en, this message translates to:
+  /// **'The opponent has no moves left'**
+  String get gameJungleWinNoMoves;
+
+  /// Result reason in Jungle Chess when the round ends in a draw.
+  ///
+  /// In en, this message translates to:
+  /// **'Fifty rounds with no captures'**
+  String get gameJungleDrawQuiet;
+
+  /// Flash banner in Jungle Chess when the mouse captures the elephant.
+  ///
+  /// In en, this message translates to:
+  /// **'Mouse eats elephant!'**
+  String get gameJungleMouseEatsElephant;
+
+  /// Flash banner in Jungle Chess when the lion jumps across the river.
+  ///
+  /// In en, this message translates to:
+  /// **'Lion jumps the river!'**
+  String get gameJungleLionJumpsRiver;
+
+  /// Flash banner in Jungle Chess when the tiger jumps across the river.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiger jumps the river!'**
+  String get gameJungleTigerJumpsRiver;
+
+  /// Side name of the red side in Army Chess.
+  ///
+  /// In en, this message translates to:
+  /// **'Red side'**
+  String get gameJunqiSideRed;
+
+  /// Side name of the blue side in Army Chess.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue side'**
+  String get gameJunqiSideBlue;
+
+  /// Side name before the first piece is flipped in Army Chess.
+  ///
+  /// In en, this message translates to:
+  /// **'First to move'**
+  String get gameJunqiFirstMover;
+
+  /// Side name of the second player before colors are known in Army Chess.
+  ///
+  /// In en, this message translates to:
+  /// **'Second to move'**
+  String get gameJunqiSecondMover;
+
+  /// Result reason in Army Chess when a flag is captured.
+  ///
+  /// In en, this message translates to:
+  /// **'Carried off the enemy flag'**
+  String get gameJunqiWinFlag;
+
+  /// Result reason in Army Chess when the opponent is stuck.
+  ///
+  /// In en, this message translates to:
+  /// **'The opponent has no moves left'**
+  String get gameJunqiWinNoMoves;
+
+  /// Result reason in Army Chess when the round ends in a draw.
+  ///
+  /// In en, this message translates to:
+  /// **'Forty rounds with no captures'**
+  String get gameJunqiDrawQuiet;
+
+  /// Flash banner in Army Chess when equal ranks both disappear.
+  ///
+  /// In en, this message translates to:
+  /// **'Both pieces are gone!'**
+  String get gameJunqiFlashTrade;
+
+  /// Flash banner in Army Chess when a bomb explodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Boom!'**
+  String get gameJunqiFlashBomb;
+
+  /// Flash banner in Army Chess when a piece steps on a mine.
+  ///
+  /// In en, this message translates to:
+  /// **'Stepped on a mine!'**
+  String get gameJunqiFlashMine;
+
+  /// Flash banner in Army Chess when an engineer clears a mine.
+  ///
+  /// In en, this message translates to:
+  /// **'Engineer clears the mine!'**
+  String get gameJunqiFlashDig;
+
+  /// Flash banner in Army Chess when a flag is captured.
+  ///
+  /// In en, this message translates to:
+  /// **'Flag captured!'**
+  String get gameJunqiFlashFlag;
+
+  /// Seat name of the red camp in Chinese Checkers.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get gameCheckersCampRed;
+
+  /// Seat name of the yellow camp in Chinese Checkers.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get gameCheckersCampYellow;
+
+  /// Seat name of the green camp in Chinese Checkers.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get gameCheckersCampGreen;
+
+  /// Seat name of the blue camp in Chinese Checkers.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get gameCheckersCampBlue;
+
+  /// Seat name of the purple camp in Chinese Checkers.
+  ///
+  /// In en, this message translates to:
+  /// **'Purple'**
+  String get gameCheckersCampPurple;
+
+  /// Seat name of the orange camp in Chinese Checkers.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get gameCheckersCampOrange;
+
+  /// Result reason in Chinese Checkers when a seat fills its camp.
+  ///
+  /// In en, this message translates to:
+  /// **'Every marble hopped into the opposite camp'**
+  String get gameCheckersWinAllHome;
+
+  /// Result reason in Chinese Checkers when time runs out.
+  ///
+  /// In en, this message translates to:
+  /// **'Travelled the furthest'**
+  String get gameCheckersWinFarthest;
+
+  /// Seat name of the red airport in Ludo.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get gameLudoColorRed;
+
+  /// Seat name of the yellow airport in Ludo.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get gameLudoColorYellow;
+
+  /// Seat name of the blue airport in Ludo.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get gameLudoColorBlue;
+
+  /// Seat name of the green airport in Ludo.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get gameLudoColorGreen;
+
+  /// Flash banner when a saved Ludo round is restored.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up your last game'**
+  String get gameLudoProgressRestored;
+
+  /// Result reason in Ludo when every plane is home.
+  ///
+  /// In en, this message translates to:
+  /// **'All planes made it home safely'**
+  String get gameLudoWinAllHome;
+
+  /// Flash banner in Ludo for the three-6s penalty.
+  ///
+  /// In en, this message translates to:
+  /// **'Three 6s in a row! Back to the hangar'**
+  String get gameLudoTripleSix;
+
+  /// Flash banner in Ludo when the roll cannot move any plane.
+  ///
+  /// In en, this message translates to:
+  /// **'No plane can move'**
+  String get gameLudoNoMoves;
+
+  /// Flash banner in Ludo when a plane leaves the hangar.
+  ///
+  /// In en, this message translates to:
+  /// **'Takeoff!'**
+  String get gameLudoTakeoff;
+
+  /// Flash banner in Ludo when a plane jumps forward on its own color.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump!'**
+  String get gameLudoJump;
+
+  /// Flash banner in Ludo when a plane flies along the dotted line.
+  ///
+  /// In en, this message translates to:
+  /// **'Flying over!'**
+  String get gameLudoFly;
+
+  /// Flash banner in Ludo when a plane reaches the center.
+  ///
+  /// In en, this message translates to:
+  /// **'Home!'**
+  String get gameLudoHome;
+
+  /// Flash banner in Ludo when a flight path knocks planes back.
+  ///
+  /// In en, this message translates to:
+  /// **'Air strike! Send them home!'**
+  String get gameLudoBomb;
+
+  /// Flash banner in Ludo when a plane is knocked back to its airport.
+  ///
+  /// In en, this message translates to:
+  /// **'Crash!'**
+  String get gameLudoCrash;
+
+  /// Setup group title in Ludo.
+  ///
+  /// In en, this message translates to:
+  /// **'Planes per player'**
+  String get gameLudoPlanesTitle;
+
+  /// Setup choice for a short Ludo round.
+  ///
+  /// In en, this message translates to:
+  /// **'2 planes (quick)'**
+  String get gameLudoPlanesTwo;
+
+  /// Setup choice for a standard Ludo round.
+  ///
+  /// In en, this message translates to:
+  /// **'4 planes (standard)'**
+  String get gameLudoPlanesFour;
+
+  /// Dice prompt while the computer rolls in Ludo.
+  ///
+  /// In en, this message translates to:
+  /// **'{color} computer is rolling…'**
+  String gameLudoComputerRolling(String color);
+
+  /// Dice prompt while the computer picks a plane in Ludo.
+  ///
+  /// In en, this message translates to:
+  /// **'{color} computer is thinking…'**
+  String gameLudoComputerThinking(String color);
+
+  /// Dice prompt when it is the player's turn to roll in Ludo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the dice!'**
+  String get gameLudoTapDice;
+
+  /// Dice prompt when no plane can move in Ludo.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll a 1, 3, 5 or 6 to take off'**
+  String get gameLudoNeedTakeoffRoll;
+
+  /// Dice prompt when the player must pick a plane in Ludo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a glowing plane'**
+  String get gameLudoTapPlane;
+
+  /// Setup sheet group title for the snake speed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get gameSnakeSpeedTitle;
+
+  /// Setup choice for the slowest snake speed.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow crawl'**
+  String get gameSnakeSpeedSlow;
+
+  /// Setup choice for the normal snake speed.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get gameSnakeSpeedNormal;
+
+  /// Setup choice for the fastest snake speed.
+  ///
+  /// In en, this message translates to:
+  /// **'Super fast ⚡'**
+  String get gameSnakeSpeedFast;
+
+  /// Setup sheet group title for wall behavior.
+  ///
+  /// In en, this message translates to:
+  /// **'Walls'**
+  String get gameSnakeWallTitle;
+
+  /// Setup choice: solid walls.
+  ///
+  /// In en, this message translates to:
+  /// **'Hitting a wall ends the round'**
+  String get gameSnakeWallSolid;
+
+  /// Setup choice: wrap-around walls.
+  ///
+  /// In en, this message translates to:
+  /// **'Walls wrap around'**
+  String get gameSnakeWallWrap;
+
+  /// Setup sheet group title for the control scheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Controls'**
+  String get gameSnakeControlsTitle;
+
+  /// Setup choice: arrow pad plus swipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrow pad and swipe'**
+  String get gameSnakeControlsBoth;
+
+  /// Setup choice: swipe only.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe only'**
+  String get gameSnakeControlsSwipe;
+
+  /// Speed label in the snake round record.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow'**
+  String get gameSnakeSpeedLabelSlow;
+
+  /// Speed label in the snake round record.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast'**
+  String get gameSnakeSpeedLabelFast;
+
+  /// Speed label in the snake round record.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get gameSnakeSpeedLabelStandard;
+
+  /// Snake round mode with solid walls and a speed.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic · {speed}'**
+  String gameSnakeModeClassic(String speed);
+
+  /// Snake round mode with wrap-around walls and a speed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrap · {speed}'**
+  String gameSnakeModeWrap(String speed);
+
+  /// Snake round summary shown in the records.
+  ///
+  /// In en, this message translates to:
+  /// **'Fruit {fruit} · Length {length}'**
+  String gameSnakeSummary(int fruit, int length);
+
+  /// Result title when the snake round earns stars.
+  ///
+  /// In en, this message translates to:
+  /// **'So awesome!'**
+  String get gameSnakeWinTitle;
+
+  /// Result title when the snake crashes.
+  ///
+  /// In en, this message translates to:
+  /// **'Crash!'**
+  String get gameSnakeCrashTitle;
+
+  /// Result message after a good snake round.
+  ///
+  /// In en, this message translates to:
+  /// **'The snake is nice and full'**
+  String get gameSnakeWinMessage;
+
+  /// Result message after the snake crashes.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again and eat more fruit'**
+  String get gameSnakeLoseMessage;
+
+  /// Paused overlay in Snake.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused · Tap to continue'**
+  String get gameSnakePaused;
+
+  /// Countdown text when a snake round starts.
+  ///
+  /// In en, this message translates to:
+  /// **'Go!'**
+  String get gameSnakeGo;
+
+  /// Setup sheet group title for the board size.
+  ///
+  /// In en, this message translates to:
+  /// **'Board'**
+  String get gameMerge2048BoardTitle;
+
+  /// Setup choice for the classic 4×4 board.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic 4×4'**
+  String get gameMerge2048SizeClassic;
+
+  /// Setup choice for the easier 5×5 board.
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxed 5×5'**
+  String get gameMerge2048SizeRelaxed;
+
+  /// Merge2048 round summary shown in the records.
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest tile {tile}'**
+  String gameMerge2048Summary(int tile);
+
+  /// Result title when the player reaches 2048.
+  ///
+  /// In en, this message translates to:
+  /// **'You made 2048!'**
+  String get gameMerge2048WinTitle;
+
+  /// Result title when the board fills up but stars were earned.
+  ///
+  /// In en, this message translates to:
+  /// **'So awesome!'**
+  String get gameMerge2048GreatTitle;
+
+  /// Result title when no moves remain.
+  ///
+  /// In en, this message translates to:
+  /// **'No space left'**
+  String get gameMerge2048NoSpaceTitle;
+
+  /// Result message after reaching 2048.
+  ///
+  /// In en, this message translates to:
+  /// **'You merged 2048. Amazing!'**
+  String get gameMerge2048WinMessage;
+
+  /// Result message after the board fills up.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again and merge even bigger numbers'**
+  String get gameMerge2048LoseMessage;
+
+  /// Result button that continues the same 2048 round.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get gameMerge2048KeepGoing;
+
+  /// Footer hint under the 2048 board.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe the board and matching numbers merge together'**
+  String get gameMerge2048Footer;
+
+  /// Sudoku setup choice and level label.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get gameSudokuLevelEasy;
+
+  /// Sudoku setup choice and level label.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get gameSudokuLevelNormal;
+
+  /// Sudoku setup choice and level label.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge'**
+  String get gameSudokuLevelHard;
+
+  /// Sudoku round summary when no hints were used.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleared with no hints'**
+  String get gameSudokuSummaryNoHints;
+
+  /// Sudoku round summary with the hint count.
+  ///
+  /// In en, this message translates to:
+  /// **'Used {hints} hints'**
+  String gameSudokuSummaryHints(int hints);
+
+  /// Result title after finishing a sudoku.
+  ///
+  /// In en, this message translates to:
+  /// **'Solved!'**
+  String get gameSudokuWinTitle;
+
+  /// Result message when the sudoku was solved without hints.
+  ///
+  /// In en, this message translates to:
+  /// **'You did not use any hints. Amazing!'**
+  String get gameSudokuWinMessageNoHints;
+
+  /// Result message when the sudoku was solved with hints.
+  ///
+  /// In en, this message translates to:
+  /// **'You used {hints} hints. Try without hints next time'**
+  String gameSudokuWinMessageHints(int hints);
+
+  /// Setup sheet group title for the Coin Pusher mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Play mode'**
+  String get gamePusherSetupModeTitle;
+
+  /// Setup choice for the untimed Coin Pusher mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Arcade · no time limit'**
+  String get gamePusherModeEndlessChoice;
+
+  /// Setup choice for the timed Coin Pusher mode.
+  ///
+  /// In en, this message translates to:
+  /// **'90-second challenge'**
+  String get gamePusherModeTimedChoice;
+
+  /// Setup sheet group title for the starting coin count.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting coins'**
+  String get gamePusherSetupCoinsTitle;
+
+  /// Setup choice for 20 starting coins.
+  ///
+  /// In en, this message translates to:
+  /// **'20 coins'**
+  String get gamePusherCoins20;
+
+  /// Setup choice for 30 starting coins.
+  ///
+  /// In en, this message translates to:
+  /// **'30 coins'**
+  String get gamePusherCoins30;
+
+  /// Setup choice for 40 starting coins.
+  ///
+  /// In en, this message translates to:
+  /// **'40 coins'**
+  String get gamePusherCoins40;
+
+  /// Setup sheet group title for the pusher plate speed.
+  ///
+  /// In en, this message translates to:
+  /// **'Pusher speed'**
+  String get gamePusherSetupSpeedTitle;
+
+  /// Setup choice for a slow pusher.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow push 🐢'**
+  String get gamePusherSpeedSlow;
+
+  /// Setup choice for a normal pusher speed.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get gamePusherSpeedNormal;
+
+  /// Setup choice for a fast pusher.
+  ///
+  /// In en, this message translates to:
+  /// **'Super fast ⚡'**
+  String get gamePusherSpeedFast;
+
+  /// Mode name recorded for a timed Coin Pusher round.
+  ///
+  /// In en, this message translates to:
+  /// **'90-second challenge'**
+  String get gamePusherModeTimed;
+
+  /// Mode name recorded for an untimed Coin Pusher round.
+  ///
+  /// In en, this message translates to:
+  /// **'Arcade mode'**
+  String get gamePusherModeArcade;
+
+  /// Round summary shown in the game records.
+  ///
+  /// In en, this message translates to:
+  /// **'Gems {gems} · Recycled {lost}'**
+  String gamePusherSummary(int gems, int lost);
+
+  /// Result title when the timed challenge ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge complete'**
+  String get gamePusherResultTimeUp;
+
+  /// Result title when the player runs out of coins.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of coins!'**
+  String get gamePusherResultOutOfCoins;
+
+  /// Result title for the coins collected this round.
+  ///
+  /// In en, this message translates to:
+  /// **'This round'**
+  String get gamePusherResultGain;
+
+  /// Result message summarizing the coins won.
+  ///
+  /// In en, this message translates to:
+  /// **'You collected {score} coins. Find a good spot and play again!'**
+  String gamePusherResultMessage(int score);
+
+  /// Result stat label for the coins won.
+  ///
+  /// In en, this message translates to:
+  /// **'Won'**
+  String get gamePusherLabelWon;
+
+  /// Result stat label for gem coins.
+  ///
+  /// In en, this message translates to:
+  /// **'Gems'**
+  String get gamePusherLabelGems;
+
+  /// Result stat label for coins lost to the side slots.
+  ///
+  /// In en, this message translates to:
+  /// **'Recycled'**
+  String get gamePusherLabelRecycled;
+
+  /// HUD chip showing the coins left to drop.
+  ///
+  /// In en, this message translates to:
+  /// **'In hand {n}'**
+  String gamePusherChipHeld(int n);
+
+  /// HUD chip showing the coins won.
+  ///
+  /// In en, this message translates to:
+  /// **'Won {n}'**
+  String gamePusherChipWon(int n);
+
+  /// HUD chip shown while the game is paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get gamePusherChipPaused;
+
+  /// HUD chip shown while coins are still falling.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for coins…'**
+  String get gamePusherChipSettling;
+
+  /// HUD chip showing the seconds left in the challenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Time {n}'**
+  String gamePusherChipTime(int n);
+
+  /// HUD chip showing the best score.
+  ///
+  /// In en, this message translates to:
+  /// **'Best {n}'**
+  String gamePusherChipBest(int n);
+
+  /// Footer hint shown while the game is paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap play to keep going'**
+  String get gamePusherHintPaused;
+
+  /// Footer hint shown while the pusher plate returns.
+  ///
+  /// In en, this message translates to:
+  /// **'The pusher is resetting. Settling in a moment.'**
+  String get gamePusherHintSettling;
+
+  /// Footer hint explaining how to drop a coin.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to aim · Release to drop · Side slots do not pay back'**
+  String get gamePusherHintAim;
+
+  /// Main action button in Coin Pusher.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop!'**
+  String get gamePusherButtonDrop;
+
+  /// Disabled drop button label while coins are falling.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get gamePusherButtonWaiting;
+
+  /// Button that collects the coins and settles the round.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect'**
+  String get gamePusherButtonCollect;
+
+  /// Label painted on the front payout tray of the cabinet.
+  ///
+  /// In en, this message translates to:
+  /// **'Front tray pays out'**
+  String get gamePusherTrayLabel;
+
+  /// Mode name recorded after playing several rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} rounds'**
+  String gameDanzhuModeRounds(int n);
+
+  /// Round summary shown in the game records.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards {cards} · Beads left {remaining}'**
+  String gameDanzhuSummary(int cards, int remaining);
+
+  /// Result title when the player runs out of beads.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of beads!'**
+  String get gameDanzhuResultOutOfBeads;
+
+  /// Result title for the beads won this session.
+  ///
+  /// In en, this message translates to:
+  /// **'This round'**
+  String get gameDanzhuResultGain;
+
+  /// Result message summarizing beads and cards won.
+  ///
+  /// In en, this message translates to:
+  /// **'You won {score} beads and collected {cards} score cards!'**
+  String gameDanzhuResultMessage(int score, int cards);
+
+  /// Result stat label for the beads won.
+  ///
+  /// In en, this message translates to:
+  /// **'Won'**
+  String get gameDanzhuLabelWon;
+
+  /// Result stat label for collected score cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Score cards'**
+  String get gameDanzhuLabelCards;
+
+  /// Result stat label for the beads still in hand.
+  ///
+  /// In en, this message translates to:
+  /// **'Beads left'**
+  String get gameDanzhuLabelRemaining;
+
+  /// Phase badge shown when the bead inventory is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No beads left'**
+  String get gameDanzhuBadgeEmpty;
+
+  /// Phase badge shown while inserting beads.
+  ///
+  /// In en, this message translates to:
+  /// **'Insert beads'**
+  String get gameDanzhuBadgeInsert;
+
+  /// Phase badge shown after a weak lever pull.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull harder'**
+  String get gameDanzhuBadgeWeakPull;
+
+  /// Phase badge shown once the lucky multiplier is drawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiplier locked'**
+  String get gameDanzhuBadgeLocked;
+
+  /// Phase badge shown while the ball is moving.
+  ///
+  /// In en, this message translates to:
+  /// **'Rolling'**
+  String get gameDanzhuBadgeRunning;
+
+  /// Phase badge shown while the ball returns to the launcher.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning'**
+  String get gameDanzhuBadgeReturning;
+
+  /// Phase label and badge shown while prizes settle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settling'**
+  String get gameDanzhuLabelSettling;
+
+  /// Phase badge shown after a completed round.
+  ///
+  /// In en, this message translates to:
+  /// **'Round done'**
+  String get gameDanzhuBadgeDone;
+
+  /// Ticker message when fewer than the minimum beads remain.
+  ///
+  /// In en, this message translates to:
+  /// **'You need at least {n} beads. Tap Cash out or start over!'**
+  String gameDanzhuStatusEmpty(int n);
+
+  /// Ticker message prompting the player to insert beads.
+  ///
+  /// In en, this message translates to:
+  /// **'Insert at least {n} beads, then tap Start to draw your lucky multiplier!'**
+  String gameDanzhuStatusInsert(int n);
+
+  /// Ticker message after a weak lever pull.
+  ///
+  /// In en, this message translates to:
+  /// **'That was a little weak. Pull down a bit more!'**
+  String get gameDanzhuStatusWeakPull;
+
+  /// Ticker message once the multiplier is drawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucky multiplier locked. Pull the lever down to launch!'**
+  String get gameDanzhuStatusLocked;
+
+  /// Ticker message while the ball launches.
+  ///
+  /// In en, this message translates to:
+  /// **'Here it goes!'**
+  String get gameDanzhuStatusLaunching;
+
+  /// Ticker message while the ball returns.
+  ///
+  /// In en, this message translates to:
+  /// **'The ball is rolling back to the launcher…'**
+  String get gameDanzhuStatusReturning;
+
+  /// Ticker message after a winning drop.
+  ///
+  /// In en, this message translates to:
+  /// **'Great job! You won {n} beads!'**
+  String gameDanzhuStatusWin(int n);
+
+  /// Ticker message after a losing drop.
+  ///
+  /// In en, this message translates to:
+  /// **'So close! You will get it next time!'**
+  String get gameDanzhuStatusLose;
+
+  /// Ticker message after a completed round.
+  ///
+  /// In en, this message translates to:
+  /// **'Round complete. Tap Play again to keep going!'**
+  String get gameDanzhuStatusComplete;
+
+  /// Ticker message when the beads run out.
+  ///
+  /// In en, this message translates to:
+  /// **'No beads left. Tap Cash out to see your score!'**
+  String get gameDanzhuStatusCompleteEmpty;
+
+  /// Footer chip showing the beads won.
+  ///
+  /// In en, this message translates to:
+  /// **'Won {n}'**
+  String gameDanzhuChipWon(int n);
+
+  /// Footer chip showing the best score.
+  ///
+  /// In en, this message translates to:
+  /// **'Best {n}'**
+  String gameDanzhuChipBest(int n);
+
+  /// Button that settles the session and shows the result.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash out'**
+  String get gameDanzhuButtonCashOut;
+
+  /// Accessibility label for the physics playfield.
+  ///
+  /// In en, this message translates to:
+  /// **'Playfield'**
+  String get gameDanzhuPanelField;
+
+  /// Title of the bead insertion panel.
+  ///
+  /// In en, this message translates to:
+  /// **'BEAD IN'**
+  String get gameDanzhuPanelInsert;
+
+  /// Title of the lever panel.
+  ///
+  /// In en, this message translates to:
+  /// **'LEVER'**
+  String get gameDanzhuPanelLever;
+
+  /// Button that draws the lucky multiplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get gameDanzhuButtonStart;
+
+  /// Flash text painted over a winning gate.
+  ///
+  /// In en, this message translates to:
+  /// **'WIN!'**
+  String get gameDanzhuWinFlash;
+
+  /// Header pill showing the collected score cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards {n}'**
+  String gameDanzhuCardsPill(int n);
+
+  /// Accessibility label before the multiplier is drawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiplier not set'**
+  String get gameDanzhuMultiplierUndecided;
+
+  /// Accessibility label for a multiplier value.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}x'**
+  String gameDanzhuMultiplierValue(int n);
+
+  /// Accessibility label for a prize gate.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}x gate'**
+  String gameDanzhuGateLabel(int n);
+
+  /// Accessibility label for a lit prize gate.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}x gate, lit'**
+  String gameDanzhuGateLit(int n);
+
+  /// Accessibility label for the gate of the current multiplier.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}x gate, current multiplier'**
+  String gameDanzhuGateSelected(int n);
+
+  /// Unit shown after the inserted bead count.
+  ///
+  /// In en, this message translates to:
+  /// **'beads'**
+  String get gameDanzhuBeadUnit;
+
+  /// Button that refunds the inserted beads before starting.
+  ///
+  /// In en, this message translates to:
+  /// **'Take back'**
+  String get gameDanzhuButtonRefund;
+
+  /// Accessibility label for the enabled plunger.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull the spring lever down to launch'**
+  String get gameDanzhuPlungerSemantics;
+
+  /// Accessibility label for the disabled plunger.
+  ///
+  /// In en, this message translates to:
+  /// **'Lever is locked'**
+  String get gameDanzhuPlungerDisabled;
+
+  /// Accessibility hint for the plunger.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to launch quickly, or drag down to build power'**
+  String get gameDanzhuPlungerHint;
+
+  /// Overlay text on the locked plunger.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get gameDanzhuLeverLocked;
+
+  /// Text painted on the plunger knob.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull'**
+  String get gameDanzhuLeverPullMe;
+
+  /// Accessibility label for the prize tray.
+  ///
+  /// In en, this message translates to:
+  /// **'Prize tray, {beads} prize beads, {cards} score cards'**
+  String gameDanzhuTraySemantics(int beads, int cards);
+
+  /// Label of the bead output tray.
+  ///
+  /// In en, this message translates to:
+  /// **'BEAD OUT'**
+  String get gameDanzhuTrayBeadsLabel;
+
+  /// Counter shown on the bead output tray.
+  ///
+  /// In en, this message translates to:
+  /// **'Prize beads {n}'**
+  String gameDanzhuTrayBeadsCount(int n);
+
+  /// Label of the card output slot.
+  ///
+  /// In en, this message translates to:
+  /// **'CARD OUT'**
+  String get gameDanzhuTrayCardsLabel;
+
+  /// Text printed on a lucky score card.
+  ///
+  /// In en, this message translates to:
+  /// **'LUCKY CARD'**
+  String get gameDanzhuCardFace;
+
+  /// Accessibility label for a collectable score card.
+  ///
+  /// In en, this message translates to:
+  /// **'A score card came out. Tap to collect'**
+  String get gameDanzhuCardCollectSemantics;
+
+  /// Accessibility label for the prize bead outlet.
+  ///
+  /// In en, this message translates to:
+  /// **'Prize bead outlet'**
+  String get gameDanzhuPayoutMouth;
+
+  /// Ticker phase label while inserting beads.
+  ///
+  /// In en, this message translates to:
+  /// **'Insert beads'**
+  String get gameDanzhuPhaseInserting;
+
+  /// Ticker phase label once the lever is armed.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull the lever'**
+  String get gameDanzhuPhaseArmed;
+
+  /// Ticker phase label while the ball flies.
+  ///
+  /// In en, this message translates to:
+  /// **'Ball in flight'**
+  String get gameDanzhuPhaseLaunching;
+
+  /// Ticker phase label while the ball returns.
+  ///
+  /// In en, this message translates to:
+  /// **'Heading back'**
+  String get gameDanzhuPhaseReturning;
+
+  /// Ticker phase label while prizes are paid out.
+  ///
+  /// In en, this message translates to:
+  /// **'Giving out prizes'**
+  String get gameDanzhuPhasePayout;
+
+  /// Ticker phase label after a completed round.
+  ///
+  /// In en, this message translates to:
+  /// **'Round complete'**
+  String get gameDanzhuPhaseComplete;
+
+  /// Action label shown while the lever is held.
+  ///
+  /// In en, this message translates to:
+  /// **'Let go'**
+  String get gameDanzhuActionReleaseLever;
+
+  /// Action label shown while the ball flies.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for result'**
+  String get gameDanzhuActionWait;
+
+  /// Action label shown while prizes are paid out.
+  ///
+  /// In en, this message translates to:
+  /// **'Paying out'**
+  String get gameDanzhuActionPayout;
+
+  /// Title of the parent center page.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent Center'**
+  String get parentsTitle;
+
+  /// Parent center section title for sound settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound and haptics'**
+  String get parentsSoundSection;
+
+  /// Toggle label for game sound effects.
+  ///
+  /// In en, this message translates to:
+  /// **'Game sounds'**
+  String get parentsSoundEffects;
+
+  /// Toggle label for background music.
+  ///
+  /// In en, this message translates to:
+  /// **'Background music'**
+  String get parentsBackgroundMusic;
+
+  /// Toggle label for vibration feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptics'**
+  String get parentsHaptics;
+
+  /// Label of the app volume slider row.
+  ///
+  /// In en, this message translates to:
+  /// **'App volume'**
+  String get parentsVolumeLabel;
+
+  /// Parent center section title for the eye-break reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Eye-break reminder'**
+  String get parentsEyeBreakTitle;
+
+  /// Privacy/eye-break description in the parent center.
+  ///
+  /// In en, this message translates to:
+  /// **'When play time reaches the limit, the app reminds your child to rest. A grown-up must unlock to continue.'**
+  String get parentsEyeBreakDescription;
+
+  /// Duration chip that disables the eye-break reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get parentsEyeBreakOff;
+
+  /// Eye-break duration choice in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String parentsEyeBreakMinutes(int n);
+
+  /// Parent center section title for play-time statistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Game time'**
+  String get parentsGameTimeTitle;
+
+  /// Parent center section title for privacy notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and safety'**
+  String get parentsPrivacyTitle;
+
+  /// Privacy bullet: offline operation.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs fully offline. No internet and no account needed.'**
+  String get parentsPrivacyOffline;
+
+  /// Privacy bullet: no data collection.
+  ///
+  /// In en, this message translates to:
+  /// **'No personal information or usage data is collected or uploaded.'**
+  String get parentsPrivacyNoData;
+
+  /// Privacy bullet: no ads or purchases.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads, no in-app purchases and no external links.'**
+  String get parentsPrivacyNoAds;
+
+  /// Privacy bullet: records stay local.
+  ///
+  /// In en, this message translates to:
+  /// **'Game records stay on this device and can be cleared anytime.'**
+  String get parentsPrivacyLocalRecords;
+
+  /// Parent center section title for record actions.
+  ///
+  /// In en, this message translates to:
+  /// **'Game records'**
+  String get parentsRecordsTitle;
+
+  /// Summary line with total stars and recorded rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'So far {stars} stars collected and {rounds} rounds recorded.'**
+  String parentsRecordsSummary(int stars, int rounds);
+
+  /// Button that exports records as JSON.
+  ///
+  /// In en, this message translates to:
+  /// **'Export JSON'**
+  String get parentsExportJson;
+
+  /// Button that imports records from JSON.
+  ///
+  /// In en, this message translates to:
+  /// **'Import JSON'**
+  String get parentsImportJson;
+
+  /// Button that clears every record.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all records'**
+  String get parentsClearAllRecords;
+
+  /// Title of the clear-all confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all records?'**
+  String get parentsClearAllTitle;
+
+  /// Body of the clear-all confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Stars, best scores and play time will all be erased and cannot be restored.'**
+  String get parentsClearAllMessage;
+
+  /// Confirm button of the clear-all dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get parentsClearConfirm;
+
+  /// Play time of exactly zero.
+  ///
+  /// In en, this message translates to:
+  /// **'0 min'**
+  String get parentsPlayTimeZero;
+
+  /// Play time between 1 and 59 seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 1 min'**
+  String get parentsPlayTimeUnderMinute;
+
+  /// Play time in whole minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String parentsPlayTimeMinutes(int n);
+
+  /// Play time in whole hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} h'**
+  String parentsPlayTimeHours(int n);
+
+  /// Play time in hours and minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{h} h {m} min'**
+  String parentsPlayTimeHoursMinutes(int h, int m);
+
+  /// Play-time stat label for today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get parentsToday;
+
+  /// Play-time stat label for the last seven days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get parentsLast7Days;
+
+  /// Play-time stat label for the total.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get parentsAllTime;
+
+  /// Per-game play-time line with today and total values.
+  ///
+  /// In en, this message translates to:
+  /// **'Today {today} · All time {total}'**
+  String parentsPlayTimeTodayTotal(String today, String total);
+
+  /// Footnote under the per-game play-time list.
+  ///
+  /// In en, this message translates to:
+  /// **'Only counts foreground time inside game screens, stored on this device.'**
+  String get parentsPlayTimeFootnote;
+
+  /// App version line at the bottom of the parent center.
+  ///
+  /// In en, this message translates to:
+  /// **'Funme v1.0.0'**
+  String get parentsAppVersion;
+
+  /// Title of the per-game records page.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} Records'**
+  String recordsTitle(String name);
+
+  /// Snackbar shown after importing records.
+  ///
+  /// In en, this message translates to:
+  /// **'Import complete: {games} games, {rounds} new rounds.'**
+  String recordsImportDone(int games, int rounds);
+
+  /// Title of the clear-game-records dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear {name} records?'**
+  String recordsClearGameTitle(String name);
+
+  /// Body of the clear-game-records dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'This game leaderboard, round history and stars will be erased. Export a JSON backup first.'**
+  String get recordsClearGameMessage;
+
+  /// Confirm button of the clear-game-records dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get recordsClearConfirm;
+
+  /// Summary ribbon label for total rounds played.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds'**
+  String get recordsSummaryPlays;
+
+  /// Summary ribbon label for reached goals.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached'**
+  String get recordsSummaryReached;
+
+  /// Summary ribbon label for wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Wins'**
+  String get recordsSummaryWins;
+
+  /// Summary ribbon label for the best star rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Best stars'**
+  String get recordsSummaryBestStars;
+
+  /// Summary ribbon label for the best result.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get recordsSummaryBest;
+
+  /// Tab label for the best leaderboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Best Top 10 ({count})'**
+  String recordsTabBest(int count);
+
+  /// Tab label for the round history.
+  ///
+  /// In en, this message translates to:
+  /// **'Round history ({count})'**
+  String recordsTabHistory(int count);
+
+  /// Empty state title for the best leaderboard.
+  ///
+  /// In en, this message translates to:
+  /// **'No best records yet'**
+  String get recordsEmptyBestTitle;
+
+  /// Empty state subtitle for score games.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a round of {name} and climb the podium!'**
+  String recordsEmptyBestSubtitleScore(String name);
+
+  /// Empty state subtitle for match games.
+  ///
+  /// In en, this message translates to:
+  /// **'Win a round of {name} to reach the podium!'**
+  String recordsEmptyBestSubtitleWin(String name);
+
+  /// Header of the gold/silver/bronze podium panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Podium'**
+  String get recordsPodiumTitle;
+
+  /// Header of the top three detail panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Top 3 details'**
+  String get recordsTop3Title;
+
+  /// Header of the rank 4 to last panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranks 4 – {end}'**
+  String recordsRanksFromFourth(int end);
+
+  /// Placeholder on an empty podium position.
+  ///
+  /// In en, this message translates to:
+  /// **'Open spot'**
+  String get recordsPodiumVacant;
+
+  /// Empty state title for the round history.
+  ///
+  /// In en, this message translates to:
+  /// **'No rounds yet'**
+  String get recordsEmptyHistoryTitle;
+
+  /// Empty state subtitle for the round history.
+  ///
+  /// In en, this message translates to:
+  /// **'Every finished round is saved on this device so you can look back anytime.'**
+  String get recordsEmptyHistorySubtitle;
+
+  /// Header of the round history panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Round results'**
+  String get recordsHistoryTitle;
+
+  /// Round count shown next to the history header.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} rounds'**
+  String recordsHistoryCount(int n);
+
+  /// Chip label for a round inside the top ten.
+  ///
+  /// In en, this message translates to:
+  /// **'Top {rank}'**
+  String recordsTopRank(int rank);
+
+  /// Meta line fragment with a formatted duration.
+  ///
+  /// In en, this message translates to:
+  /// **'Time {time}'**
+  String recordsMetaTime(String time);
+
+  /// Title of the export dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Export JSON records'**
+  String get recordsExportTitle;
+
+  /// Export scope pill for one game.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {name}'**
+  String recordsExportScopeSingle(String name);
+
+  /// Export scope pill for every game.
+  ///
+  /// In en, this message translates to:
+  /// **'All games'**
+  String get recordsExportScopeAll;
+
+  /// Export summary chip with the game count.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} games'**
+  String recordsChipGames(int n);
+
+  /// Export summary chip with the best record count.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} best'**
+  String recordsChipBest(int n);
+
+  /// Export summary chip with the history count.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} rounds'**
+  String recordsChipHistory(int n);
+
+  /// Export status when the file was written.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {fileName}'**
+  String recordsExportSavedFile(String fileName);
+
+  /// Export status when the user cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Save cancelled'**
+  String get recordsExportCancelled;
+
+  /// Export error fallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the file. You can tap Copy JSON instead.'**
+  String get recordsExportFailed;
+
+  /// Status after copying the JSON.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON copied to clipboard'**
+  String get recordsExportCopied;
+
+  /// Busy label on the save button.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get recordsExportSaving;
+
+  /// Save-file button in the export dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Save file'**
+  String get recordsExportSaveFile;
+
+  /// Copy-JSON button in the export dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy JSON'**
+  String get recordsExportCopyJson;
+
+  /// Title of the import dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Import JSON records'**
+  String get recordsImportTitle;
+
+  /// Busy label on the choose-file button.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading…'**
+  String get recordsImportReading;
+
+  /// Button that opens the file picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get recordsImportPickFile;
+
+  /// Button that pastes from the clipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste clipboard'**
+  String get recordsImportPaste;
+
+  /// Hint shown after reading a file.
+  ///
+  /// In en, this message translates to:
+  /// **'Loaded file: {name}'**
+  String recordsImportFileLoaded(String name);
+
+  /// Hint shown after reading a file without a name.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON file loaded'**
+  String get recordsImportFileLoadedNoName;
+
+  /// Import error fallback when the picker fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the file. You can paste from the clipboard instead.'**
+  String get recordsImportPickFailed;
+
+  /// Import error when the clipboard is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no text on the clipboard.'**
+  String get recordsImportClipboardEmpty;
+
+  /// Hint shown after pasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Pasted from clipboard'**
+  String get recordsImportPasted;
+
+  /// Placeholder of the JSON text field.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a .json file, or paste the exported JSON here…'**
+  String get recordsImportHint;
+
+  /// Import scope pill for one game.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {name}'**
+  String recordsImportScopeSingle(String name);
+
+  /// Import scope pill for every game in the file.
+  ///
+  /// In en, this message translates to:
+  /// **'Import all {n}'**
+  String recordsImportScopeAll(int n);
+
+  /// Label above the import mode choices.
+  ///
+  /// In en, this message translates to:
+  /// **'Import mode'**
+  String get recordsImportModeTitle;
+
+  /// Import mode that merges and dedupes.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge (recommended)'**
+  String get recordsImportModeMerge;
+
+  /// Import mode that replaces local records.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace local records'**
+  String get recordsImportModeReplace;
+
+  /// Confirm button of the import dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get recordsImportConfirm;
+
+  /// Validation summary of the parsed import file.
+  ///
+  /// In en, this message translates to:
+  /// **'Check passed · {games} games, {rounds} rounds, {bests} best records'**
+  String recordsImportValidated(int games, int rounds, int bests);
+
+  /// Line listing the games inside the import file.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes: {names}'**
+  String recordsImportIncluded(String names);
+
+  /// Truncated list of game names in the import file.
+  ///
+  /// In en, this message translates to:
+  /// **'{list} and {total} games in total'**
+  String recordsImportMoreGames(String list, int total);
+
+  /// Separator placed between game names.
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get recordsNameSeparator;
+
+  /// Records metric header for score games.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get recordsMetricScore;
+
+  /// Records metric header for coin pusher.
+  ///
+  /// In en, this message translates to:
+  /// **'Haul'**
+  String get recordsMetricHarvest;
+
+  /// Records metric header for pinball.
+  ///
+  /// In en, this message translates to:
+  /// **'Marbles won'**
+  String get recordsMetricMarbles;
+
+  /// Records metric header for timed games.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get recordsMetricTime;
+
+  /// Records metric header for board matches.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves'**
+  String get recordsMetricMoves;
+
+  /// Points unit.
+  ///
+  /// In en, this message translates to:
+  /// **'pts'**
+  String get recordsUnitPoints;
+
+  /// Coin unit.
+  ///
+  /// In en, this message translates to:
+  /// **'coins'**
+  String get recordsUnitCoins;
+
+  /// Marble unit.
+  ///
+  /// In en, this message translates to:
+  /// **'marbles'**
+  String get recordsUnitMarbles;
+
+  /// Seconds unit.
+  ///
+  /// In en, this message translates to:
+  /// **'s'**
+  String get recordsUnitSeconds;
+
+  /// Moves unit.
+  ///
+  /// In en, this message translates to:
+  /// **'moves'**
+  String get recordsUnitMoves;
+
+  /// Score value with unit.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} pts'**
+  String recordsPointsValue(int n);
+
+  /// Coin value with unit.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} coins'**
+  String recordsCoinsValue(int n);
+
+  /// Marble value with unit.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} marbles'**
+  String recordsMarblesValue(int n);
+
+  /// Seconds value with unit.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} s'**
+  String recordsSecondsValue(int n);
+
+  /// Move count with unit.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} moves'**
+  String recordsMovesValue(int n);
+
+  /// Outcome label for a score-mode round.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached'**
+  String get recordsOutcomeReached;
+
+  /// Outcome label for a settled score-mode round.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get recordsOutcomeSettled;
+
+  /// Import error: empty input.
+  ///
+  /// In en, this message translates to:
+  /// **'The JSON content is empty.'**
+  String get recordsJsonEmpty;
+
+  /// Import error: malformed JSON.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not valid JSON. Check that you copied all of it.'**
+  String get recordsJsonInvalid;
+
+  /// Import error: wrong root type.
+  ///
+  /// In en, this message translates to:
+  /// **'The top level of the JSON must be an object.'**
+  String get recordsJsonNotObject;
+
+  /// Import error: wrong app marker.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a Funme record file.'**
+  String get recordsJsonForeign;
+
+  /// Import error: newer schema.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported record file version (v{version}).'**
+  String recordsJsonVersion(int version);
+
+  /// Import error: missing games map.
+  ///
+  /// In en, this message translates to:
+  /// **'The games record data is missing.'**
+  String get recordsJsonNoGames;
+
+  /// Import error: empty games map.
+  ///
+  /// In en, this message translates to:
+  /// **'No valid game records were found in this file.'**
+  String get recordsJsonNoRecords;
+
+  /// Import error: requested game absent.
+  ///
+  /// In en, this message translates to:
+  /// **'This file does not contain records for the current game.'**
+  String get recordsJsonNoCurrentGame;
+
+  /// File export success message.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON file saved'**
+  String get recordsFileSaved;
+
+  /// File export unsupported message.
+  ///
+  /// In en, this message translates to:
+  /// **'System file export is not available on this platform. Use Copy JSON instead.'**
+  String get recordsFileExportUnsupported;
+
+  /// File export failure fallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export the file.'**
+  String get recordsFileExportFailed;
+
+  /// File import failure message.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read the JSON file.'**
+  String get recordsFileReadFailed;
+
+  /// File import unsupported message.
+  ///
+  /// In en, this message translates to:
+  /// **'System file picking is not available on this platform. Use Paste JSON instead.'**
+  String get recordsFileImportUnsupported;
+
+  /// File import failure fallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not import the file.'**
+  String get recordsFileImportFailed;
+
+  /// Browser export success message.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON file download started'**
+  String get recordsFileDownloadStarted;
+
+  /// Browser export failure with detail.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser export failed: {error}'**
+  String recordsFileBrowserExportFailed(String error);
+
+  /// Browser read failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read the file contents.'**
+  String get recordsFileBrowserReadFailed;
+
+  /// Browser read error.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while reading the file.'**
+  String get recordsFileBrowserReadError;
+
+  /// Browser picker failure with detail.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser file picker failed: {error}'**
+  String recordsFileBrowserPickFailed(String error);
+
+  /// Title of the debug art gallery page.
+  ///
+  /// In en, this message translates to:
+  /// **'Art gallery'**
+  String get artGalleryTitle;
+
+  /// Art gallery section title.
+  ///
+  /// In en, this message translates to:
+  /// **'Mascots'**
+  String get artMascots;
+
+  /// Art gallery section title.
+  ///
+  /// In en, this message translates to:
+  /// **'Animals'**
+  String get artAnimals;
+
+  /// Art gallery section title.
+  ///
+  /// In en, this message translates to:
+  /// **'Game icons'**
+  String get artGameIcons;
+
+  /// Localized animal name for the elephant illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Elephant'**
+  String get animalElephant;
+
+  /// Localized animal name for the lion illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Lion'**
+  String get animalLion;
+
+  /// Localized animal name for the tiger illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiger'**
+  String get animalTiger;
+
+  /// Localized animal name for the leopard illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Leopard'**
+  String get animalLeopard;
+
+  /// Localized animal name for the wolf illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Wolf'**
+  String get animalWolf;
+
+  /// Localized animal name for the dog illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Dog'**
+  String get animalDog;
+
+  /// Localized animal name for the cat illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Cat'**
+  String get animalCat;
+
+  /// Localized animal name for the mouse illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Mouse'**
+  String get animalMouse;
+
+  /// Localized animal name for the rabbit illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabbit'**
+  String get animalRabbit;
+
+  /// Localized animal name for the panda illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Panda'**
+  String get animalPanda;
+
+  /// Localized animal name for the frog illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Frog'**
+  String get animalFrog;
+
+  /// Localized animal name for the pig illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Pig'**
+  String get animalPig;
+
+  /// Localized animal name for the bear illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Bear'**
+  String get animalBear;
+
+  /// Localized animal name for the chick illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Chick'**
+  String get animalChick;
+
+  /// Localized animal name for the fox illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Fox'**
+  String get animalFox;
+
+  /// Localized animal name for the cow illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Cow'**
+  String get animalCow;
+
+  /// Localized animal name for the monkey illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Monkey'**
+  String get animalMonkey;
+
+  /// Localized animal name for the koala illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Koala'**
+  String get animalKoala;
+
+  /// Localized animal name for the penguin illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Penguin'**
+  String get animalPenguin;
+
+  /// Localized animal name for the owl illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Owl'**
+  String get animalOwl;
+
+  /// Localized animal name for the mole illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Mole'**
+  String get animalMole;
 }
 
 class _AppLocalizationsDelegate

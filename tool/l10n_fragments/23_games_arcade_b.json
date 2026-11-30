@@ -1,0 +1,604 @@
+{
+  "gamePusherSetupModeTitle": {
+    "en": "Play mode",
+    "zh": "游玩模式",
+    "description": "Setup sheet group title for the Coin Pusher mode."
+  },
+  "gamePusherModeEndlessChoice": {
+    "en": "Arcade · no time limit",
+    "zh": "街机 · 不限时",
+    "description": "Setup choice for the untimed Coin Pusher mode."
+  },
+  "gamePusherModeTimedChoice": {
+    "en": "90-second challenge",
+    "zh": "90 秒挑战",
+    "description": "Setup choice for the timed Coin Pusher mode."
+  },
+  "gamePusherSetupCoinsTitle": {
+    "en": "Starting coins",
+    "zh": "起始硬币",
+    "description": "Setup sheet group title for the starting coin count."
+  },
+  "gamePusherCoins20": {
+    "en": "20 coins",
+    "zh": "20 枚",
+    "description": "Setup choice for 20 starting coins."
+  },
+  "gamePusherCoins30": {
+    "en": "30 coins",
+    "zh": "30 枚",
+    "description": "Setup choice for 30 starting coins."
+  },
+  "gamePusherCoins40": {
+    "en": "40 coins",
+    "zh": "40 枚",
+    "description": "Setup choice for 40 starting coins."
+  },
+  "gamePusherSetupSpeedTitle": {
+    "en": "Pusher speed",
+    "zh": "推板速度",
+    "description": "Setup sheet group title for the pusher plate speed."
+  },
+  "gamePusherSpeedSlow": {
+    "en": "Slow push 🐢",
+    "zh": "慢慢推 🐢",
+    "description": "Setup choice for a slow pusher."
+  },
+  "gamePusherSpeedNormal": {
+    "en": "Normal",
+    "zh": "普通",
+    "description": "Setup choice for a normal pusher speed."
+  },
+  "gamePusherSpeedFast": {
+    "en": "Super fast ⚡",
+    "zh": "飞快 ⚡",
+    "description": "Setup choice for a fast pusher."
+  },
+  "gamePusherModeTimed": {
+    "en": "90-second challenge",
+    "zh": "90秒挑战",
+    "description": "Mode name recorded for a timed Coin Pusher round."
+  },
+  "gamePusherModeArcade": {
+    "en": "Arcade mode",
+    "zh": "街机模式",
+    "description": "Mode name recorded for an untimed Coin Pusher round."
+  },
+  "gamePusherSummary": {
+    "en": "Gems {gems} · Recycled {lost}",
+    "zh": "宝石 {gems} · 回收 {lost}",
+    "description": "Round summary shown in the game records.",
+    "placeholders": {
+      "gems": {
+        "type": "int"
+      },
+      "lost": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherResultTimeUp": {
+    "en": "Challenge complete",
+    "zh": "挑战完成",
+    "description": "Result title when the timed challenge ends."
+  },
+  "gamePusherResultOutOfCoins": {
+    "en": "Out of coins!",
+    "zh": "硬币用完啦",
+    "description": "Result title when the player runs out of coins."
+  },
+  "gamePusherResultGain": {
+    "en": "This round",
+    "zh": "本次收获",
+    "description": "Result title for the coins collected this round."
+  },
+  "gamePusherResultMessage": {
+    "en": "You collected {score} coins. Find a good spot and play again!",
+    "zh": "收获了 {score} 个币，找准落点再来一局吧！",
+    "description": "Result message summarizing the coins won.",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherLabelWon": {
+    "en": "Won",
+    "zh": "赢得",
+    "description": "Result stat label for the coins won."
+  },
+  "gamePusherLabelGems": {
+    "en": "Gems",
+    "zh": "宝石",
+    "description": "Result stat label for gem coins."
+  },
+  "gamePusherLabelRecycled": {
+    "en": "Recycled",
+    "zh": "回收",
+    "description": "Result stat label for coins lost to the side slots."
+  },
+  "gamePusherChipHeld": {
+    "en": "In hand {n}",
+    "zh": "手上 {n}",
+    "description": "HUD chip showing the coins left to drop.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherChipWon": {
+    "en": "Won {n}",
+    "zh": "赢得 {n}",
+    "description": "HUD chip showing the coins won.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherChipPaused": {
+    "en": "Paused",
+    "zh": "已暂停",
+    "description": "HUD chip shown while the game is paused."
+  },
+  "gamePusherChipSettling": {
+    "en": "Waiting for coins…",
+    "zh": "等待落币…",
+    "description": "HUD chip shown while coins are still falling."
+  },
+  "gamePusherChipTime": {
+    "en": "Time {n}",
+    "zh": "时间 {n}",
+    "description": "HUD chip showing the seconds left in the challenge.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherChipBest": {
+    "en": "Best {n}",
+    "zh": "最高 {n}",
+    "description": "HUD chip showing the best score.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePusherHintPaused": {
+    "en": "Tap play to keep going",
+    "zh": "点击播放按钮继续",
+    "description": "Footer hint shown while the game is paused."
+  },
+  "gamePusherHintSettling": {
+    "en": "The pusher is resetting. Settling in a moment.",
+    "zh": "推板归位后结算，请稍候",
+    "description": "Footer hint shown while the pusher plate returns."
+  },
+  "gamePusherHintAim": {
+    "en": "Drag to aim · Release to drop · Side slots do not pay back",
+    "zh": "拖动选落点 · 松手投币 · 侧槽不返币",
+    "description": "Footer hint explaining how to drop a coin."
+  },
+  "gamePusherButtonDrop": {
+    "en": "Drop!",
+    "zh": "投币！",
+    "description": "Main action button in Coin Pusher."
+  },
+  "gamePusherButtonWaiting": {
+    "en": "Waiting",
+    "zh": "等待落币",
+    "description": "Disabled drop button label while coins are falling."
+  },
+  "gamePusherButtonCollect": {
+    "en": "Collect",
+    "zh": "收币结算",
+    "description": "Button that collects the coins and settles the round."
+  },
+  "gamePusherTrayLabel": {
+    "en": "Front tray pays out",
+    "zh": "落入前槽返币",
+    "description": "Label painted on the front payout tray of the cabinet."
+  },
+  "gameDanzhuModeRounds": {
+    "en": "{n} rounds",
+    "zh": "共 {n} 轮",
+    "description": "Mode name recorded after playing several rounds.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuSummary": {
+    "en": "Cards {cards} · Beads left {remaining}",
+    "zh": "积分卡 {cards} · 余珠 {remaining}",
+    "description": "Round summary shown in the game records.",
+    "placeholders": {
+      "cards": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuResultOutOfBeads": {
+    "en": "Out of beads!",
+    "zh": "弹珠用完啦",
+    "description": "Result title when the player runs out of beads."
+  },
+  "gameDanzhuResultGain": {
+    "en": "This round",
+    "zh": "本次收获",
+    "description": "Result title for the beads won this session."
+  },
+  "gameDanzhuResultMessage": {
+    "en": "You won {score} beads and collected {cards} score cards!",
+    "zh": "一共赢了 {score} 颗弹珠，收集 {cards} 张积分卡！",
+    "description": "Result message summarizing beads and cards won.",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "cards": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuLabelWon": {
+    "en": "Won",
+    "zh": "赢得",
+    "description": "Result stat label for the beads won."
+  },
+  "gameDanzhuLabelCards": {
+    "en": "Score cards",
+    "zh": "积分卡",
+    "description": "Result stat label for collected score cards."
+  },
+  "gameDanzhuLabelRemaining": {
+    "en": "Beads left",
+    "zh": "余珠",
+    "description": "Result stat label for the beads still in hand."
+  },
+  "gameDanzhuBadgeEmpty": {
+    "en": "No beads left",
+    "zh": "珠量耗尽",
+    "description": "Phase badge shown when the bead inventory is empty."
+  },
+  "gameDanzhuBadgeInsert": {
+    "en": "Insert beads",
+    "zh": "投珠",
+    "description": "Phase badge shown while inserting beads."
+  },
+  "gameDanzhuBadgeWeakPull": {
+    "en": "Pull harder",
+    "zh": "拉力不足",
+    "description": "Phase badge shown after a weak lever pull."
+  },
+  "gameDanzhuBadgeLocked": {
+    "en": "Multiplier locked",
+    "zh": "倍率已锁定",
+    "description": "Phase badge shown once the lucky multiplier is drawn."
+  },
+  "gameDanzhuBadgeRunning": {
+    "en": "Rolling",
+    "zh": "运行中",
+    "description": "Phase badge shown while the ball is moving."
+  },
+  "gameDanzhuBadgeReturning": {
+    "en": "Returning",
+    "zh": "回收中",
+    "description": "Phase badge shown while the ball returns to the launcher."
+  },
+  "gameDanzhuLabelSettling": {
+    "en": "Settling",
+    "zh": "结算中",
+    "description": "Phase label and badge shown while prizes settle."
+  },
+  "gameDanzhuBadgeDone": {
+    "en": "Round done",
+    "zh": "已完成",
+    "description": "Phase badge shown after a completed round."
+  },
+  "gameDanzhuStatusEmpty": {
+    "en": "You need at least {n} beads. Tap Cash out or start over!",
+    "zh": "余珠不足 {n} 颗，点“结算领奖”或重开吧！",
+    "description": "Ticker message when fewer than the minimum beads remain.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuStatusInsert": {
+    "en": "Insert at least {n} beads, then tap Start to draw your lucky multiplier!",
+    "zh": "投至少 {n} 颗弹珠，点“开始”抽幸运倍率！",
+    "description": "Ticker message prompting the player to insert beads.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuStatusWeakPull": {
+    "en": "That was a little weak. Pull down a bit more!",
+    "zh": "力气小了一点，再往下拉多一些试试！",
+    "description": "Ticker message after a weak lever pull."
+  },
+  "gameDanzhuStatusLocked": {
+    "en": "Lucky multiplier locked. Pull the lever down to launch!",
+    "zh": "幸运倍率已锁定，向下拉动拉杆发射！",
+    "description": "Ticker message once the multiplier is drawn."
+  },
+  "gameDanzhuStatusLaunching": {
+    "en": "Here it goes!",
+    "zh": "弹珠冲出去啦！",
+    "description": "Ticker message while the ball launches."
+  },
+  "gameDanzhuStatusReturning": {
+    "en": "The ball is rolling back to the launcher…",
+    "zh": "弹珠正在滑回发射槽…",
+    "description": "Ticker message while the ball returns."
+  },
+  "gameDanzhuStatusWin": {
+    "en": "Great job! You won {n} beads!",
+    "zh": "太棒啦！赢得 {n} 颗弹珠！",
+    "description": "Ticker message after a winning drop.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuStatusLose": {
+    "en": "So close! You will get it next time!",
+    "zh": "差一点点，下次一定行！",
+    "description": "Ticker message after a losing drop."
+  },
+  "gameDanzhuStatusComplete": {
+    "en": "Round complete. Tap Play again to keep going!",
+    "zh": "本轮完成，点“再来一局”继续玩！",
+    "description": "Ticker message after a completed round."
+  },
+  "gameDanzhuStatusCompleteEmpty": {
+    "en": "No beads left. Tap Cash out to see your score!",
+    "zh": "弹珠用完啦，点“结算领奖”看看成绩吧！",
+    "description": "Ticker message when the beads run out."
+  },
+  "gameDanzhuChipWon": {
+    "en": "Won {n}",
+    "zh": "赢得 {n}",
+    "description": "Footer chip showing the beads won.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuChipBest": {
+    "en": "Best {n}",
+    "zh": "最高 {n}",
+    "description": "Footer chip showing the best score.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuButtonCashOut": {
+    "en": "Cash out",
+    "zh": "结算领奖",
+    "description": "Button that settles the session and shows the result."
+  },
+  "gameDanzhuPanelField": {
+    "en": "Playfield",
+    "zh": "物理场",
+    "description": "Accessibility label for the physics playfield."
+  },
+  "gameDanzhuPanelInsert": {
+    "en": "BEAD IN",
+    "zh": "投 珠 区",
+    "description": "Title of the bead insertion panel."
+  },
+  "gameDanzhuPanelLever": {
+    "en": "LEVER",
+    "zh": "拉 杆",
+    "description": "Title of the lever panel."
+  },
+  "gameDanzhuButtonStart": {
+    "en": "Start",
+    "zh": "开始",
+    "description": "Button that draws the lucky multiplier."
+  },
+  "gameDanzhuWinFlash": {
+    "en": "WIN!",
+    "zh": "中奖!",
+    "description": "Flash text painted over a winning gate."
+  },
+  "gameDanzhuCardsPill": {
+    "en": "Cards {n}",
+    "zh": "积分卡 {n}",
+    "description": "Header pill showing the collected score cards.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuMultiplierUndecided": {
+    "en": "Multiplier not set",
+    "zh": "倍率未定",
+    "description": "Accessibility label before the multiplier is drawn."
+  },
+  "gameDanzhuMultiplierValue": {
+    "en": "{n}x",
+    "zh": "{n}倍",
+    "description": "Accessibility label for a multiplier value.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuGateLabel": {
+    "en": "{n}x gate",
+    "zh": "{n}倍奖孔",
+    "description": "Accessibility label for a prize gate.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuGateLit": {
+    "en": "{n}x gate, lit",
+    "zh": "{n}倍奖孔，已点亮",
+    "description": "Accessibility label for a lit prize gate.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuGateSelected": {
+    "en": "{n}x gate, current multiplier",
+    "zh": "{n}倍奖孔，当前倍率",
+    "description": "Accessibility label for the gate of the current multiplier.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuBeadUnit": {
+    "en": "beads",
+    "zh": "颗",
+    "description": "Unit shown after the inserted bead count."
+  },
+  "gameDanzhuButtonRefund": {
+    "en": "Take back",
+    "zh": "退珠",
+    "description": "Button that refunds the inserted beads before starting."
+  },
+  "gameDanzhuPlungerSemantics": {
+    "en": "Pull the spring lever down to launch",
+    "zh": "向下拉动弹簧拉杆发射",
+    "description": "Accessibility label for the enabled plunger."
+  },
+  "gameDanzhuPlungerDisabled": {
+    "en": "Lever is locked",
+    "zh": "拉杆已禁用",
+    "description": "Accessibility label for the disabled plunger."
+  },
+  "gameDanzhuPlungerHint": {
+    "en": "Tap to launch quickly, or drag down to build power",
+    "zh": "点击快速发射，或向下拖动蓄力",
+    "description": "Accessibility hint for the plunger."
+  },
+  "gameDanzhuLeverLocked": {
+    "en": "Locked",
+    "zh": "锁定",
+    "description": "Overlay text on the locked plunger."
+  },
+  "gameDanzhuLeverPullMe": {
+    "en": "Pull",
+    "zh": "拉我",
+    "description": "Text painted on the plunger knob."
+  },
+  "gameDanzhuTraySemantics": {
+    "en": "Prize tray, {beads} prize beads, {cards} score cards",
+    "zh": "奖励托盘，奖励珠 {beads}，积分卡 {cards}",
+    "description": "Accessibility label for the prize tray.",
+    "placeholders": {
+      "beads": {
+        "type": "int"
+      },
+      "cards": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuTrayBeadsLabel": {
+    "en": "BEAD OUT",
+    "zh": "出 珠 口",
+    "description": "Label of the bead output tray."
+  },
+  "gameDanzhuTrayBeadsCount": {
+    "en": "Prize beads {n}",
+    "zh": "奖励珠 {n}",
+    "description": "Counter shown on the bead output tray.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDanzhuTrayCardsLabel": {
+    "en": "CARD OUT",
+    "zh": "出 卡 口",
+    "description": "Label of the card output slot."
+  },
+  "gameDanzhuCardFace": {
+    "en": "LUCKY CARD",
+    "zh": "幸运奖卡",
+    "description": "Text printed on a lucky score card."
+  },
+  "gameDanzhuCardCollectSemantics": {
+    "en": "A score card came out. Tap to collect",
+    "zh": "积分卡已从出卡口送出，点击收集",
+    "description": "Accessibility label for a collectable score card."
+  },
+  "gameDanzhuPayoutMouth": {
+    "en": "Prize bead outlet",
+    "zh": "奖励出珠口",
+    "description": "Accessibility label for the prize bead outlet."
+  },
+  "gameDanzhuPhaseInserting": {
+    "en": "Insert beads",
+    "zh": "投入弹珠",
+    "description": "Ticker phase label while inserting beads."
+  },
+  "gameDanzhuPhaseArmed": {
+    "en": "Pull the lever",
+    "zh": "拉动拉杆",
+    "description": "Ticker phase label once the lever is armed."
+  },
+  "gameDanzhuPhaseLaunching": {
+    "en": "Ball in flight",
+    "zh": "弹珠飞行中",
+    "description": "Ticker phase label while the ball flies."
+  },
+  "gameDanzhuPhaseReturning": {
+    "en": "Heading back",
+    "zh": "返回出口",
+    "description": "Ticker phase label while the ball returns."
+  },
+  "gameDanzhuPhasePayout": {
+    "en": "Giving out prizes",
+    "zh": "正在发放奖励",
+    "description": "Ticker phase label while prizes are paid out."
+  },
+  "gameDanzhuPhaseComplete": {
+    "en": "Round complete",
+    "zh": "本轮完成",
+    "description": "Ticker phase label after a completed round."
+  },
+  "gameDanzhuActionReleaseLever": {
+    "en": "Let go",
+    "zh": "松开拉杆",
+    "description": "Action label shown while the lever is held."
+  },
+  "gameDanzhuActionWait": {
+    "en": "Waiting for result",
+    "zh": "等待结果",
+    "description": "Action label shown while the ball flies."
+  },
+  "gameDanzhuActionPayout": {
+    "en": "Paying out",
+    "zh": "奖励发放中",
+    "description": "Action label shown while prizes are paid out."
+  }
+}

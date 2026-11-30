@@ -1,0 +1,298 @@
+{
+  "gameTictactoeTeamCross": {
+    "en": "Team Cross",
+    "zh": "叉叉队",
+    "description": "Side name for the X player in Tic-Tac-Toe."
+  },
+  "gameTictactoeTeamCircle": {
+    "en": "Team Circle",
+    "zh": "圈圈队",
+    "description": "Side name for the O player in Tic-Tac-Toe."
+  },
+  "gameTictactoeLineReason": {
+    "en": "Three in a row",
+    "zh": "三个连成一条线",
+    "description": "Winning reason in Tic-Tac-Toe."
+  },
+  "gameTictactoeBoardFullReason": {
+    "en": "The board is full",
+    "zh": "棋盘下满啦",
+    "description": "Draw reason in Tic-Tac-Toe."
+  },
+  "gameGomokuBlack": {
+    "en": "Black",
+    "zh": "黑棋",
+    "description": "Name of the black side in Gomoku."
+  },
+  "gameGomokuWhite": {
+    "en": "White",
+    "zh": "白棋",
+    "description": "Name of the white side in Gomoku."
+  },
+  "gameGomokuFiveInRowReason": {
+    "en": "Five in a row",
+    "zh": "五子连珠",
+    "description": "Winning reason in Gomoku."
+  },
+  "gameGomokuBoardFullReason": {
+    "en": "The board is full",
+    "zh": "棋盘下满啦",
+    "description": "Draw reason in Gomoku."
+  },
+  "gameGomokuBoardSize": {
+    "en": "Board size",
+    "zh": "棋盘大小",
+    "description": "Setup group title for the board size in Gomoku."
+  },
+  "gameGomokuSizeSmall": {
+    "en": "Small 9×9",
+    "zh": "小 9×9",
+    "description": "Smallest Gomoku board size choice."
+  },
+  "gameGomokuSizeMedium": {
+    "en": "Medium 13×13",
+    "zh": "中 13×13",
+    "description": "Medium Gomoku board size choice."
+  },
+  "gameGomokuSizeLarge": {
+    "en": "Large 15×15",
+    "zh": "大 15×15",
+    "description": "Largest Gomoku board size choice."
+  },
+  "gameWeiqiBlack": {
+    "en": "Black",
+    "zh": "黑棋",
+    "description": "Name of the black side in Go."
+  },
+  "gameWeiqiWhite": {
+    "en": "White",
+    "zh": "白棋",
+    "description": "Name of the white side in Go."
+  },
+  "gameWeiqiScore": {
+    "en": "Black {black} points · White {white} points",
+    "zh": "黑 {black} 目 · 白 {white} 目",
+    "description": "Final score line of a Go game; the totals are already formatted numbers.",
+    "placeholders": {
+      "black": {
+        "type": "String"
+      },
+      "white": {
+        "type": "String"
+      }
+    }
+  },
+  "gameWeiqiBoardSize": {
+    "en": "Board size",
+    "zh": "棋盘大小",
+    "description": "Setup group title for the board size in Go."
+  },
+  "gameWeiqiSizeSmall": {
+    "en": "Small 9×9",
+    "zh": "小 9×9",
+    "description": "Smallest Go board size choice."
+  },
+  "gameWeiqiSizeMedium": {
+    "en": "Medium 13×13",
+    "zh": "中 13×13",
+    "description": "Medium Go board size choice."
+  },
+  "gameWeiqiSizeStandard": {
+    "en": "Standard 19×19",
+    "zh": "标准 19×19",
+    "description": "Full size Go board choice."
+  },
+  "gameWeiqiLibertiesTitle": {
+    "en": "Show liberties",
+    "zh": "显示气数",
+    "description": "Setup group title and toggle label for the liberty counters in Go."
+  },
+  "gameWeiqiLibertiesOff": {
+    "en": "Off",
+    "zh": "关闭",
+    "description": "Setup choice that hides the liberty counters in Go."
+  },
+  "gameWeiqiLibertiesOn": {
+    "en": "On",
+    "zh": "开启",
+    "description": "Setup choice that shows the liberty counters in Go."
+  },
+  "gameWeiqiLibertiesShort": {
+    "en": "Liberties",
+    "zh": "气数",
+    "description": "Short label of the liberty counter toggle above the Go board."
+  },
+  "gameWeiqiSwitchOn": {
+    "en": "On",
+    "zh": "开",
+    "description": "Tiny switch caption when the liberty display is on."
+  },
+  "gameWeiqiSwitchOff": {
+    "en": "Off",
+    "zh": "关",
+    "description": "Tiny switch caption when the liberty display is off."
+  },
+  "gameWeiqiPass": {
+    "en": "Pass",
+    "zh": "停一手",
+    "description": "Button that passes the turn in Go."
+  },
+  "gameWeiqiHintPass": {
+    "en": "Hint: pass this turn",
+    "zh": "建议：停一手",
+    "description": "Banner shown when the best hint in Go is to pass."
+  },
+  "gameWeiqiBothPass": {
+    "en": "Both sides passed. Counting time!",
+    "zh": "双方停一手，数子结算！",
+    "description": "Banner shown when two passes in a row end the Go game."
+  },
+  "gameWeiqiPassBlack": {
+    "en": "Black passes",
+    "zh": "黑棋停一手",
+    "description": "Banner shown when the black side passes in Go."
+  },
+  "gameWeiqiPassWhite": {
+    "en": "White passes",
+    "zh": "白棋停一手",
+    "description": "Banner shown when the white side passes in Go."
+  },
+  "gameWeiqiCaptureFlash": {
+    "en": "Captured {n} stones!",
+    "zh": "提掉 {n} 子！",
+    "description": "Banner shown after capturing several stones in Go.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameWeiqiCapturesLabel": {
+    "en": "Captured {n}",
+    "zh": "提 {n}",
+    "description": "Capture counter next to each side in the Go status bar.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameWeiqiKomi": {
+    "en": "White bonus {komi}",
+    "zh": "贴 {komi} 目",
+    "description": "Komi value shown in the Go status bar.",
+    "placeholders": {
+      "komi": {
+        "type": "String"
+      }
+    }
+  },
+  "gameWeiqiKoWarning": {
+    "en": "Ko! You cannot recapture right away.",
+    "zh": "打劫，不能立刻提回！",
+    "description": "Banner shown when the player tries an illegal ko recapture in Go."
+  },
+  "gameWeiqiSuicideWarning": {
+    "en": "No liberties there. Try another spot!",
+    "zh": "禁着点，不能自杀哦！",
+    "description": "Banner shown when the player tries a suicide move in Go."
+  },
+  "gameXiangqiRed": {
+    "en": "Red",
+    "zh": "红方",
+    "description": "Name of the red side in Chinese Chess."
+  },
+  "gameXiangqiBlack": {
+    "en": "Black",
+    "zh": "黑方",
+    "description": "Name of the black side in Chinese Chess."
+  },
+  "gameXiangqiCheckmateReason": {
+    "en": "checkmate",
+    "zh": "将死对方",
+    "description": "Winning reason in Chinese Chess."
+  },
+  "gameXiangqiStalemateReason": {
+    "en": "no legal moves left",
+    "zh": "对方无棋可走（困毙）",
+    "description": "Winning reason in Chinese Chess when the loser is stuck."
+  },
+  "gameXiangqiRepetitionReason": {
+    "en": "the same position appeared three times",
+    "zh": "同一局面出现三次",
+    "description": "Draw reason in Chinese Chess."
+  },
+  "gameXiangqiQuietReason": {
+    "en": "no capture in 60 moves",
+    "zh": "六十回合没有吃子",
+    "description": "Draw reason in Chinese Chess when no piece was captured for a long time."
+  },
+  "gameXiangqiCheck": {
+    "en": "Check!",
+    "zh": "将军！",
+    "description": "Banner shown when a move puts the rival general in check."
+  },
+  "gameReversiBlackScore": {
+    "en": "Black {n}",
+    "zh": "黑棋 {n}",
+    "description": "Black side name with its stone count in Reversi.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameReversiWhiteScore": {
+    "en": "White {n}",
+    "zh": "白棋 {n}",
+    "description": "White side name with its stone count in Reversi.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameReversiScore": {
+    "en": "{black} to {white}",
+    "zh": "{black} 比 {white}",
+    "description": "Final score line of a Reversi game, winner count first.",
+    "placeholders": {
+      "black": {
+        "type": "String"
+      },
+      "white": {
+        "type": "String"
+      }
+    }
+  },
+  "gameReversiSkipWhite": {
+    "en": "White has no move. Skipped!",
+    "zh": "白棋没地方下，跳过！",
+    "description": "Banner shown when the white side has to skip a turn in Reversi."
+  },
+  "gameReversiSkipBlack": {
+    "en": "Black has no move. Skipped!",
+    "zh": "黑棋没地方下，跳过！",
+    "description": "Banner shown when the black side has to skip a turn in Reversi."
+  },
+  "gameConnect4Red": {
+    "en": "Red",
+    "zh": "红色",
+    "description": "Name of the red side in Connect Four."
+  },
+  "gameConnect4Yellow": {
+    "en": "Yellow",
+    "zh": "黄色",
+    "description": "Name of the yellow side in Connect Four."
+  },
+  "gameConnect4LineReason": {
+    "en": "Four in a row",
+    "zh": "四颗连成一条线",
+    "description": "Winning reason in Connect Four."
+  },
+  "gameConnect4BoardFullReason": {
+    "en": "The board is full",
+    "zh": "格子都放满啦",
+    "description": "Draw reason in Connect Four."
+  }
+}

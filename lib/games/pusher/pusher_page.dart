@@ -80,31 +80,43 @@ class _PusherPageState extends State<PusherPage>
   Future<void> _openSetup() async {
     _ticker.stop();
     _dialog = true;
+    final l10n = AppLocalizations.of(context);
+    final copy = GameCatalog.pusher.copy(l10n);
     final raw = AppStore.instance.setup(GameCatalog.pusher.id) ?? const {};
     final values = await showSetupSheet(
       context,
-      title: '推币机',
+      title: copy.name,
       initial: {
         'coins': '30',
         'speed': '1.7',
         'mode': 'arcade',
         for (final e in raw.entries) e.key: '${e.value}'
       },
-      groups: const [
-        SetupGroup(key: 'mode', title: '游玩模式', choices: [
-          SetupChoice('arcade', '街机 · 不限时', candy: Candy.sun),
-          SetupChoice('timed', '90 秒挑战', candy: Candy.ocean),
+      groups: [
+        SetupGroup(key: 'mode', title: l10n.gamePusherSetupModeTitle, choices: [
+          SetupChoice('arcade', l10n.gamePusherModeEndlessChoice,
+              candy: Candy.sun),
+          SetupChoice('timed', l10n.gamePusherModeTimedChoice,
+              candy: Candy.ocean),
         ]),
-        SetupGroup(key: 'coins', title: '起始硬币', choices: [
-          SetupChoice('20', '20 枚', candy: Candy.orange),
-          SetupChoice('30', '30 枚', candy: Candy.sun),
-          SetupChoice('40', '40 枚', candy: Candy.mint),
-        ]),
-        SetupGroup(key: 'speed', title: '推板速度', choices: [
-          SetupChoice('1.3', '慢慢推 🐢', candy: Candy.mint),
-          SetupChoice('1.7', '普通', candy: Candy.sun),
-          SetupChoice('2.2', '飞快 ⚡', candy: Candy.cherry),
-        ]),
+        SetupGroup(
+            key: 'coins',
+            title: l10n.gamePusherSetupCoinsTitle,
+            choices: [
+              SetupChoice('20', l10n.gamePusherCoins20, candy: Candy.orange),
+              SetupChoice('30', l10n.gamePusherCoins30, candy: Candy.sun),
+              SetupChoice('40', l10n.gamePusherCoins40, candy: Candy.mint),
+            ]),
+        SetupGroup(
+            key: 'speed',
+            title: l10n.gamePusherSetupSpeedTitle,
+            choices: [
+              SetupChoice('1.3', l10n.gamePusherSpeedSlow, candy: Candy.mint),
+              SetupChoice('1.7', l10n.gamePusherSpeedNormal,
+                  candy: Candy.sun),
+              SetupChoice('2.2', l10n.gamePusherSpeedFast,
+                  candy: Candy.cherry),
+            ]),
       ],
     );
     if (!mounted) return;
@@ -200,10 +212,13 @@ class _PusherPageState extends State<PusherPage>
     _running = false;
     _ticker.stop();
     _roundWatch.stop();
+    final l10n = AppLocalizations.of(context);
     final score = _game.score;
     final stars = PusherGame.starsFor(score);
     final elapsed = _roundWatch.elapsed.inSeconds;
-    final modeLabel = _mode == PusherMode.timed ? '90秒挑战' : '街机模式';
+    final modeLabel = _mode == PusherMode.timed
+        ? l10n.gamePusherModeTimed
+        : l10n.gamePusherModeArcade;
     final outcome = AppStore.instance.submit(
       GameCatalog.pusher.id,
       stars: stars,
@@ -212,7 +227,7 @@ class _PusherPageState extends State<PusherPage>
       outcome: stars > 0 ? RoundOutcome.win : RoundOutcome.lose,
       durationSeconds: elapsed > 0 ? elapsed : null,
       mode: modeLabel,
-      summary: '宝石 ${_game.gems} · 回收 ${_game.lost}',
+      summary: l10n.gamePusherSummary(_game.gems, _game.lost),
       stats: {
         'mode': _mode.name,
         'gems': _game.gems,
@@ -226,21 +241,21 @@ class _PusherPageState extends State<PusherPage>
       context,
       kind: stars > 0 ? ResultKind.win : ResultKind.lose,
       title: switch (_game.end) {
-        PusherEnd.time => '挑战完成',
-        PusherEnd.empty => '硬币用完啦',
-        _ => '本次收获',
+        PusherEnd.time => l10n.gamePusherResultTimeUp,
+        PusherEnd.empty => l10n.gamePusherResultOutOfCoins,
+        _ => l10n.gamePusherResultGain,
       },
-      message: compactResult ? null : '收获了 $score 个币，找准落点再来一局吧！',
+      message: compactResult ? null : l10n.gamePusherResultMessage(score),
       showStars: !compactResult,
       stars: stars,
       newRecord: outcome.newBestScore,
       bestRank: outcome.bestRank,
       stats: [
-        if (compactResult) ('星星', '$stars/3'),
-        ('赢得', '$score'),
-        ('宝石', '${_game.gems}'),
-        ('回收', '${_game.lost}'),
-        ('最高', '$best')
+        if (compactResult) (l10n.commonStarsLabel, '$stars/3'),
+        (l10n.gamePusherLabelWon, '$score'),
+        (l10n.gamePusherLabelGems, '${_game.gems}'),
+        (l10n.gamePusherLabelRecycled, '${_game.lost}'),
+        (l10n.commonBestLabel, '$best')
       ],
     );
     if (!mounted) return;
@@ -267,9 +282,8 @@ class _PusherPageState extends State<PusherPage>
     _dialog = true;
     _ticker.stop();
     _roundWatch.stop();
-    await showRulesSheet(context,
-        title: GameCatalog.pusher.copy(AppLocalizations.of(context)).name,
-        rules: GameCatalog.pusher.copy(AppLocalizations.of(context)).rules);
+    final copy = GameCatalog.pusher.copy(AppLocalizations.of(context));
+    await showRulesSheet(context, title: copy.name, rules: copy.rules);
     if (!mounted) return;
     _dialog = false;
     if (_running && !_paused) _roundWatch.start();
@@ -318,13 +332,14 @@ class _PusherPageState extends State<PusherPage>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final best = AppStore.instance.record(GameCatalog.pusher.id).bestScore ?? 0;
     return Focus(
       focusNode: _focus,
       autofocus: true,
       onKeyEvent: _onKey,
       child: GameScaffold(
-        title: '推币机',
+        title: GameCatalog.pusher.copy(l10n).name,
         scenery: Scenery.candy,
         actions: [
           CandyIconButton(
@@ -374,20 +389,27 @@ class _PusherPageState extends State<PusherPage>
             runSpacing: 6,
             children: [
               CandyChip(
-                  label: '手上 ${_game.ammo}', candy: Candy.sun, fontSize: 16),
+                  label: l10n.gamePusherChipHeld(_game.ammo),
+                  candy: Candy.sun,
+                  fontSize: 16),
               CandyChip(
-                  label: '赢得 ${_game.score}', candy: Candy.mint, fontSize: 16),
+                  label: l10n.gamePusherChipWon(_game.score),
+                  candy: Candy.mint,
+                  fontSize: 16),
               CandyChip(
                   label: _paused
-                      ? '已暂停'
+                      ? l10n.gamePusherChipPaused
                       : _game.settling
-                          ? '等待落币…'
+                          ? l10n.gamePusherChipSettling
                           : _mode == PusherMode.timed
-                              ? '时间 ${_game.remaining.ceil()}'
-                              : '街机 · 不限时',
+                              ? l10n.gamePusherChipTime(_game.remaining.ceil())
+                              : l10n.gamePusherModeEndlessChoice,
                   candy: Candy.ocean,
                   fontSize: 16),
-              CandyChip(label: '最高 $best', candy: Candy.cream, fontSize: 16),
+              CandyChip(
+                  label: l10n.gamePusherChipBest(best),
+                  candy: Candy.cream,
+                  fontSize: 16),
             ],
           ),
         ),
@@ -408,6 +430,7 @@ class _PusherPageState extends State<PusherPage>
                     painter: PusherPainter(
                       game: () => _game,
                       aim: () => _aim,
+                      trayLabel: l10n.gamePusherTrayLabel,
                       frame: _frame,
                     ),
                   ),
@@ -423,10 +446,10 @@ class _PusherPageState extends State<PusherPage>
             children: [
               Text(
                   _paused
-                      ? '点击播放按钮继续'
+                      ? l10n.gamePusherHintPaused
                       : _game.settling
-                          ? '推板归位后结算，请稍候'
-                          : '拖动选落点 · 松手投币 · 侧槽不返币',
+                          ? l10n.gamePusherHintSettling
+                          : l10n.gamePusherHintAim,
                   textAlign: TextAlign.center,
                   style: FunText.caption(size: 12)),
               const SizedBox(height: 6),
@@ -436,7 +459,9 @@ class _PusherPageState extends State<PusherPage>
                 runSpacing: 6,
                 children: [
                   CandyButton(
-                    label: _game.ammo > 0 ? '投币！' : '等待落币',
+                    label: _game.ammo > 0
+                        ? l10n.gamePusherButtonDrop
+                        : l10n.gamePusherButtonWaiting,
                     icon: Icons.paid_rounded,
                     candy: Candy.sun,
                     width: 140,
@@ -446,7 +471,7 @@ class _PusherPageState extends State<PusherPage>
                     onTap: !_paused && _game.canDrop ? _dropAt : null,
                   ),
                   CandyButton(
-                    label: '收币结算',
+                    label: l10n.gamePusherButtonCollect,
                     candy: Candy.mint,
                     width: 104,
                     height: 56,

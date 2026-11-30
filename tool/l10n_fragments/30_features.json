@@ -1,0 +1,628 @@
+{
+  "parentsTitle": {
+    "en": "Parent Center",
+    "zh": "家长中心",
+    "description": "Title of the parent center page."
+  },
+  "parentsSoundSection": {
+    "en": "Sound and haptics",
+    "zh": "声音与震动",
+    "description": "Parent center section title for sound settings."
+  },
+  "parentsSoundEffects": {
+    "en": "Game sounds",
+    "zh": "游戏音效",
+    "description": "Toggle label for game sound effects."
+  },
+  "parentsBackgroundMusic": {
+    "en": "Background music",
+    "zh": "背景音乐",
+    "description": "Toggle label for background music."
+  },
+  "parentsHaptics": {
+    "en": "Haptics",
+    "zh": "触感震动",
+    "description": "Toggle label for vibration feedback."
+  },
+  "parentsVolumeLabel": {
+    "en": "App volume",
+    "zh": "应用音量",
+    "description": "Label of the app volume slider row."
+  },
+  "parentsEyeBreakTitle": {
+    "en": "Eye-break reminder",
+    "zh": "护眼提醒",
+    "description": "Parent center section title for the eye-break reminder."
+  },
+  "parentsEyeBreakDescription": {
+    "en": "When play time reaches the limit, the app reminds your child to rest. A grown-up must unlock to continue.",
+    "zh": "连续游戏到设定时长后，会提醒孩子休息，需要家长解锁才能继续。",
+    "description": "Privacy/eye-break description in the parent center."
+  },
+  "parentsEyeBreakOff": {
+    "en": "Off",
+    "zh": "关闭",
+    "description": "Duration chip that disables the eye-break reminder."
+  },
+  "parentsEyeBreakMinutes": {
+    "en": "{n} min",
+    "zh": "{n} 分钟",
+    "description": "Eye-break duration choice in minutes.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "parentsGameTimeTitle": {
+    "en": "Game time",
+    "zh": "游戏时长",
+    "description": "Parent center section title for play-time statistics."
+  },
+  "parentsPrivacyTitle": {
+    "en": "Privacy and safety",
+    "zh": "隐私与安全",
+    "description": "Parent center section title for privacy notes."
+  },
+  "parentsPrivacyOffline": {
+    "en": "Runs fully offline. No internet and no account needed.",
+    "zh": "完全离线运行，不联网、不需要账号。",
+    "description": "Privacy bullet: offline operation."
+  },
+  "parentsPrivacyNoData": {
+    "en": "No personal information or usage data is collected or uploaded.",
+    "zh": "不收集、不上传任何个人信息或使用数据。",
+    "description": "Privacy bullet: no data collection."
+  },
+  "parentsPrivacyNoAds": {
+    "en": "No ads, no in-app purchases and no external links.",
+    "zh": "没有广告，没有内购，没有外部链接。",
+    "description": "Privacy bullet: no ads or purchases."
+  },
+  "parentsPrivacyLocalRecords": {
+    "en": "Game records stay on this device and can be cleared anytime.",
+    "zh": "游戏记录只保存在本机，可随时清除。",
+    "description": "Privacy bullet: records stay local."
+  },
+  "parentsRecordsTitle": {
+    "en": "Game records",
+    "zh": "游戏记录",
+    "description": "Parent center section title for record actions."
+  },
+  "parentsRecordsSummary": {
+    "en": "So far {stars} stars collected and {rounds} rounds recorded.",
+    "zh": "当前共获得 {stars} 颗星星，已记录 {rounds} 局对局。",
+    "description": "Summary line with total stars and recorded rounds.",
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "parentsExportJson": {
+    "en": "Export JSON",
+    "zh": "导出 JSON",
+    "description": "Button that exports records as JSON."
+  },
+  "parentsImportJson": {
+    "en": "Import JSON",
+    "zh": "导入 JSON",
+    "description": "Button that imports records from JSON."
+  },
+  "parentsClearAllRecords": {
+    "en": "Clear all records",
+    "zh": "清除全部记录",
+    "description": "Button that clears every record."
+  },
+  "parentsClearAllTitle": {
+    "en": "Clear all records?",
+    "zh": "清除全部记录？",
+    "description": "Title of the clear-all confirmation dialog."
+  },
+  "parentsClearAllMessage": {
+    "en": "Stars, best scores and play time will all be erased and cannot be restored.",
+    "zh": "星星、最佳成绩和游戏时长都会被清空，无法恢复。",
+    "description": "Body of the clear-all confirmation dialog."
+  },
+  "parentsClearConfirm": {
+    "en": "Clear",
+    "zh": "清除",
+    "description": "Confirm button of the clear-all dialog."
+  },
+  "parentsPlayTimeZero": {
+    "en": "0 min",
+    "zh": "0 分钟",
+    "description": "Play time of exactly zero."
+  },
+  "parentsPlayTimeUnderMinute": {
+    "en": "Under 1 min",
+    "zh": "不到 1 分钟",
+    "description": "Play time between 1 and 59 seconds."
+  },
+  "parentsPlayTimeMinutes": {
+    "en": "{n} min",
+    "zh": "{n} 分钟",
+    "description": "Play time in whole minutes.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "parentsPlayTimeHours": {
+    "en": "{n} h",
+    "zh": "{n} 小时",
+    "description": "Play time in whole hours.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "parentsPlayTimeHoursMinutes": {
+    "en": "{h} h {m} min",
+    "zh": "{h} 小时 {m} 分钟",
+    "description": "Play time in hours and minutes.",
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "parentsToday": {
+    "en": "Today",
+    "zh": "今天",
+    "description": "Play-time stat label for today."
+  },
+  "parentsLast7Days": {
+    "en": "Last 7 days",
+    "zh": "近 7 天",
+    "description": "Play-time stat label for the last seven days."
+  },
+  "parentsAllTime": {
+    "en": "All time",
+    "zh": "累计",
+    "description": "Play-time stat label for the total."
+  },
+  "parentsPlayTimeTodayTotal": {
+    "en": "Today {today} · All time {total}",
+    "zh": "今天 {today} · 累计 {total}",
+    "description": "Per-game play-time line with today and total values.",
+    "placeholders": {
+      "today": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "parentsPlayTimeFootnote": {
+    "en": "Only counts foreground time inside game screens, stored on this device.",
+    "zh": "仅统计游戏页面内的前台时间，只保存在本机。",
+    "description": "Footnote under the per-game play-time list."
+  },
+  "parentsAppVersion": {
+    "en": "Funme v1.0.0",
+    "zh": "趣玩岛 Funme v1.0.0",
+    "description": "App version line at the bottom of the parent center."
+  },
+  "recordsTitle": {
+    "en": "{name} Records",
+    "zh": "{name}纪录",
+    "description": "Title of the per-game records page.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsImportDone": {
+    "en": "Import complete: {games} games, {rounds} new rounds.",
+    "zh": "导入完成：{games} 款游戏，新增 {rounds} 局纪录",
+    "description": "Snackbar shown after importing records.",
+    "placeholders": {
+      "games": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsClearGameTitle": {
+    "en": "Clear {name} records?",
+    "zh": "清空 {name} 纪录？",
+    "description": "Title of the clear-game-records dialog.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsClearGameMessage": {
+    "en": "This game leaderboard, round history and stars will be erased. Export a JSON backup first.",
+    "zh": "该游戏的最佳榜、每局纪录与星星都会被清空，建议先导出 JSON 备份。",
+    "description": "Body of the clear-game-records dialog."
+  },
+  "recordsClearConfirm": {
+    "en": "Clear",
+    "zh": "清空",
+    "description": "Confirm button of the clear-game-records dialog."
+  },
+  "recordsSummaryPlays": {
+    "en": "Rounds",
+    "zh": "总局数",
+    "description": "Summary ribbon label for total rounds played."
+  },
+  "recordsSummaryReached": {
+    "en": "Reached",
+    "zh": "达标",
+    "description": "Summary ribbon label for reached goals."
+  },
+  "recordsSummaryWins": {
+    "en": "Wins",
+    "zh": "胜场",
+    "description": "Summary ribbon label for wins."
+  },
+  "recordsSummaryBestStars": {
+    "en": "Best stars",
+    "zh": "最高星",
+    "description": "Summary ribbon label for the best star rating."
+  },
+  "recordsSummaryBest": {
+    "en": "Best",
+    "zh": "最佳",
+    "description": "Summary ribbon label for the best result."
+  },
+  "recordsTabBest": {
+    "en": "Best Top 10 ({count})",
+    "zh": "最佳榜 Top 10 ({count})",
+    "description": "Tab label for the best leaderboard.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsTabHistory": {
+    "en": "Round history ({count})",
+    "zh": "每局纪录 ({count})",
+    "description": "Tab label for the round history.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsEmptyBestTitle": {
+    "en": "No best records yet",
+    "zh": "还没有最佳纪录哦",
+    "description": "Empty state title for the best leaderboard."
+  },
+  "recordsEmptyBestSubtitleScore": {
+    "en": "Play a round of {name} and climb the podium!",
+    "zh": "快去玩一局 {name}，冲击冠亚季领奖台吧！",
+    "description": "Empty state subtitle for score games.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsEmptyBestSubtitleWin": {
+    "en": "Win a round of {name} to reach the podium!",
+    "zh": "赢下一局 {name}，就能登上冠亚季领奖台！",
+    "description": "Empty state subtitle for match games.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsPodiumTitle": {
+    "en": "Podium",
+    "zh": "冠亚季领奖台",
+    "description": "Header of the gold/silver/bronze podium panel."
+  },
+  "recordsTop3Title": {
+    "en": "Top 3 details",
+    "zh": "前三名详情",
+    "description": "Header of the top three detail panel."
+  },
+  "recordsRanksFromFourth": {
+    "en": "Ranks 4 – {end}",
+    "zh": "第 4 – {end} 名",
+    "description": "Header of the rank 4 to last panel.",
+    "placeholders": {
+      "end": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsPodiumVacant": {
+    "en": "Open spot",
+    "zh": "虚位以待",
+    "description": "Placeholder on an empty podium position."
+  },
+  "recordsEmptyHistoryTitle": {
+    "en": "No rounds yet",
+    "zh": "还没有对局纪录",
+    "description": "Empty state title for the round history."
+  },
+  "recordsEmptyHistorySubtitle": {
+    "en": "Every finished round is saved on this device so you can look back anytime.",
+    "zh": "每完成一局，结果都会自动保存在本地，方便随时回顾！",
+    "description": "Empty state subtitle for the round history."
+  },
+  "recordsHistoryTitle": {
+    "en": "Round results",
+    "zh": "每局结果纪录",
+    "description": "Header of the round history panel."
+  },
+  "recordsHistoryCount": {
+    "en": "{n} rounds",
+    "zh": "共 {n} 局",
+    "description": "Round count shown next to the history header.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsTopRank": {
+    "en": "Top {rank}",
+    "zh": "Top {rank}",
+    "description": "Chip label for a round inside the top ten.",
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsMetaTime": {
+    "en": "Time {time}",
+    "zh": "用时 {time}",
+    "description": "Meta line fragment with a formatted duration.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsExportTitle": {
+    "en": "Export JSON records",
+    "zh": "导出 JSON 纪录",
+    "description": "Title of the export dialog."
+  },
+  "recordsExportScopeSingle": {
+    "en": "Only {name}",
+    "zh": "仅 {name}",
+    "description": "Export scope pill for one game.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsExportScopeAll": {
+    "en": "All games",
+    "zh": "全部游戏",
+    "description": "Export scope pill for every game."
+  },
+  "recordsChipGames": {
+    "en": "{n} games",
+    "zh": "{n} 款游戏",
+    "description": "Export summary chip with the game count.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsChipBest": {
+    "en": "{n} best",
+    "zh": "{n} 条最佳",
+    "description": "Export summary chip with the best record count.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsChipHistory": {
+    "en": "{n} rounds",
+    "zh": "{n} 局历史",
+    "description": "Export summary chip with the history count.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsExportSavedFile": {
+    "en": "Saved {fileName}",
+    "zh": "已保存 {fileName}",
+    "description": "Export status when the file was written.",
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsExportCancelled": {
+    "en": "Save cancelled",
+    "zh": "已取消保存",
+    "description": "Export status when the user cancelled."
+  },
+  "recordsExportFailed": {
+    "en": "Could not save the file. You can tap Copy JSON instead.",
+    "zh": "保存文件失败，可直接点击“复制 JSON”",
+    "description": "Export error fallback."
+  },
+  "recordsExportCopied": {
+    "en": "JSON copied to clipboard",
+    "zh": "已复制 JSON 到剪贴板",
+    "description": "Status after copying the JSON."
+  },
+  "recordsExportSaving": {
+    "en": "Saving…",
+    "zh": "保存中…",
+    "description": "Busy label on the save button."
+  },
+  "recordsExportSaveFile": {
+    "en": "Save file",
+    "zh": "保存文件",
+    "description": "Save-file button in the export dialog."
+  },
+  "recordsExportCopyJson": {
+    "en": "Copy JSON",
+    "zh": "复制 JSON",
+    "description": "Copy-JSON button in the export dialog."
+  },
+  "recordsImportTitle": {
+    "en": "Import JSON records",
+    "zh": "导入 JSON 纪录",
+    "description": "Title of the import dialog."
+  },
+  "recordsImportReading": {
+    "en": "Reading…",
+    "zh": "读取中…",
+    "description": "Busy label on the choose-file button."
+  },
+  "recordsImportPickFile": {
+    "en": "Choose file",
+    "zh": "选择文件",
+    "description": "Button that opens the file picker."
+  },
+  "recordsImportPaste": {
+    "en": "Paste clipboard",
+    "zh": "粘贴剪贴板",
+    "description": "Button that pastes from the clipboard."
+  },
+  "recordsImportFileLoaded": {
+    "en": "Loaded file: {name}",
+    "zh": "已读取文件：{name}",
+    "description": "Hint shown after reading a file.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsImportFileLoadedNoName": {
+    "en": "JSON file loaded",
+    "zh": "已读取 JSON 文件",
+    "description": "Hint shown after reading a file without a name."
+  },
+  "recordsImportPickFailed": {
+    "en": "Could not open the file. You can paste from the clipboard instead.",
+    "zh": "选择文件失败，可点击“粘贴剪贴板”导入",
+    "description": "Import error fallback when the picker fails."
+  },
+  "recordsImportClipboardEmpty": {
+    "en": "There is no text on the clipboard.",
+    "zh": "剪贴板里没有文本内容",
+    "description": "Import error when the clipboard is empty."
+  },
+  "recordsImportPasted": {
+    "en": "Pasted from clipboard",
+    "zh": "已从剪贴板粘贴",
+    "description": "Hint shown after pasting."
+  },
+  "recordsImportHint": {
+    "en": "Choose a .json file, or paste the exported JSON here…",
+    "zh": "选择 .json 文件，或在此粘贴导出的 JSON 内容…",
+    "description": "Placeholder of the JSON text field."
+  },
+  "recordsImportScopeSingle": {
+    "en": "Only {name}",
+    "zh": "仅导入 {name}",
+    "description": "Import scope pill for one game.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsImportScopeAll": {
+    "en": "Import all {n}",
+    "zh": "导入全部 {n} 款",
+    "description": "Import scope pill for every game in the file.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsImportModeTitle": {
+    "en": "Import mode",
+    "zh": "导入方式",
+    "description": "Label above the import mode choices."
+  },
+  "recordsImportModeMerge": {
+    "en": "Merge (recommended)",
+    "zh": "合并去重（推荐）",
+    "description": "Import mode that merges and dedupes."
+  },
+  "recordsImportModeReplace": {
+    "en": "Replace local records",
+    "zh": "覆盖本地纪录",
+    "description": "Import mode that replaces local records."
+  },
+  "recordsImportConfirm": {
+    "en": "Import",
+    "zh": "确认导入",
+    "description": "Confirm button of the import dialog."
+  },
+  "recordsImportValidated": {
+    "en": "Check passed · {games} games, {rounds} rounds, {bests} best records",
+    "zh": "校验通过 · 共 {games} 款游戏，{rounds} 局历史，{bests} 条最佳",
+    "description": "Validation summary of the parsed import file.",
+    "placeholders": {
+      "games": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      },
+      "bests": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsImportIncluded": {
+    "en": "Includes: {names}",
+    "zh": "包含：{names}",
+    "description": "Line listing the games inside the import file.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsImportMoreGames": {
+    "en": "{list} and {total} games in total",
+    "zh": "{list} 等 {total} 款游戏",
+    "description": "Truncated list of game names in the import file.",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsNameSeparator": {
+    "en": ", ",
+    "zh": "、",
+    "description": "Separator placed between game names."
+  }
+}
