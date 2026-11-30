@@ -98,7 +98,8 @@ class GameCard extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     copy.tagline,
-                    maxLines: 1,
+                    maxLines: 2,
+                    textAlign: TextAlign.center,
                     overflow: TextOverflow.ellipsis,
                     style: FunText.caption(
                         color: Palette.ink.withOpacity(0.75), size: 12),
