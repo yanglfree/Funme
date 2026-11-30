@@ -1706,7 +1706,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get recordsClearGameMessage =>
-      '이 게임의 최고 순위, 판 기록, 별이 모두 지워져요. 먼저 JSON으로 백업해 두세요.';
+      '이 게임의 최고 기록, 게임 기록, 별이 모두 지워져요. 먼저 JSON으로 백업해 두세요.';
 
   @override
   String get recordsClearConfirm => '지우기';
@@ -1728,7 +1728,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String recordsTabBest(int count) {
-    return '최고 순위 10 ($count)';
+    return '베스트 10 ($count)';
   }
 
   @override
@@ -1753,7 +1753,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get recordsPodiumTitle => '시상대';
 
   @override
-  String get recordsTop3Title => '3위까지 자세히';
+  String get recordsTop3Title => '톱 3 자세히';
 
   @override
   String recordsRanksFromFourth(int end) {
