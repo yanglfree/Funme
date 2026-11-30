@@ -14,6 +14,7 @@ import '../../core/widgets/party_frame.dart';
 import '../../core/widgets/sky_background.dart';
 import '../catalog.dart';
 import 'checkers_rules.dart';
+import '../../l10n/l10n.dart';
 
 const _campCandies = [
   Candy.cherry,
@@ -151,7 +152,8 @@ class _CheckersPageState extends State<CheckersPage> {
       scenery: Scenery.grape,
       seats: _seats,
       setupGroups: [
-        ...partySetupGroups(playerCounts: const [2, 3, 4, 6], maxHumans: 4),
+        ...partySetupGroups(AppLocalizations.of(context),
+            playerCounts: const [2, 3, 4, 6], maxHumans: 4),
       ],
       toSetup: (values) => PartySetup.fromMap(values),
       board: ConstrainedBox(

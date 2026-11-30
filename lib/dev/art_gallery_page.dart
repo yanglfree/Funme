@@ -6,6 +6,7 @@ import '../core/game/game_info.dart';
 import '../core/theme/palette.dart';
 import '../core/widgets/game_scaffold.dart';
 import '../games/catalog.dart';
+import '../l10n/l10n.dart';
 
 /// Debug-only page listing every procedural art asset for visual QA.
 class ArtGalleryPage extends StatefulWidget {
@@ -79,7 +80,8 @@ class _ArtGalleryPageState extends State<ArtGalleryPage>
                     ),
                     child: CustomPaint(painter: _Icon(g.icon, _idle)),
                   ),
-                  Text(g.name, style: FunText.caption()),
+                  Text(g.copy(AppLocalizations.of(context)).name,
+                      style: FunText.caption()),
                 ]),
             ],
           ),

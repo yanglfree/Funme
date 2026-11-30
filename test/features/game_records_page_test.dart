@@ -8,8 +8,12 @@ import 'package:funme/core/theme/fun_theme.dart';
 import 'package:funme/features/records/game_records_page.dart';
 import 'package:funme/games/catalog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:funme/l10n/l10n.dart';
 
 Widget _app(Widget home) => MaterialApp(
+      locale: const Locale('zh'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: buildFunTheme(),
       debugShowCheckedModeBanner: false,
       builder: (context, child) =>
@@ -37,7 +41,8 @@ void main() {
 
   testWidgets('renders empty state cleanly when a game has no records',
       (tester) async {
-    await tester.pumpWidget(_app(const GameRecordsPage(info: GameCatalog.snake)));
+    await tester
+        .pumpWidget(_app(const GameRecordsPage(info: GameCatalog.snake)));
     await _settle(tester);
 
     expect(find.text('贪吃蛇纪录'), findsWidgets);
@@ -63,7 +68,8 @@ void main() {
       );
     }
 
-    await tester.pumpWidget(_app(const GameRecordsPage(info: GameCatalog.snake)));
+    await tester
+        .pumpWidget(_app(const GameRecordsPage(info: GameCatalog.snake)));
     await _settle(tester);
 
     expect(find.byKey(const ValueKey('records-podium')), findsOneWidget);
@@ -178,7 +184,8 @@ void main() {
     expect(find.text('4096 分'), findsWidgets);
   });
 
-  test('RecordFileTransfer returns unsupported gracefully when no plugin exists',
+  test(
+      'RecordFileTransfer returns unsupported gracefully when no plugin exists',
       () async {
     final exp = await RecordFileTransfer.exportJsonFile(
       fileName: 'test.json',

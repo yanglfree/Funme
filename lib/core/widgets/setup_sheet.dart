@@ -7,6 +7,7 @@ import '../theme/palette.dart';
 import 'candy_button.dart';
 import 'candy_panel.dart';
 import 'pressable.dart';
+import '../../l10n/l10n.dart';
 
 @immutable
 class SetupChoice {
@@ -33,37 +34,40 @@ class SetupGroup {
 }
 
 /// Standard groups for a two-sided match: mode, AI level and who starts.
-List<SetupGroup> duelSetupGroups({
-  String humanFirstLabel = '我先走',
-  String aiFirstLabel = '电脑先走',
+List<SetupGroup> duelSetupGroups(
+  AppLocalizations l10n, {
+  String? humanFirstLabel,
+  String? aiFirstLabel,
 }) {
   bool vsAi(Map<String, String> v) => v['mode'] == PlayMode.vsAi.name;
   return [
     SetupGroup(
       key: 'mode',
-      title: '对战方式',
+      title: l10n.setupModeTitle,
       choices: [
-        SetupChoice(PlayMode.vsAi.name, '和电脑玩', candy: Candy.ocean),
-        SetupChoice(PlayMode.duo.name, '两人对战', candy: Candy.berry),
+        SetupChoice(PlayMode.vsAi.name, l10n.setupVsAi, candy: Candy.ocean),
+        SetupChoice(PlayMode.duo.name, l10n.setupDuo, candy: Candy.berry),
       ],
     ),
     SetupGroup(
       key: 'level',
-      title: '电脑难度',
+      title: l10n.setupLevelTitle,
       visibleWhen: vsAi,
       choices: [
-        SetupChoice(AiLevel.easy.name, '简单 ★', candy: Candy.mint),
-        SetupChoice(AiLevel.normal.name, '普通 ★★', candy: Candy.sun),
-        SetupChoice(AiLevel.hard.name, '困难 ★★★', candy: Candy.cherry),
+        SetupChoice(AiLevel.easy.name, l10n.levelEasy, candy: Candy.mint),
+        SetupChoice(AiLevel.normal.name, l10n.levelNormal, candy: Candy.sun),
+        SetupChoice(AiLevel.hard.name, l10n.levelHard, candy: Candy.cherry),
       ],
     ),
     SetupGroup(
       key: 'first',
-      title: '谁先走',
+      title: l10n.setupFirstTitle,
       visibleWhen: vsAi,
       choices: [
-        SetupChoice('human', humanFirstLabel, candy: Candy.sun),
-        SetupChoice('ai', aiFirstLabel, candy: Candy.grape),
+        SetupChoice('human', humanFirstLabel ?? l10n.setupHumanFirst,
+            candy: Candy.sun),
+        SetupChoice('ai', aiFirstLabel ?? l10n.setupAiFirst,
+            candy: Candy.grape),
       ],
     ),
   ];
@@ -74,7 +78,7 @@ Future<Map<String, String>?> showSetupSheet(
   required String title,
   required List<SetupGroup> groups,
   required Map<String, String> initial,
-  String startLabel = '开始游戏',
+  String? startLabel,
 }) {
   return showModalBottomSheet<Map<String, String>>(
     context: context,
@@ -101,7 +105,7 @@ class _SetupSheet extends StatefulWidget {
   final String title;
   final List<SetupGroup> groups;
   final Map<String, String> initial;
-  final String startLabel;
+  final String? startLabel;
 
   @override
   State<_SetupSheet> createState() => _SetupSheetState();
@@ -117,6 +121,7 @@ class _SetupSheetState extends State<_SetupSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final visible = widget.groups
         .where((g) => g.visibleWhen?.call(_values) ?? true)
         .toList();
@@ -197,7 +202,7 @@ class _SetupSheetState extends State<_SetupSheet> {
                 ),
                 SizedBox(height: wide ? 12 : 18),
                 CandyButton(
-                  label: widget.startLabel,
+                  label: widget.startLabel ?? l10n.commonStart,
                   icon: Icons.play_arrow_rounded,
                   candy: Candy.mint,
                   height: 60,

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../features/records/game_records_page.dart';
 import '../game/game_info.dart';
+import '../game/duel.dart';
 import '../game/party.dart';
 import '../layout/side_panel_scope.dart';
 import '../storage/app_store.dart';
@@ -14,6 +15,7 @@ import 'particles.dart';
 import 'result_overlay.dart';
 import 'setup_sheet.dart';
 import 'sky_background.dart';
+import '../../l10n/l10n.dart';
 
 @immutable
 class PartySeat {
@@ -98,7 +100,7 @@ class _PartyGameFrameState<S, M> extends State<PartyGameFrame<S, M>> {
     final initial = {for (final e in raw.entries) e.key: '${e.value}'};
     final result = await showSetupSheet(
       context,
-      title: widget.info.name,
+      title: widget.info.copy(AppLocalizations.of(context)).name,
       groups: widget.setupGroups,
       initial: initial,
     );
@@ -158,6 +160,7 @@ class _PartyGameFrameState<S, M> extends State<PartyGameFrame<S, M>> {
 
   Future<void> _showResult(PartyOutcome outcome) async {
     _roundWatch.stop();
+    final l10n = AppLocalizations.of(context);
     final seats = widget.seats();
     final humans = _c.setup.humans;
     final winnerHuman = !_c.isAi(outcome.winner);
@@ -180,11 +183,12 @@ class _PartyGameFrameState<S, M> extends State<PartyGameFrame<S, M>> {
       moves: moves,
       durationSeconds: elapsed > 0 ? elapsed : null,
       mode: hasAi
-          ? '${_c.seatCount}人·${_c.setup.level.label}'
-          : '${_c.seatCount}人同屏',
+          ? l10n.partySeatsWithLevel(
+              _c.seatCount, aiLevelLabel(l10n, _c.setup.level))
+          : l10n.partySameScreen(_c.seatCount),
       summary: outcome.reason.isEmpty
-          ? '$name获胜'
-          : '$name获胜 · ${outcome.reason}',
+          ? l10n.commonWinsSimple(name)
+          : l10n.commonWinsReason(name, outcome.reason),
       stats: {
         'seats': _c.seatCount,
         'humans': humans,
@@ -193,10 +197,12 @@ class _PartyGameFrameState<S, M> extends State<PartyGameFrame<S, M>> {
       },
     );
     final title = kind == ResultKind.lose
-        ? '差一点点！'
-        : (humans == 1 && winnerHuman ? '你赢啦！' : '$name赢啦！');
+        ? l10n.commonSoClose
+        : (humans == 1 && winnerHuman
+            ? l10n.commonYouWin
+            : l10n.commonWins(name));
     final message = kind == ResultKind.lose
-        ? '$name抢先了一步，再试一次吧～'
+        ? l10n.partyGotThereFirst(name)
         : (outcome.reason.isEmpty ? null : outcome.reason);
     final action = await showResultOverlay(
       context,
@@ -221,10 +227,11 @@ class _PartyGameFrameState<S, M> extends State<PartyGameFrame<S, M>> {
 
   @override
   Widget build(BuildContext context) {
+    final copy = widget.info.copy(AppLocalizations.of(context));
     return GameScaffold(
-      title: widget.info.name,
+      title: copy.name,
       scenery: widget.scenery,
-      rules: widget.info.rules,
+      rules: copy.rules,
       onRecords: _openRecords,
       onRestart: _openSetup,
       onConfirmRestart: _confirmRestart,
@@ -253,18 +260,19 @@ class _SeatsBar<S, M> extends StatelessWidget {
   final PartyController<S, M> controller;
   final List<PartySeat> seats;
 
-  String _role(int seat) {
-    if (controller.isAi(seat)) return '电脑';
-    if (controller.setup.humans == 1) return '你';
+  String _role(AppLocalizations l10n, int seat) {
+    if (controller.isAi(seat)) return l10n.commonComputer;
+    if (controller.setup.humans == 1) return l10n.commonYou;
     var n = 0;
     for (var i = 0; i <= seat; i++) {
       if (!controller.isAi(i)) n++;
     }
-    return '玩家$n';
+    return l10n.commonPlayer(n);
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final active =
         controller.started && controller.outcome == null ? controller.turn : -1;
     final count = seats.length;
@@ -287,7 +295,7 @@ class _SeatsBar<S, M> extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 3),
                       child: _SeatChip(
                         seat: seats[i],
-                        role: _role(i),
+                        role: _role(l10n, i),
                         active: i == active,
                         thinking: i == active && controller.thinking,
                         compact: !stacked && (perRow >= 4 || count > 4),
@@ -319,6 +327,7 @@ class _SeatChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return AnimatedScale(
       scale: active ? 1.0 : 0.9,
       duration: const Duration(milliseconds: 300),
@@ -353,7 +362,7 @@ class _SeatChip extends StatelessWidget {
                     style: FunText.body(size: compact ? 12 : 14),
                   ),
                   Text(
-                    thinking ? '思考中…' : role,
+                    thinking ? l10n.commonThinking : role,
                     maxLines: 1,
                     overflow: TextOverflow.clip,
                     style: FunText.caption(
@@ -372,31 +381,35 @@ class _SeatChip extends StatelessWidget {
 
 /// Standard setup groups for seat games.
 List<SetupGroup> partySetupGroups(
-    {required List<int> playerCounts, int maxHumans = 4}) {
+  AppLocalizations l10n, {
+  required List<int> playerCounts,
+  int maxHumans = 4,
+}) {
   return [
     SetupGroup(
       key: 'players',
-      title: '几个人玩',
+      title: l10n.partySeatsTitle,
       choices: [
         for (final n in playerCounts)
-          SetupChoice('$n', '$n 人', candy: Candy.ocean),
+          SetupChoice('$n', l10n.partyPlayerCount(n), candy: Candy.ocean),
       ],
     ),
     SetupGroup(
       key: 'humans',
-      title: '其中真人玩家',
+      title: l10n.partyHumansTitle,
       choices: [
         for (var n = 1; n <= maxHumans; n++)
-          SetupChoice('$n', n == 1 ? '只有我' : '$n 位小朋友', candy: Candy.berry),
+          SetupChoice('$n', n == 1 ? l10n.partyOnlyMe : l10n.partyKidsCount(n),
+              candy: Candy.berry),
       ],
     ),
-    const SetupGroup(
+    SetupGroup(
       key: 'level',
-      title: '电脑难度',
+      title: l10n.setupLevelTitle,
       choices: [
-        SetupChoice('easy', '简单 ★', candy: Candy.mint),
-        SetupChoice('normal', '普通 ★★', candy: Candy.sun),
-        SetupChoice('hard', '困难 ★★★', candy: Candy.cherry),
+        SetupChoice(AiLevel.easy.name, l10n.levelEasy, candy: Candy.mint),
+        SetupChoice(AiLevel.normal.name, l10n.levelNormal, candy: Candy.sun),
+        SetupChoice(AiLevel.hard.name, l10n.levelHard, candy: Candy.cherry),
       ],
     ),
   ];

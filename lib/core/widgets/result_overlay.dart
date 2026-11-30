@@ -11,6 +11,7 @@ import 'candy_button.dart';
 import 'candy_panel.dart';
 import 'outlined_text.dart';
 import 'particles.dart';
+import '../../l10n/l10n.dart';
 
 enum ResultKind { win, lose, draw }
 
@@ -145,14 +146,16 @@ class _ResultViewState extends State<_ResultView>
         ResultKind.draw => MascotMood.happy,
       };
 
-  String _recordBadgeLabel() {
+  String _recordBadgeLabel(AppLocalizations l10n) {
     final rank = widget.bestRank;
     if (rank == 1) {
-      return widget.newRecord ? '新纪录 · 冠军！' : '登上冠军奖台！';
+      return widget.newRecord
+          ? l10n.resultNewRecordChampion
+          : l10n.resultChampion;
     }
-    if (rank == 2) return '登上亚军奖台！';
-    if (rank == 3) return '登上季军奖台！';
-    return '新纪录！';
+    if (rank == 2) return l10n.resultRunnerUp;
+    if (rank == 3) return l10n.resultThird;
+    return l10n.resultNewRecord;
   }
 
   Widget _star(int index) {
@@ -175,6 +178,7 @@ class _ResultViewState extends State<_ResultView>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final compact = MediaQuery.sizeOf(context).height < 460;
     final mascotSize = compact ? 82.0 : 112.0;
     final topOffset = compact ? 40.0 : 58.0;
@@ -222,7 +226,7 @@ class _ResultViewState extends State<_ResultView>
                                   widget.bestRank! <= 3)) ...[
                             SizedBox(height: compact ? 6 : 10),
                             CandyChip(
-                              label: _recordBadgeLabel(),
+                              label: _recordBadgeLabel(l10n),
                               candy: widget.bestRank == 1 || widget.newRecord
                                   ? Candy.berry
                                   : Candy.orange,
@@ -270,7 +274,7 @@ class _ResultViewState extends State<_ResultView>
                             children: [
                               Expanded(
                                 child: CandyButton(
-                                  label: '回首页',
+                                  label: l10n.commonHome,
                                   icon: Icons.home_rounded,
                                   candy: Candy.cream,
                                   height: buttonHeight,
@@ -282,7 +286,7 @@ class _ResultViewState extends State<_ResultView>
                               const SizedBox(width: 10),
                               Expanded(
                                 child: CandyButton(
-                                  label: '再来一局',
+                                  label: l10n.commonPlayAgain,
                                   icon: Icons.replay_rounded,
                                   candy: widget.nextLabel == null
                                       ? Candy.sun

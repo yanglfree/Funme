@@ -5,23 +5,14 @@ import 'package:flutter/foundation.dart';
 import '../audio/sound_service.dart';
 import '../feedback/fx.dart';
 
-enum PlayMode {
-  vsAi('人机对战'),
-  duo('双人对战');
-
-  const PlayMode(this.label);
-
-  final String label;
-}
+enum PlayMode { vsAi, duo }
 
 enum AiLevel {
-  easy('简单', 1),
-  normal('普通', 2),
-  hard('困难', 3);
+  easy(1),
+  normal(2),
+  hard(3);
 
-  const AiLevel(this.label, this.stars);
-
-  final String label;
+  const AiLevel(this.stars);
 
   /// Stars awarded for beating the AI at this level.
   final int stars;
@@ -138,7 +129,8 @@ abstract class DuelController<S, M> extends ChangeNotifier {
   bool restoreSession(Map<String, dynamic> data) => false;
 
   /// Restores a previously saved match session.
-  void restore(DuelSetup setup, S state, {M? lastMove, List<(S, M?)>? history}) {
+  void restore(DuelSetup setup, S state,
+      {M? lastMove, List<(S, M?)>? history}) {
     _setup = setup;
     _generation++;
     _state = state;

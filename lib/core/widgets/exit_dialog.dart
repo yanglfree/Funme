@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../art/mascot.dart';
 import '../theme/palette.dart';
+import '../../l10n/l10n.dart';
 import 'candy_button.dart';
 import 'candy_panel.dart';
 
@@ -11,14 +12,17 @@ Future<bool> showExitGameDialog(BuildContext context) async {
   final result = await showDialog<bool>(
     context: context,
     barrierDismissible: true,
-    builder: (context) => const _ConfirmGameDialog(
-      title: '要退出游戏吗？',
-      message: '别担心，你的游戏进度已自动保存～\n下次进入时可以继续玩哦！',
-      confirmLabel: '退出',
-      confirmCandy: Candy.slate,
-      confirmForeground: Palette.ink,
-      cancelLabel: '继续玩',
-    ),
+    builder: (context) {
+      final l10n = AppLocalizations.of(context);
+      return _ConfirmGameDialog(
+        title: l10n.exitGameTitle,
+        message: l10n.exitGameMessage,
+        confirmLabel: l10n.commonExit,
+        confirmCandy: Candy.slate,
+        confirmForeground: Palette.ink,
+        cancelLabel: l10n.commonKeepPlaying,
+      );
+    },
   );
   return result ?? false;
 }
@@ -29,14 +33,17 @@ Future<bool> showRestartGameDialog(BuildContext context) async {
   final result = await showDialog<bool>(
     context: context,
     barrierDismissible: true,
-    builder: (context) => const _ConfirmGameDialog(
-      title: '要重新开始吗？',
-      message: '当前对局进度将会重置，\n确定要重新开始一局吗？',
-      confirmLabel: '重新开始',
-      confirmCandy: Candy.cherry,
-      confirmForeground: Colors.white,
-      cancelLabel: '继续玩',
-    ),
+    builder: (context) {
+      final l10n = AppLocalizations.of(context);
+      return _ConfirmGameDialog(
+        title: l10n.restartGameTitle,
+        message: l10n.restartGameMessage,
+        confirmLabel: l10n.commonRestart,
+        confirmCandy: Candy.cherry,
+        confirmForeground: Colors.white,
+        cancelLabel: l10n.commonKeepPlaying,
+      );
+    },
   );
   return result ?? false;
 }
@@ -81,8 +88,8 @@ class _ConfirmGameDialog extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 message,
-                style:
-                    FunText.body(size: 15, color: Palette.ink.withOpacity(0.75)),
+                style: FunText.body(
+                    size: 15, color: Palette.ink.withOpacity(0.75)),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 20),

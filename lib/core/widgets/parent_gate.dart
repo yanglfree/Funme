@@ -7,11 +7,11 @@ import '../feedback/fx.dart';
 import '../theme/palette.dart';
 import 'candy_button.dart';
 import 'candy_panel.dart';
+import '../../l10n/l10n.dart';
 
 /// Simple parental gate: a multiplication young kids can't answer yet.
 /// Resolves to `true` only when answered correctly.
-Future<bool> showParentGate(BuildContext context,
-    {String reason = '进入家长中心'}) async {
+Future<bool> showParentGate(BuildContext context, {String? reason}) async {
   final ok = await showDialog<bool>(
     context: context,
     barrierColor: Palette.ink.withOpacity(0.5),
@@ -30,10 +30,10 @@ Future<bool> showParentGate(BuildContext context,
 
 /// The gate itself, embeddable outside of a dialog (e.g. the rest overlay).
 class ParentGatePanel extends StatefulWidget {
-  const ParentGatePanel(
-      {super.key, required this.reason, required this.onDone});
+  const ParentGatePanel({super.key, this.reason, required this.onDone});
 
-  final String reason;
+  /// Optional context line; defaults to the localized parent-center reason.
+  final String? reason;
   final ValueChanged<bool> onDone;
 
   @override
@@ -94,6 +94,7 @@ class _ParentGatePanelState extends State<ParentGatePanel>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     // Fixed 340-wide layout, scaled down when the viewport is shorter than the
     // keypad (landscape tablets / phones) instead of overflowing.
     return FittedBox(
@@ -118,8 +119,9 @@ class _ParentGatePanelState extends State<ParentGatePanel>
                 children: [
                   const Icon(Icons.lock_rounded, color: Palette.ink, size: 36),
                   const SizedBox(height: 6),
-                  Text('请家长回答', style: FunText.title()),
-                  Text(widget.reason, style: FunText.caption()),
+                  Text(l10n.parentGateTitle, style: FunText.title()),
+                  Text(widget.reason ?? l10n.parentGateReasonDefault,
+                      style: FunText.caption()),
                   const SizedBox(height: 12),
                   Text('$_a × $_b = ${_input.isEmpty ? '?' : _input}',
                       style: FunText.display(size: 32)),
@@ -162,8 +164,8 @@ class _ParentGatePanelState extends State<ParentGatePanel>
                   const SizedBox(height: 8),
                   TextButton(
                     onPressed: () => widget.onDone(false),
-                    child:
-                        Text('取消', style: FunText.body(color: Palette.inkSoft)),
+                    child: Text(l10n.commonCancel,
+                        style: FunText.body(color: Palette.inkSoft)),
                   ),
                 ],
               ),

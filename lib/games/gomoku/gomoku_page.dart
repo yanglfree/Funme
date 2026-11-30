@@ -12,6 +12,7 @@ import '../../core/widgets/setup_sheet.dart';
 import '../../core/widgets/sky_background.dart';
 import '../catalog.dart';
 import 'gomoku_rules.dart';
+import '../../l10n/l10n.dart';
 
 class GomokuController extends DuelController<GomokuState, int> {
   int boardSize = 13;
@@ -47,9 +48,8 @@ class GomokuController extends DuelController<GomokuState, int> {
   @override
   Map<String, dynamic>? saveSession() {
     if (!started || outcome != null) return null;
-    final hist = history.length > 40
-        ? history.sublist(history.length - 40)
-        : history;
+    final hist =
+        history.length > 40 ? history.sublist(history.length - 40) : history;
     return {
       'setup': setup.toMap(),
       'boardSize': boardSize,
@@ -75,8 +75,7 @@ class GomokuController extends DuelController<GomokuState, int> {
     try {
       final setupRaw = data['setup'];
       if (setupRaw is! Map) return false;
-      final restoredSetup =
-          DuelSetup.fromMap(setupRaw.cast<String, dynamic>());
+      final restoredSetup = DuelSetup.fromMap(setupRaw.cast<String, dynamic>());
       boardSize = data['boardSize'] as int? ?? 13;
       final cells = (data['cells'] as List).cast<int>();
       final turn = data['turn'] as int;
@@ -153,7 +152,7 @@ class _GomokuPageState extends State<GomokuPage> {
         DuelSide('白棋', StoneToken(1), candy: Candy.cream),
       ],
       setupGroups: [
-        ...duelSetupGroups(),
+        ...duelSetupGroups(AppLocalizations.of(context)),
         const SetupGroup(
           key: 'size',
           title: '棋盘大小',

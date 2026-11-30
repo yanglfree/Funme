@@ -7,12 +7,17 @@ import 'package:funme/games/merge2048/merge2048_page.dart';
 import 'package:funme/games/pusher/pusher_page.dart';
 import 'package:funme/games/sudoku/sudoku_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:funme/l10n/l10n.dart';
 
 Future<void> _open(WidgetTester tester, Widget page) async {
   tester.view.physicalSize = const Size(780, 1600);
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(MaterialApp(home: page));
+  await tester.pumpWidget(MaterialApp(
+      locale: const Locale('zh'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: page));
   await tester.pump(); // post-frame callback pushes the setup sheet
   await tester.pump(const Duration(seconds: 1));
   final start = find.text('开始游戏');
@@ -74,8 +79,8 @@ void main() {
 
   testWidgets('sudoku and 2048 support multi-step undo without redo',
       (tester) async {
-    CandyIconButton iconBtn(IconData icon) => tester.widget<CandyIconButton>(
-        find.widgetWithIcon(CandyIconButton, icon));
+    CandyIconButton iconBtn(IconData icon) => tester
+        .widget<CandyIconButton>(find.widgetWithIcon(CandyIconButton, icon));
 
     // Sudoku: two hints record two steps -> two undos disable undo; no redo button.
     await _open(tester, const SudokuPage());

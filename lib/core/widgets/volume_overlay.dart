@@ -7,6 +7,7 @@ import '../art/shapes.dart';
 import '../audio/volume_keys.dart';
 import '../storage/app_store.dart';
 import '../theme/palette.dart';
+import '../../l10n/l10n.dart';
 
 /// Draws the cartoon volume panel over the whole app whenever volume changes.
 class VolumeOverlay extends StatefulWidget {
@@ -114,8 +115,9 @@ class _VolumePanel extends StatelessWidget {
     final percent = switchedOff ? 0 : (volume * 100).round().clamp(0, 100);
     final exactNotches =
         switchedOff ? 0.0 : (volume * _notches).clamp(0.0, _notches.toDouble());
-    final speakerLevel =
-        percent == 0 ? 0 : ((percent * _notches) / 100).ceil().clamp(1, _notches);
+    final speakerLevel = percent == 0
+        ? 0
+        : ((percent * _notches) / 100).ceil().clamp(1, _notches);
     final candy = percent >= 80
         ? Candy.cherry
         : percent >= 40
@@ -143,8 +145,7 @@ class _VolumePanel extends StatelessWidget {
             SizedBox(
               width: 124,
               height: 22,
-              child:
-                  CustomPaint(painter: _NotchesPainter(exactNotches, candy)),
+              child: CustomPaint(painter: _NotchesPainter(exactNotches, candy)),
             ),
             const SizedBox(width: 8),
             SizedBox(
@@ -152,7 +153,9 @@ class _VolumePanel extends StatelessWidget {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
-                  switchedOff ? '已关' : '$percent',
+                  switchedOff
+                      ? AppLocalizations.of(context).volumeOff
+                      : '$percent',
                   textAlign: TextAlign.center,
                   style: FunText.title(
                     size: 16,

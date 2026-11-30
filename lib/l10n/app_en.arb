@@ -1,0 +1,680 @@
+{
+  "@@locale": "en",
+  "appTitle": "Funme",
+  "@appTitle": {
+    "description": "Application name."
+  },
+  "homeGreetingLateNight": "It's late. Time for bed!",
+  "@homeGreetingLateNight": {
+    "description": "Greeting shown on the home screen at night."
+  },
+  "homeGreetingMorning": "Good morning! What shall we play?",
+  "@homeGreetingMorning": {
+    "description": "Morning greeting on the home screen."
+  },
+  "homeGreetingNoon": "Lunchtime! Don't forget a nap.",
+  "@homeGreetingNoon": {
+    "description": "Midday greeting on the home screen."
+  },
+  "homeGreetingAfternoon": "Good afternoon! Ready for a challenge?",
+  "@homeGreetingAfternoon": {
+    "description": "Afternoon greeting on the home screen."
+  },
+  "homeGreetingEvening": "Good evening! One more round?",
+  "@homeGreetingEvening": {
+    "description": "Evening greeting on the home screen."
+  },
+  "homeCategoryAll": "All",
+  "@homeCategoryAll": {
+    "description": "Category filter chip that shows every game."
+  },
+  "categoryBoard": "Board",
+  "@categoryBoard": {
+    "description": "Game category label."
+  },
+  "categoryPuzzle": "Puzzle",
+  "@categoryPuzzle": {
+    "description": "Game category label."
+  },
+  "categoryArcade": "Arcade",
+  "@categoryArcade": {
+    "description": "Game category label."
+  },
+  "commonStart": "Start",
+  "@commonStart": {
+    "description": "Primary button that starts a game."
+  },
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "description": "Generic cancel button."
+  },
+  "commonGotIt": "Got it",
+  "@commonGotIt": {
+    "description": "Dismiss button on the rules sheet."
+  },
+  "commonKeepPlaying": "Keep playing",
+  "@commonKeepPlaying": {
+    "description": "Button that dismisses the exit confirmation."
+  },
+  "commonExit": "Quit",
+  "@commonExit": {
+    "description": "Button that confirms leaving a game."
+  },
+  "commonRestart": "Restart",
+  "@commonRestart": {
+    "description": "Button that confirms restarting a game."
+  },
+  "commonHome": "Home",
+  "@commonHome": {
+    "description": "Result screen button that returns home."
+  },
+  "commonPlayAgain": "Play again",
+  "@commonPlayAgain": {
+    "description": "Result screen button that starts another round."
+  },
+  "commonUndo": "Undo",
+  "@commonUndo": {
+    "description": "Undo button in board games."
+  },
+  "commonHint": "Hint",
+  "@commonHint": {
+    "description": "Hint button in board games."
+  },
+  "commonThinking": "Thinking…",
+  "@commonThinking": {
+    "description": "Placeholder while the computer thinks."
+  },
+  "commonComputer": "Computer",
+  "@commonComputer": {
+    "description": "Name of the computer opponent."
+  },
+  "commonYou": "You",
+  "@commonYou": {
+    "description": "Name of the human player."
+  },
+  "commonPlayer": "Player {n}",
+  "@commonPlayer": {
+    "description": "Default name for a human player seat.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "commonDraw": "Draw",
+  "@commonDraw": {
+    "description": "Outcome label for a tie."
+  },
+  "commonDrawExclaim": "It's a draw!",
+  "@commonDrawExclaim": {
+    "description": "Result title for a tie."
+  },
+  "commonYouWin": "You win!",
+  "@commonYouWin": {
+    "description": "Result title when the human wins."
+  },
+  "commonSoClose": "So close!",
+  "@commonSoClose": {
+    "description": "Result title when the human loses."
+  },
+  "commonTryAgain": "Try again!",
+  "@commonTryAgain": {
+    "description": "Encouragement message after a loss."
+  },
+  "commonWins": "{name} wins!",
+  "@commonWins": {
+    "description": "Result title when a named side wins.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commonWinsReason": "{name} wins · {reason}",
+  "@commonWinsReason": {
+    "description": "Result title with the winning reason.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "commonWinsSimple": "{name} wins",
+  "@commonWinsSimple": {
+    "description": "Compact status label for the winning side.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commonThinkingRole": "{role} is thinking…",
+  "@commonThinkingRole": {
+    "description": "Seat badge while the computer thinks.",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "commonTurnRole": "{role} · Your turn",
+  "@commonTurnRole": {
+    "description": "Seat badge prompting the human to move.",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "commonHowToPlay": "{title} · How to play",
+  "@commonHowToPlay": {
+    "description": "Title of the rules sheet.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "commonScoreLabel": "Score",
+  "@commonScoreLabel": {
+    "description": "Stat chip label."
+  },
+  "commonBestLabel": "Best",
+  "@commonBestLabel": {
+    "description": "Stat chip label for the best score."
+  },
+  "commonTimeLabel": "Time",
+  "@commonTimeLabel": {
+    "description": "Stat chip label for elapsed time."
+  },
+  "commonLevelLabel": "Level",
+  "@commonLevelLabel": {
+    "description": "Stat chip label for difficulty."
+  },
+  "commonHintsLabel": "Hints",
+  "@commonHintsLabel": {
+    "description": "Stat chip label for hint count."
+  },
+  "commonMovesLabel": "Moves",
+  "@commonMovesLabel": {
+    "description": "Stat chip label for move count."
+  },
+  "commonStarsLabel": "Stars",
+  "@commonStarsLabel": {
+    "description": "Stat chip label for star rating."
+  },
+  "commonPointsLabel": "Points",
+  "@commonPointsLabel": {
+    "description": "Stat chip label for points."
+  },
+  "commonFruitLabel": "Fruit",
+  "@commonFruitLabel": {
+    "description": "Stat chip label for fruit eaten."
+  },
+  "commonLengthLabel": "Length",
+  "@commonLengthLabel": {
+    "description": "Stat chip label for snake length."
+  },
+  "commonMaxLabel": "Max",
+  "@commonMaxLabel": {
+    "description": "Stat chip label for the biggest tile."
+  },
+  "commonResultWin": "Win",
+  "@commonResultWin": {
+    "description": "Record outcome label."
+  },
+  "commonResultDraw": "Draw",
+  "@commonResultDraw": {
+    "description": "Record outcome label."
+  },
+  "commonResultLose": "Loss",
+  "@commonResultLose": {
+    "description": "Record outcome label."
+  },
+  "commonChampion": "Champion",
+  "@commonChampion": {
+    "description": "Leaderboard podium label."
+  },
+  "commonRunnerUp": "Runner-up",
+  "@commonRunnerUp": {
+    "description": "Leaderboard podium label."
+  },
+  "commonThirdPlace": "Third place",
+  "@commonThirdPlace": {
+    "description": "Leaderboard podium label."
+  },
+  "exitGameTitle": "Leave the game?",
+  "@exitGameTitle": {
+    "description": "Title of the quit confirmation dialog."
+  },
+  "exitGameMessage": "Don't worry, your progress is saved automatically.\nCome back anytime to continue!",
+  "@exitGameMessage": {
+    "description": "Body of the quit confirmation dialog."
+  },
+  "restartGameTitle": "Start over?",
+  "@restartGameTitle": {
+    "description": "Title of the restart confirmation dialog."
+  },
+  "restartGameMessage": "The current round will be reset.\nDo you want to start a new game?",
+  "@restartGameMessage": {
+    "description": "Body of the restart confirmation dialog."
+  },
+  "parentGateTitle": "For grown-ups",
+  "@parentGateTitle": {
+    "description": "Title of the parent gate."
+  },
+  "parentGateReasonDefault": "Enter Parent Center",
+  "@parentGateReasonDefault": {
+    "description": "Default reason shown in the parent gate."
+  },
+  "parentGateReasonContinue": "Continue playing",
+  "@parentGateReasonContinue": {
+    "description": "Reason shown when unlocking extra play time."
+  },
+  "volumeOff": "Off",
+  "@volumeOff": {
+    "description": "Volume overlay label when sound is muted."
+  },
+  "resultNewRecordChampion": "New record · Champion!",
+  "@resultNewRecordChampion": {
+    "description": "Result badge for a new best score at rank 1."
+  },
+  "resultChampion": "Champion podium!",
+  "@resultChampion": {
+    "description": "Result badge for reaching rank 1."
+  },
+  "resultRunnerUp": "Runner-up podium!",
+  "@resultRunnerUp": {
+    "description": "Result badge for reaching rank 2."
+  },
+  "resultThird": "Third-place podium!",
+  "@resultThird": {
+    "description": "Result badge for reaching rank 3."
+  },
+  "resultNewRecord": "New record!",
+  "@resultNewRecord": {
+    "description": "Result badge for any other new record."
+  },
+  "setupModeTitle": "Match mode",
+  "@setupModeTitle": {
+    "description": "Setup sheet group title."
+  },
+  "setupVsAi": "Vs computer",
+  "@setupVsAi": {
+    "description": "Setup choice."
+  },
+  "setupDuo": "Two players",
+  "@setupDuo": {
+    "description": "Setup choice."
+  },
+  "setupLevelTitle": "Computer level",
+  "@setupLevelTitle": {
+    "description": "Setup sheet group title."
+  },
+  "setupFirstTitle": "Who goes first",
+  "@setupFirstTitle": {
+    "description": "Setup sheet group title."
+  },
+  "setupHumanFirst": "Me first",
+  "@setupHumanFirst": {
+    "description": "Setup choice."
+  },
+  "setupAiFirst": "Computer first",
+  "@setupAiFirst": {
+    "description": "Setup choice."
+  },
+  "levelEasy": "Easy ★",
+  "@levelEasy": {
+    "description": "Computer difficulty."
+  },
+  "levelNormal": "Normal ★★",
+  "@levelNormal": {
+    "description": "Computer difficulty."
+  },
+  "levelHard": "Hard ★★★",
+  "@levelHard": {
+    "description": "Computer difficulty."
+  },
+  "modeVsAi": "Vs computer",
+  "@modeVsAi": {
+    "description": "Match mode name."
+  },
+  "modeDuo": "Two players",
+  "@modeDuo": {
+    "description": "Match mode name."
+  },
+  "modeVsAiWithLevel": "Vs AI · {level}",
+  "@modeVsAiWithLevel": {
+    "description": "Compact match mode label with AI difficulty.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "partySeatsTitle": "How many players?",
+  "@partySeatsTitle": {
+    "description": "Setup sheet group title."
+  },
+  "partyHumansTitle": "Human players",
+  "@partyHumansTitle": {
+    "description": "Setup sheet group title."
+  },
+  "partyPlayerCount": "{n} players",
+  "@partyPlayerCount": {
+    "description": "Setup choice for the number of seats.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "partySameScreen": "{n} players · same screen",
+  "@partySameScreen": {
+    "description": "Seat summary for a local multiplayer game.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "partyOnlyMe": "Just me",
+  "@partyOnlyMe": {
+    "description": "Setup choice for a single human."
+  },
+  "partyKidsCount": "{n} kids",
+  "@partyKidsCount": {
+    "description": "Setup choice for several human players.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "partySeatsWithLevel": "{n} players · {level}",
+  "@partySeatsWithLevel": {
+    "description": "Seat summary with AI difficulty.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "partyGotThereFirst": "{name} got there first. Try again!",
+  "@partyGotThereFirst": {
+    "description": "Encouragement after losing a multiplayer game.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playTimeRestTitle": "Time for an eye break",
+  "@playTimeRestTitle": {
+    "description": "Title of the play-time break screen."
+  },
+  "playTimeRestMessage": "You've played for {minutes} minutes.\nLook far away, drink some water and stretch!",
+  "@playTimeRestMessage": {
+    "description": "Body of the play-time break screen.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "playTimeParentUnlock": "Grown-up unlock",
+  "@playTimeParentUnlock": {
+    "description": "Button that opens the parent gate for more play time."
+  },
+  "commonTryAgainWithReason": "{reason} — try again!",
+  "@commonTryAgainWithReason": {
+    "description": "Encouragement shown after a loss with the reason.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "gameTictactoeName": "Tic-Tac-Toe",
+  "@gameTictactoeName": {
+    "description": "Name of the Tictactoe game."
+  },
+  "gameTictactoeTagline": "Three in a row wins",
+  "@gameTictactoeTagline": {
+    "description": "Short tagline for Tictactoe."
+  },
+  "gameTictactoePlayers": "1–2 players",
+  "gameTictactoeAge": "4+",
+  "gameTictactoeRule1": "Two players take turns marking X or O in a 3×3 grid.",
+  "gameTictactoeRule2": "The first to line up three marks (across, down or diagonally) wins!",
+  "gameTictactoeRule3": "If the grid fills up with no line, it's a draw.",
+  "gameTictactoeRule4": "Tip: take the center square first — it's easier to win.",
+  "gameGomokuName": "Gomoku",
+  "@gameGomokuName": {
+    "description": "Name of the Gomoku game."
+  },
+  "gameGomokuTagline": "Five in a row",
+  "@gameGomokuTagline": {
+    "description": "Short tagline for Gomoku."
+  },
+  "gameGomokuPlayers": "1–2 players",
+  "gameGomokuAge": "5+",
+  "gameGomokuRule1": "Black goes first. Players take turns placing stones on the intersections.",
+  "gameGomokuRule2": "The first to line up five stones (across, down or diagonally) wins!",
+  "gameGomokuRule3": "Press and hold the board to preview a spot; lift your finger to place a stone.",
+  "gameGomokuRule4": "Build your own line while blocking the line your opponent is about to complete.",
+  "gameGomokuRule5": "Little ones can start on the smaller 9×9 board.",
+  "gameWeiqiName": "Go",
+  "@gameWeiqiName": {
+    "description": "Name of the Weiqi game."
+  },
+  "gameWeiqiTagline": "Surround territory, capture stones",
+  "@gameWeiqiTagline": {
+    "description": "Short tagline for Weiqi."
+  },
+  "gameWeiqiPlayers": "1–2 players",
+  "gameWeiqiAge": "6+",
+  "gameWeiqiRule1": "Black goes first. Players take turns placing stones on intersections; stones never move.",
+  "gameWeiqiRule2": "Empty points connected up, down, left and right of a stone are its \"liberties\". Fill every liberty of an opponent's stones to capture them!",
+  "gameWeiqiRule3": "You cannot play where a stone would have no liberties (suicide), unless that move captures the opponent's stones.",
+  "gameWeiqiRule4": "Ko rule: right after your stone is captured, you cannot recapture at the same spot immediately — play elsewhere first.",
+  "gameWeiqiRule5": "When there is nowhere good to play, tap \"Pass\". Two passes in a row end the game; the side with more stones and surrounded empty points wins!",
+  "gameWeiqiRule6": "Turn on the \"liberties\" switch above the board to see how many liberties each group has left (red means only 1 left — watch out!).",
+  "gameWeiqiRule7": "Little ones can start on the smaller 9×9 board.",
+  "gameXiangqiName": "Chinese Chess",
+  "@gameXiangqiName": {
+    "description": "Name of the Xiangqi game."
+  },
+  "gameXiangqiTagline": "Battle across the river",
+  "@gameXiangqiTagline": {
+    "description": "Short tagline for Xiangqi."
+  },
+  "gameXiangqiPlayers": "1–2 players",
+  "gameXiangqiAge": "6+",
+  "gameXiangqiRule1": "Red moves first. Take turns moving one piece; trap the opponent's general with no legal move to win.",
+  "gameXiangqiRule2": "The chariot moves in straight lines any distance. The horse moves in an L shape, but a piece blocking its \"leg\" stops it.",
+  "gameXiangqiRule3": "The elephant moves two points diagonally. A piece in the middle of its path blocks it, and it can never cross the river.",
+  "gameXiangqiRule4": "The advisor moves one point diagonally inside the palace. The general moves one point straight inside the palace, and the two generals may not face each other.",
+  "gameXiangqiRule5": "The cannon moves like the chariot, but must jump over exactly one piece to capture.",
+  "gameXiangqiRule6": "Soldiers move forward only. After crossing the river they can also move sideways, but never backward.",
+  "gameXiangqiRule7": "Tap one of your pieces to see green dots for legal moves and red rings for captures.",
+  "gameJungleName": "Jungle Chess",
+  "@gameJungleName": {
+    "description": "Name of the Jungle game."
+  },
+  "gameJungleTagline": "Who's stronger: elephant or mouse?",
+  "@gameJungleTagline": {
+    "description": "Short tagline for Jungle."
+  },
+  "gameJunglePlayers": "1–2 players",
+  "gameJungleAge": "5+",
+  "gameJungleRule1": "Every animal has a rank: elephant 8 > lion 7 > tiger 6 > leopard 5 > wolf 4 > dog 3 > cat 2 > mouse 1.",
+  "gameJungleRule2": "Move one square up, down, left or right. A stronger animal can capture an equal or weaker one.",
+  "gameJungleRule3": "The tiny mouse can sneak into the elephant's trunk and eat it, but the elephant can never eat the mouse!",
+  "gameJungleRule4": "Only the mouse can swim. The lion and tiger can jump across the river, unless a mouse is in the way.",
+  "gameJungleRule5": "Any animal that falls into the trap by the enemy's den can be eaten by anyone.",
+  "gameJungleRule6": "Charge into the enemy's den to win!",
+  "gameJunqiName": "Army Chess",
+  "@gameJunqiName": {
+    "description": "Name of the Junqi game."
+  },
+  "gameJunqiTagline": "Flip pieces, capture the flag",
+  "@gameJunqiTagline": {
+    "description": "Short tagline for Junqi."
+  },
+  "gameJunqiPlayers": "1–2 players",
+  "gameJunqiAge": "7+",
+  "gameJunqiRule1": "All pieces start face down. The color of the first piece you flip becomes your side.",
+  "gameJunqiRule2": "On your turn, flip one piece or move one of your own pieces.",
+  "gameJunqiRule3": "Higher rank beats lower: marshal > general > major general > brigadier > colonel > major > captain > lieutenant > engineer. Equal ranks both disappear.",
+  "gameJunqiRule4": "Bombs destroy anything they touch. Mines and the flag cannot move: mines blow up whoever touches them, and only engineers can clear them.",
+  "gameJunqiRule5": "Black-and-white striped roads are railways: pieces can travel far along them, and engineers can even turn corners.",
+  "gameJunqiRule6": "Circles are camps — pieces inside cannot be captured. Carry off the enemy flag to win!",
+  "gameCheckersName": "Chinese Checkers",
+  "@gameCheckersName": {
+    "description": "Name of the Checkers game."
+  },
+  "gameCheckersTagline": "Hop your marbles home",
+  "@gameCheckersTagline": {
+    "description": "Short tagline for Checkers."
+  },
+  "gameCheckersPlayers": "2–6 players",
+  "gameCheckersAge": "5+",
+  "gameCheckersRule1": "Each player has 10 marbles. Move them all into the triangle directly opposite.",
+  "gameCheckersRule2": "A marble can step into an empty hole right next to it, one step at a time.",
+  "gameCheckersRule3": "If any marble is next to yours and there is an empty hole right behind it, you can jump over!",
+  "gameCheckersRule4": "After a jump you can keep jumping — several jumps in one turn.",
+  "gameCheckersRule5": "The first to fill the opposite camp wins!",
+  "gameCheckersRule6": "Made a mistake? Tap Undo to go back one step.",
+  "gameLudoName": "Ludo",
+  "@gameLudoName": {
+    "description": "Name of the Ludo game."
+  },
+  "gameLudoTagline": "Roll the dice and take off",
+  "@gameLudoTagline": {
+    "description": "Short tagline for Ludo."
+  },
+  "gameLudoPlayers": "2–4 players",
+  "gameLudoAge": "4+",
+  "gameLudoRule1": "Tap the die to roll. A 1, 3 or 6 moves a plane to the runway; a 5 sends it straight onto the track. After takeoff, wait for your next roll to move. Three 6s in a row is a penalty — the furthest plane goes back to the hangar.",
+  "gameLudoRule2": "Rolling a 6 (including on takeoff) gives you another roll, but three 6s in a row doesn't count!",
+  "gameLudoRule3": "Planes fly forward one square per point. Landing on a square of your own color jumps you 4 more squares.",
+  "gameLudoRule4": "Landing on a square with a little plane lets you fly along the dotted line!",
+  "gameLudoRule5": "Landing on another player's plane sends it back to the airport.",
+  "gameLudoRule6": "Fly into the runway of your own color; you need the exact number to reach the center, or you bounce back.",
+  "gameLudoRule7": "Get all your planes home to win!",
+  "gameSnakeName": "Snake",
+  "@gameSnakeName": {
+    "description": "Name of the Snake game."
+  },
+  "gameSnakeTagline": "Eat fruit, grow longer",
+  "@gameSnakeTagline": {
+    "description": "Short tagline for Snake."
+  },
+  "gameSnakePlayers": "1 player",
+  "gameSnakeAge": "5+",
+  "gameSnakeRule1": "Slide your finger on the board, or press the arrow keys, to tell the snake where to go.",
+  "gameSnakeRule2": "Eating fruit makes the snake longer and gives you 10 points.",
+  "gameSnakeRule3": "Every 5 fruits, a golden star appears — grab it for 50 points!",
+  "gameSnakeRule4": "Don't hit the walls (unless you chose \"wrap around\") or your own body.",
+  "gameSnakeRule5": "The longer the snake, the faster it goes. Keep going for a high score!",
+  "gameReversiName": "Reversi",
+  "@gameReversiName": {
+    "description": "Name of the Reversi game."
+  },
+  "gameReversiTagline": "Trap and flip",
+  "@gameReversiTagline": {
+    "description": "Short tagline for Reversi."
+  },
+  "gameReversiPlayers": "1–2 players",
+  "gameReversiAge": "6+",
+  "gameReversiRule1": "Black goes first. Each move must trap one or more opponent stones between two of yours.",
+  "gameReversiRule2": "Trapped stones flip over and become your color!",
+  "gameReversiRule3": "You can trap across, down or diagonally — one move can flip many stones.",
+  "gameReversiRule4": "The little white dots show where you can play. If you have no move, your turn is skipped.",
+  "gameReversiRule5": "When the board is full or nobody can move, the player with more stones wins. The four corners are the most valuable!",
+  "gameConnect4Name": "Connect Four",
+  "@gameConnect4Name": {
+    "description": "Name of the Connect4 game."
+  },
+  "gameConnect4Tagline": "Drop in four",
+  "@gameConnect4Tagline": {
+    "description": "Short tagline for Connect4."
+  },
+  "gameConnect4Players": "1–2 players",
+  "gameConnect4Age": "4+",
+  "gameConnect4Rule1": "Players take turns dropping a piece into a column; it falls to the lowest empty slot.",
+  "gameConnect4Rule2": "The first to line up four of their pieces (across, down or diagonally) wins!",
+  "gameConnect4Rule3": "Press and hold to preview where your piece will land; release to drop it.",
+  "gameConnect4Rule4": "Don't forget to block your opponent's line!",
+  "gameMerge2048Name": "2048",
+  "@gameMerge2048Name": {
+    "description": "Name of the Merge2048 game."
+  },
+  "gameMerge2048Tagline": "Slide, merge, reach 2048",
+  "@gameMerge2048Tagline": {
+    "description": "Short tagline for Merge2048."
+  },
+  "gameMerge2048Players": "1 player",
+  "gameMerge2048Age": "6+",
+  "gameMerge2048Rule1": "Slide up, down, left or right and all the number tiles slide that way.",
+  "gameMerge2048Rule2": "Two tiles with the same number merge into a bigger one (2+2=4, 4+4=8…).",
+  "gameMerge2048Rule3": "After every slide, a new 2 or 4 appears in an empty spot.",
+  "gameMerge2048Rule4": "Merge a 2048 tile to win! Keep going for an even higher score.",
+  "gameMerge2048Rule5": "The game ends when the board is full and no tiles can merge.",
+  "gameMerge2048Rule6": "Slid the wrong way? Tap the undo button in the top-right corner to go back one step.",
+  "gameSudokuName": "Sudoku",
+  "@gameSudokuName": {
+    "description": "Name of the Sudoku game."
+  },
+  "gameSudokuTagline": "1 to 9, no repeats",
+  "@gameSudokuTagline": {
+    "description": "Short tagline for Sudoku."
+  },
+  "gameSudokuPlayers": "1 player",
+  "gameSudokuAge": "7+",
+  "gameSudokuRule1": "Fill the empty cells with 1 to 9 so that every row, every column and every 3×3 box has no repeats.",
+  "gameSudokuRule2": "Tap an empty cell, then tap a number below to fill it; tap the same number again to erase.",
+  "gameSudokuRule3": "Repeating a number turns it red to remind you to check.",
+  "gameSudokuRule4": "Tap the pencil button to switch to notes and write small candidate numbers in a cell.",
+  "gameSudokuRule5": "Stuck? Tap the light bulb for a hint, but you'll lose a star.",
+  "gameSudokuRule6": "Mistakes are fine — tap undo to go back a step at any time.",
+  "gamePusherName": "Coin Pusher",
+  "@gamePusherName": {
+    "description": "Name of the Pusher game."
+  },
+  "gamePusherTagline": "Push coins, win big",
+  "@gamePusherTagline": {
+    "description": "Short tagline for Pusher."
+  },
+  "gamePusherPlayers": "1 player",
+  "gamePusherAge": "4+",
+  "gamePusherRule1": "Drag your finger on the board to aim, then release (or tap \"Drop\") to drop a coin.",
+  "gamePusherRule2": "Watch the pusher move back and forth, and drop coins behind the pile. Coins on top fall to the lower level when they lose support.",
+  "gamePusherRule3": "Coins pushed over the edge into the tray are yours! You can drop your winnings again.",
+  "gamePusherRule4": "Gold coins are worth 3 coins, pink gems are worth 5 — push them down!",
+  "gamePusherRule5": "Coins that fall into the side slots are lost; only the front tray counts.",
+  "gamePusherRule6": "Arcade mode has no time limit — cash out whenever you like. Challenge mode gives you 90 seconds.",
+  "gamePusherRule7": "When you run out of coins or stop dropping, the pusher returns and waits for coins to settle before counting your winnings.",
+  "gameDanzhuName": "Pinball",
+  "@gameDanzhuName": {
+    "description": "Name of the Danzhu game."
+  },
+  "gameDanzhuTagline": "Pull, launch, win prizes",
+  "@gameDanzhuTagline": {
+    "description": "Short tagline for Danzhu."
+  },
+  "gameDanzhuPlayers": "1 player",
+  "gameDanzhuAge": "5+",
+  "gameDanzhuRule1": "Tap +1, +5 or +10 to load at least 5 marbles. Tap \"Return\" before starting to take them back.",
+  "gameDanzhuRule2": "Tap \"Start\" to draw this round's lucky multiplier — all matching prize holes light up.",
+  "gameDanzhuRule3": "Drag down (or tap) the plunger on the right to build power, then release to fire the steel ball into the pins!",
+  "gameDanzhuRule4": "If the ball lands in a lit prize hole, you win marbles equal to \"marbles in × multiplier\", and a lucky point card may drop out.",
+  "gameDanzhuRule5": "Tap \"Cash out\" below at any time to see your winnings and star rating; progress is saved automatically if you leave."
+}

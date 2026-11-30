@@ -9,6 +9,7 @@ import '../../core/theme/palette.dart';
 import '../../core/widgets/candy_panel.dart';
 import '../../core/widgets/outlined_text.dart';
 import '../../core/widgets/pressable.dart';
+import '../../l10n/l10n.dart';
 
 class GameCard extends StatelessWidget {
   const GameCard({
@@ -30,6 +31,7 @@ class GameCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final candy = info.candy;
     final record = AppStore.instance.record(info.id);
+    final copy = info.copy(AppLocalizations.of(context));
     return Pressable(
       pressedScale: 0.94,
       onTap: () => Navigator.of(context).push(
@@ -91,11 +93,11 @@ class GameCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: OutlinedText(info.name, size: 21, strokeWidth: 5),
+                    child: OutlinedText(copy.name, size: 21, strokeWidth: 5),
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    info.tagline,
+                    copy.tagline,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: FunText.caption(
@@ -108,7 +110,7 @@ class GameCard extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         CandyChip(
-                            label: info.players,
+                            label: copy.players,
                             candy: Candy.cream,
                             fontSize: 11),
                         const SizedBox(width: 6),

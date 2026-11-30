@@ -8,6 +8,7 @@ import 'package:funme/games/pusher/pusher_page.dart';
 import 'package:funme/games/pusher/pusher_painter.dart';
 import 'package:funme/games/pusher/pusher_rules.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:funme/l10n/l10n.dart';
 
 PusherPainter painter(WidgetTester tester) => tester
     .widgetList<CustomPaint>(find.byType(CustomPaint))
@@ -22,8 +23,12 @@ Future<void> open(WidgetTester tester,
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({});
   await AppStore.load();
-  await tester.pumpWidget(
-      MaterialApp(theme: buildFunTheme(), home: const PusherPage()));
+  await tester.pumpWidget(MaterialApp(
+      locale: const Locale('zh'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      theme: buildFunTheme(),
+      home: const PusherPage()));
   await tester.pump();
   await tester.pump(const Duration(seconds: 1));
   await tester.tap(find.text('开始游戏'));

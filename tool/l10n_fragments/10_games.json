@@ -1,0 +1,616 @@
+{
+  "gameTictactoeName": {
+    "en": "Tic-Tac-Toe",
+    "zh": "井字棋",
+    "description": "Name of the Tictactoe game."
+  },
+  "gameTictactoeTagline": {
+    "en": "Three in a row wins",
+    "zh": "三个连一线就赢",
+    "description": "Short tagline for Tictactoe."
+  },
+  "gameTictactoePlayers": {
+    "en": "1–2 players",
+    "zh": "1-2人"
+  },
+  "gameTictactoeAge": {
+    "en": "4+",
+    "zh": "4岁+"
+  },
+  "gameTictactoeRule1": {
+    "en": "Two players take turns marking X or O in a 3×3 grid.",
+    "zh": "两人轮流在 3×3 的格子里画上自己的记号：叉叉或圈圈。"
+  },
+  "gameTictactoeRule2": {
+    "en": "The first to line up three marks (across, down or diagonally) wins!",
+    "zh": "谁先把三个记号连成一条线（横、竖、斜都可以）就赢啦！"
+  },
+  "gameTictactoeRule3": {
+    "en": "If the grid fills up with no line, it's a draw.",
+    "zh": "格子下满还没人连成线，就是平局。"
+  },
+  "gameTictactoeRule4": {
+    "en": "Tip: take the center square first — it's easier to win.",
+    "zh": "小窍门：先占中间的格子，更容易赢哦。"
+  },
+  "gameGomokuName": {
+    "en": "Gomoku",
+    "zh": "五子棋",
+    "description": "Name of the Gomoku game."
+  },
+  "gameGomokuTagline": {
+    "en": "Five in a row",
+    "zh": "五颗连一线",
+    "description": "Short tagline for Gomoku."
+  },
+  "gameGomokuPlayers": {
+    "en": "1–2 players",
+    "zh": "1-2人"
+  },
+  "gameGomokuAge": {
+    "en": "5+",
+    "zh": "5岁+"
+  },
+  "gameGomokuRule1": {
+    "en": "Black goes first. Players take turns placing stones on the intersections.",
+    "zh": "黑棋先下，两人轮流把棋子放在线的交叉点上。"
+  },
+  "gameGomokuRule2": {
+    "en": "The first to line up five stones (across, down or diagonally) wins!",
+    "zh": "谁先把五颗自己的棋子连成一条线（横、竖、斜）就赢啦！"
+  },
+  "gameGomokuRule3": {
+    "en": "Press and hold the board to preview a spot; lift your finger to place a stone.",
+    "zh": "按住棋盘可以预览位置，松开手指才会落子。"
+  },
+  "gameGomokuRule4": {
+    "en": "Build your own line while blocking the line your opponent is about to complete.",
+    "zh": "要一边连自己的棋，一边堵住对方快连成的线哦。"
+  },
+  "gameGomokuRule5": {
+    "en": "Little ones can start on the smaller 9×9 board.",
+    "zh": "小朋友可以先选 9×9 的小棋盘练习。"
+  },
+  "gameWeiqiName": {
+    "en": "Go",
+    "zh": "围棋",
+    "description": "Name of the Weiqi game."
+  },
+  "gameWeiqiTagline": {
+    "en": "Surround territory, capture stones",
+    "zh": "围地吃子 · 棋逢对手",
+    "description": "Short tagline for Weiqi."
+  },
+  "gameWeiqiPlayers": {
+    "en": "1–2 players",
+    "zh": "1-2人"
+  },
+  "gameWeiqiAge": {
+    "en": "6+",
+    "zh": "6岁+"
+  },
+  "gameWeiqiRule1": {
+    "en": "Black goes first. Players take turns placing stones on intersections; stones never move.",
+    "zh": "黑棋先下，两人轮流把棋子放在交叉点上，落子后不能移动。"
+  },
+  "gameWeiqiRule2": {
+    "en": "Empty points connected up, down, left and right of a stone are its \"liberties\". Fill every liberty of an opponent's stones to capture them!",
+    "zh": "棋子上下左右相连的空点叫“气”。把对方棋子的气全部堵住，就可以把它们提掉！"
+  },
+  "gameWeiqiRule3": {
+    "en": "You cannot play where a stone would have no liberties (suicide), unless that move captures the opponent's stones.",
+    "zh": "不能下在没有气的地方（自杀），除非这一步正好能提掉对方的棋子。"
+  },
+  "gameWeiqiRule4": {
+    "en": "Ko rule: right after your stone is captured, you cannot recapture at the same spot immediately — play elsewhere first.",
+    "zh": "打劫规则：刚被对方提掉一颗子时，不能立刻在同一位置回提，要先去别处下一手。"
+  },
+  "gameWeiqiRule5": {
+    "en": "When there is nowhere good to play, tap \"Pass\". Two passes in a row end the game; the side with more stones and surrounded empty points wins!",
+    "zh": "觉得没地方好下时，可以点“停一手”。双方连续停一手就结束，按棋子和围住的空地数子算胜负！"
+  },
+  "gameWeiqiRule6": {
+    "en": "Turn on the \"liberties\" switch above the board to see how many liberties each group has left (red means only 1 left — watch out!).",
+    "zh": "打开棋盘上方的“气数”开关，可以直接看到每块棋还剩几口气（红字表示只剩 1 口气，要小心被吃哦）。"
+  },
+  "gameWeiqiRule7": {
+    "en": "Little ones can start on the smaller 9×9 board.",
+    "zh": "小朋友可以先选 9×9 的小棋盘练习。"
+  },
+  "gameXiangqiName": {
+    "en": "Chinese Chess",
+    "zh": "象棋",
+    "description": "Name of the Xiangqi game."
+  },
+  "gameXiangqiTagline": {
+    "en": "Battle across the river",
+    "zh": "楚河汉界大作战",
+    "description": "Short tagline for Xiangqi."
+  },
+  "gameXiangqiPlayers": {
+    "en": "1–2 players",
+    "zh": "1-2人"
+  },
+  "gameXiangqiAge": {
+    "en": "6+",
+    "zh": "6岁+"
+  },
+  "gameXiangqiRule1": {
+    "en": "Red moves first. Take turns moving one piece; trap the opponent's general with no legal move to win.",
+    "zh": "红方先走，双方轮流走一步，把对方的“将/帅”逼得无路可走就赢了。"
+  },
+  "gameXiangqiRule2": {
+    "en": "The chariot moves in straight lines any distance. The horse moves in an L shape, but a piece blocking its \"leg\" stops it.",
+    "zh": "车走直线，不限格数；马走“日”字，前面有子挡住（蹩马腿）就不能走。"
+  },
+  "gameXiangqiRule3": {
+    "en": "The elephant moves two points diagonally. A piece in the middle of its path blocks it, and it can never cross the river.",
+    "zh": "相/象走“田”字，田字中心有子不能走，而且不能过河。"
+  },
+  "gameXiangqiRule4": {
+    "en": "The advisor moves one point diagonally inside the palace. The general moves one point straight inside the palace, and the two generals may not face each other.",
+    "zh": "仕/士只能在九宫里斜走一步；将/帅只能在九宫里直走一步，两个老将不能面对面。"
+  },
+  "gameXiangqiRule5": {
+    "en": "The cannon moves like the chariot, but must jump over exactly one piece to capture.",
+    "zh": "炮平时和车一样走，吃子时必须隔着一个棋子“翻山”去吃。"
+  },
+  "gameXiangqiRule6": {
+    "en": "Soldiers move forward only. After crossing the river they can also move sideways, but never backward.",
+    "zh": "兵/卒只能向前，过了河以后还能左右走，但永远不能后退。"
+  },
+  "gameXiangqiRule7": {
+    "en": "Tap one of your pieces to see green dots for legal moves and red rings for captures.",
+    "zh": "点一下自己的棋子，绿点就是能走的地方，红圈表示可以吃掉对方。"
+  },
+  "gameJungleName": {
+    "en": "Jungle Chess",
+    "zh": "斗兽棋",
+    "description": "Name of the Jungle game."
+  },
+  "gameJungleTagline": {
+    "en": "Who's stronger: elephant or mouse?",
+    "zh": "大象老鼠谁厉害",
+    "description": "Short tagline for Jungle."
+  },
+  "gameJunglePlayers": {
+    "en": "1–2 players",
+    "zh": "1-2人"
+  },
+  "gameJungleAge": {
+    "en": "5+",
+    "zh": "5岁+"
+  },
+  "gameJungleRule1": {
+    "en": "Every animal has a rank: elephant 8 > lion 7 > tiger 6 > leopard 5 > wolf 4 > dog 3 > cat 2 > mouse 1.",
+    "zh": "每只动物都有战斗力数字：象8 > 狮7 > 虎6 > 豹5 > 狼4 > 狗3 > 猫2 > 鼠1。"
+  },
+  "gameJungleRule2": {
+    "en": "Move one square up, down, left or right. A stronger animal can capture an equal or weaker one.",
+    "zh": "每次走一格（上下左右），数字大的可以吃掉数字一样或更小的动物。"
+  },
+  "gameJungleRule3": {
+    "en": "The tiny mouse can sneak into the elephant's trunk and eat it, but the elephant can never eat the mouse!",
+    "zh": "小老鼠能钻进象鼻子吃掉大象，但大象吃不了老鼠！"
+  },
+  "gameJungleRule4": {
+    "en": "Only the mouse can swim. The lion and tiger can jump across the river, unless a mouse is in the way.",
+    "zh": "只有老鼠会游泳；狮子和老虎能直接跳过河，但河里有老鼠挡着就跳不过去。"
+  },
+  "gameJungleRule5": {
+    "en": "Any animal that falls into the trap by the enemy's den can be eaten by anyone.",
+    "zh": "对方家门口的陷阱里，谁都能把掉进去的动物吃掉。"
+  },
+  "gameJungleRule6": {
+    "en": "Charge into the enemy's den to win!",
+    "zh": "先冲进对方的兽穴（小房子）就赢啦！"
+  },
+  "gameJunqiName": {
+    "en": "Army Chess",
+    "zh": "军棋",
+    "description": "Name of the Junqi game."
+  },
+  "gameJunqiTagline": {
+    "en": "Flip pieces, capture the flag",
+    "zh": "翻翻棋 · 扛军旗",
+    "description": "Short tagline for Junqi."
+  },
+  "gameJunqiPlayers": {
+    "en": "1–2 players",
+    "zh": "1-2人"
+  },
+  "gameJunqiAge": {
+    "en": "7+",
+    "zh": "7岁+"
+  },
+  "gameJunqiRule1": {
+    "en": "All pieces start face down. The color of the first piece you flip becomes your side.",
+    "zh": "开局所有棋子都背面朝上。第一个翻开的棋子是什么颜色，你就是那一方。"
+  },
+  "gameJunqiRule2": {
+    "en": "On your turn, flip one piece or move one of your own pieces.",
+    "zh": "每回合可以翻开一个棋子，或者走一步自己的棋子。"
+  },
+  "gameJunqiRule3": {
+    "en": "Higher rank beats lower: marshal > general > major general > brigadier > colonel > major > captain > lieutenant > engineer. Equal ranks both disappear.",
+    "zh": "官大的吃官小的：司令 > 军长 > 师长 > 旅长 > 团长 > 营长 > 连长 > 排长 > 工兵，一样大就同归于尽。"
+  },
+  "gameJunqiRule4": {
+    "en": "Bombs destroy anything they touch. Mines and the flag cannot move: mines blow up whoever touches them, and only engineers can clear them.",
+    "zh": "炸弹碰到谁都会一起消失；地雷和军旗不能移动，碰到地雷的棋子会被炸掉，只有工兵能排雷。"
+  },
+  "gameJunqiRule5": {
+    "en": "Black-and-white striped roads are railways: pieces can travel far along them, and engineers can even turn corners.",
+    "zh": "黑白条纹的是铁路，可以一口气走很远；工兵在铁路上还能拐弯。"
+  },
+  "gameJunqiRule6": {
+    "en": "Circles are camps — pieces inside cannot be captured. Carry off the enemy flag to win!",
+    "zh": "圆圈是行营，躲在里面不会被吃。扛走对方的军旗就赢啦！"
+  },
+  "gameCheckersName": {
+    "en": "Chinese Checkers",
+    "zh": "跳棋",
+    "description": "Name of the Checkers game."
+  },
+  "gameCheckersTagline": {
+    "en": "Hop your marbles home",
+    "zh": "弹珠连连跳回家",
+    "description": "Short tagline for Checkers."
+  },
+  "gameCheckersPlayers": {
+    "en": "2–6 players",
+    "zh": "2-6人"
+  },
+  "gameCheckersAge": {
+    "en": "5+",
+    "zh": "5岁+"
+  },
+  "gameCheckersRule1": {
+    "en": "Each player has 10 marbles. Move them all into the triangle directly opposite.",
+    "zh": "每个人有 10 颗弹珠，目标是把它们全部搬到正对面的三角营地。"
+  },
+  "gameCheckersRule2": {
+    "en": "A marble can step into an empty hole right next to it, one step at a time.",
+    "zh": "弹珠可以走到旁边的空洞里，一次走一步。"
+  },
+  "gameCheckersRule3": {
+    "en": "If any marble is next to yours and there is an empty hole right behind it, you can jump over!",
+    "zh": "如果旁边有任何颜色的弹珠，并且它后面是空洞，就可以跳过去！"
+  },
+  "gameCheckersRule4": {
+    "en": "After a jump you can keep jumping — several jumps in one turn.",
+    "zh": "跳过去以后还能接着跳，一口气连跳好多次。"
+  },
+  "gameCheckersRule5": {
+    "en": "The first to fill the opposite camp wins!",
+    "zh": "谁先把对面营地填满就赢啦！"
+  },
+  "gameCheckersRule6": {
+    "en": "Made a mistake? Tap Undo to go back one step.",
+    "zh": "走错了可以点悔棋按钮退回上一步。"
+  },
+  "gameLudoName": {
+    "en": "Ludo",
+    "zh": "飞行棋",
+    "description": "Name of the Ludo game."
+  },
+  "gameLudoTagline": {
+    "en": "Roll the dice and take off",
+    "zh": "掷骰子 起飞啦",
+    "description": "Short tagline for Ludo."
+  },
+  "gameLudoPlayers": {
+    "en": "2–4 players",
+    "zh": "2-4人"
+  },
+  "gameLudoAge": {
+    "en": "4+",
+    "zh": "4岁+"
+  },
+  "gameLudoRule1": {
+    "en": "Tap the die to roll. A 1, 3 or 6 moves a plane to the runway; a 5 sends it straight onto the track. After takeoff, wait for your next roll to move. Three 6s in a row is a penalty — the furthest plane goes back to the hangar.",
+    "zh": "点骰子掷出点数，掷到 1、3、6 飞机停到起飞区，掷到 5 直接飞上跑道；起飞后要等下一次掷骰才能走。连掷三个 6 会被罚，最远的飞机回机库。"
+  },
+  "gameLudoRule2": {
+    "en": "Rolling a 6 (including on takeoff) gives you another roll, but three 6s in a row doesn't count!",
+    "zh": "掷到 6（包括起飞时）还能再掷一次，但连掷三个 6 就不算啦！"
+  },
+  "gameLudoRule3": {
+    "en": "Planes fly forward one square per point. Landing on a square of your own color jumps you 4 more squares.",
+    "zh": "飞机按点数一格一格往前飞；停在和自己同色的格子上，会再往前跳 4 格。"
+  },
+  "gameLudoRule4": {
+    "en": "Landing on a square with a little plane lets you fly along the dotted line!",
+    "zh": "停在带小飞机图案的格子上，可以沿着虚线一下子飞过去！"
+  },
+  "gameLudoRule5": {
+    "en": "Landing on another player's plane sends it back to the airport.",
+    "zh": "停在别人飞机的格子上，会把它撞回机场。"
+  },
+  "gameLudoRule6": {
+    "en": "Fly into the runway of your own color; you need the exact number to reach the center, or you bounce back.",
+    "zh": "飞进自己颜色的跑道，点数刚好才能到达中心，多出来的会往回退。"
+  },
+  "gameLudoRule7": {
+    "en": "Get all your planes home to win!",
+    "zh": "所有飞机都到家就赢啦！"
+  },
+  "gameSnakeName": {
+    "en": "Snake",
+    "zh": "贪吃蛇",
+    "description": "Name of the Snake game."
+  },
+  "gameSnakeTagline": {
+    "en": "Eat fruit, grow longer",
+    "zh": "吃水果 长长长",
+    "description": "Short tagline for Snake."
+  },
+  "gameSnakePlayers": {
+    "en": "1 player",
+    "zh": "1人"
+  },
+  "gameSnakeAge": {
+    "en": "5+",
+    "zh": "5岁+"
+  },
+  "gameSnakeRule1": {
+    "en": "Slide your finger on the board, or press the arrow keys, to tell the snake where to go.",
+    "zh": "在棋盘上滑动手指，或者按方向键，告诉小蛇往哪里走。"
+  },
+  "gameSnakeRule2": {
+    "en": "Eating fruit makes the snake longer and gives you 10 points.",
+    "zh": "吃到水果小蛇会变长，还能得 10 分。"
+  },
+  "gameSnakeRule3": {
+    "en": "Every 5 fruits, a golden star appears — grab it for 50 points!",
+    "zh": "每吃 5 个水果会出现金色星星，赶快去吃能得 50 分！"
+  },
+  "gameSnakeRule4": {
+    "en": "Don't hit the walls (unless you chose \"wrap around\") or your own body.",
+    "zh": "小心别撞到墙（选了“可以穿墙”就不怕）和自己的身体。"
+  },
+  "gameSnakeRule5": {
+    "en": "The longer the snake, the faster it goes. Keep going for a high score!",
+    "zh": "小蛇越长跑得越快，加油冲高分！"
+  },
+  "gameReversiName": {
+    "en": "Reversi",
+    "zh": "黑白棋",
+    "description": "Name of the Reversi game."
+  },
+  "gameReversiTagline": {
+    "en": "Trap and flip",
+    "zh": "夹住就翻面",
+    "description": "Short tagline for Reversi."
+  },
+  "gameReversiPlayers": {
+    "en": "1–2 players",
+    "zh": "1-2人"
+  },
+  "gameReversiAge": {
+    "en": "6+",
+    "zh": "6岁+"
+  },
+  "gameReversiRule1": {
+    "en": "Black goes first. Each move must trap one or more opponent stones between two of yours.",
+    "zh": "黑棋先下。下的棋子要和自己的另一颗棋子把对方的棋子“夹”在中间。"
+  },
+  "gameReversiRule2": {
+    "en": "Trapped stones flip over and become your color!",
+    "zh": "被夹住的对方棋子会全部翻面，变成你的颜色！"
+  },
+  "gameReversiRule3": {
+    "en": "You can trap across, down or diagonally — one move can flip many stones.",
+    "zh": "横、竖、斜都可以夹，一次能翻好多颗。"
+  },
+  "gameReversiRule4": {
+    "en": "The little white dots show where you can play. If you have no move, your turn is skipped.",
+    "zh": "棋盘上的小白点就是可以下的地方；没地方下时会自动跳过。"
+  },
+  "gameReversiRule5": {
+    "en": "When the board is full or nobody can move, the player with more stones wins. The four corners are the most valuable!",
+    "zh": "下满或者都没地方下时，谁的棋子多谁就赢。四个角最珍贵哦！"
+  },
+  "gameConnect4Name": {
+    "en": "Connect Four",
+    "zh": "四子棋",
+    "description": "Name of the Connect4 game."
+  },
+  "gameConnect4Tagline": {
+    "en": "Drop in four",
+    "zh": "投币连四颗",
+    "description": "Short tagline for Connect4."
+  },
+  "gameConnect4Players": {
+    "en": "1–2 players",
+    "zh": "1-2人"
+  },
+  "gameConnect4Age": {
+    "en": "4+",
+    "zh": "4岁+"
+  },
+  "gameConnect4Rule1": {
+    "en": "Players take turns dropping a piece into a column; it falls to the lowest empty slot.",
+    "zh": "两人轮流把棋子投进一列，棋子会掉到最下面。"
+  },
+  "gameConnect4Rule2": {
+    "en": "The first to line up four of their pieces (across, down or diagonally) wins!",
+    "zh": "先把四颗自己的棋子连成一条线（横、竖、斜）就赢啦！"
+  },
+  "gameConnect4Rule3": {
+    "en": "Press and hold to preview where your piece will land; release to drop it.",
+    "zh": "手指按住可以先看看棋子会掉到哪里，松手才投下去。"
+  },
+  "gameConnect4Rule4": {
+    "en": "Don't forget to block your opponent's line!",
+    "zh": "别忘了堵住对方快要连成的线！"
+  },
+  "gameMerge2048Name": {
+    "en": "2048",
+    "zh": "2048",
+    "description": "Name of the Merge2048 game."
+  },
+  "gameMerge2048Tagline": {
+    "en": "Slide, merge, reach 2048",
+    "zh": "滑动合并 冲向 2048",
+    "description": "Short tagline for Merge2048."
+  },
+  "gameMerge2048Players": {
+    "en": "1 player",
+    "zh": "1人"
+  },
+  "gameMerge2048Age": {
+    "en": "6+",
+    "zh": "6岁+"
+  },
+  "gameMerge2048Rule1": {
+    "en": "Slide up, down, left or right and all the number tiles slide that way.",
+    "zh": "上下左右滑动屏幕，所有数字方块会一起往那个方向滑。"
+  },
+  "gameMerge2048Rule2": {
+    "en": "Two tiles with the same number merge into a bigger one (2+2=4, 4+4=8…).",
+    "zh": "两个相同的数字撞在一起，会合成一个更大的数字（2+2=4，4+4=8……）。"
+  },
+  "gameMerge2048Rule3": {
+    "en": "After every slide, a new 2 or 4 appears in an empty spot.",
+    "zh": "每次滑动之后，空地上会冒出一个新的 2 或 4。"
+  },
+  "gameMerge2048Rule4": {
+    "en": "Merge a 2048 tile to win! Keep going for an even higher score.",
+    "zh": "合成出 2048 就赢啦！之后还可以继续冲更高的分数。"
+  },
+  "gameMerge2048Rule5": {
+    "en": "The game ends when the board is full and no tiles can merge.",
+    "zh": "方块把格子占满、又没有能合并的时候，游戏就结束了。"
+  },
+  "gameMerge2048Rule6": {
+    "en": "Slid the wrong way? Tap the undo button in the top-right corner to go back one step.",
+    "zh": "滑错了不要紧，点右上角的撤销按钮可以退回上一步。"
+  },
+  "gameSudokuName": {
+    "en": "Sudoku",
+    "zh": "数独",
+    "description": "Name of the Sudoku game."
+  },
+  "gameSudokuTagline": {
+    "en": "1 to 9, no repeats",
+    "zh": "1到9 不重复",
+    "description": "Short tagline for Sudoku."
+  },
+  "gameSudokuPlayers": {
+    "en": "1 player",
+    "zh": "1人"
+  },
+  "gameSudokuAge": {
+    "en": "7+",
+    "zh": "7岁+"
+  },
+  "gameSudokuRule1": {
+    "en": "Fill the empty cells with 1 to 9 so that every row, every column and every 3×3 box has no repeats.",
+    "zh": "把 1 到 9 填进空格，让每一行、每一列、每个粗线框起来的 3×3 小宫里，数字都不重复。"
+  },
+  "gameSudokuRule2": {
+    "en": "Tap an empty cell, then tap a number below to fill it; tap the same number again to erase.",
+    "zh": "先点一个空格，再点下面的数字键填进去；再点一次同样的数字可以擦掉。"
+  },
+  "gameSudokuRule3": {
+    "en": "Repeating a number turns it red to remind you to check.",
+    "zh": "填错重复的数字会变红，提醒你检查一下。"
+  },
+  "gameSudokuRule4": {
+    "en": "Tap the pencil button to switch to notes and write small candidate numbers in a cell.",
+    "zh": "点铅笔按钮可以切换成“记笔记”，在格子里写下可能的小数字。"
+  },
+  "gameSudokuRule5": {
+    "en": "Stuck? Tap the light bulb for a hint, but you'll lose a star.",
+    "zh": "实在想不出来，就点灯泡按钮要一个提示，但是星星会少一颗哦。"
+  },
+  "gameSudokuRule6": {
+    "en": "Mistakes are fine — tap undo to go back a step at any time.",
+    "zh": "填错了也没关系，点撤销按钮可以随时退回上一步。"
+  },
+  "gamePusherName": {
+    "en": "Coin Pusher",
+    "zh": "推币机",
+    "description": "Name of the Pusher game."
+  },
+  "gamePusherTagline": {
+    "en": "Push coins, win big",
+    "zh": "投币推下大奖",
+    "description": "Short tagline for Pusher."
+  },
+  "gamePusherPlayers": {
+    "en": "1 player",
+    "zh": "1人"
+  },
+  "gamePusherAge": {
+    "en": "4+",
+    "zh": "4岁+"
+  },
+  "gamePusherRule1": {
+    "en": "Drag your finger on the board to aim, then release (or tap \"Drop\") to drop a coin.",
+    "zh": "在棋盘上拖动手指选好位置，松手（或点“投币”）就会掉下一枚硬币。"
+  },
+  "gamePusherRule2": {
+    "en": "Watch the pusher move back and forth, and drop coins behind the pile. Coins on top fall to the lower level when they lose support.",
+    "zh": "观察推板进退，把硬币投到币堆后方；上层硬币失去支撑会落到下层。"
+  },
+  "gamePusherRule3": {
+    "en": "Coins pushed over the edge into the tray are yours! You can drop your winnings again.",
+    "zh": "硬币被推下边缘掉进托盘，就是你赢到的！赢到的硬币还能接着投。"
+  },
+  "gamePusherRule4": {
+    "en": "Gold coins are worth 3 coins, pink gems are worth 5 — push them down!",
+    "zh": "金币值 3 个币，粉色宝石值 5 个币，快把它们推下来吧！"
+  },
+  "gamePusherRule5": {
+    "en": "Coins that fall into the side slots are lost; only the front tray counts.",
+    "zh": "两侧条纹槽会回收硬币，不返币；只有前方落币槽计入收获。"
+  },
+  "gamePusherRule6": {
+    "en": "Arcade mode has no time limit — cash out whenever you like. Challenge mode gives you 90 seconds.",
+    "zh": "街机模式不限时，可以随时收币结算；挑战模式限时 90 秒。"
+  },
+  "gamePusherRule7": {
+    "en": "When you run out of coins or stop dropping, the pusher returns and waits for coins to settle before counting your winnings.",
+    "zh": "硬币用完或结束投币后，推板归位并等待硬币落稳，再结算收获。"
+  },
+  "gameDanzhuName": {
+    "en": "Pinball",
+    "zh": "弹珠机",
+    "description": "Name of the Danzhu game."
+  },
+  "gameDanzhuTagline": {
+    "en": "Pull, launch, win prizes",
+    "zh": "拉杆发射 赢大奖",
+    "description": "Short tagline for Danzhu."
+  },
+  "gameDanzhuPlayers": {
+    "en": "1 player",
+    "zh": "1人"
+  },
+  "gameDanzhuAge": {
+    "en": "5+",
+    "zh": "5岁+"
+  },
+  "gameDanzhuRule1": {
+    "en": "Tap +1, +5 or +10 to load at least 5 marbles. Tap \"Return\" before starting to take them back.",
+    "zh": "先点 +1、+5 或 +10 投入至少 5 颗弹珠；出发前点“退珠”可以随时取回。"
+  },
+  "gameDanzhuRule2": {
+    "en": "Tap \"Start\" to draw this round's lucky multiplier — all matching prize holes light up.",
+    "zh": "点“开始”抽取本轮幸运倍率，对应颜色的奖孔灯会全部点亮。"
+  },
+  "gameDanzhuRule3": {
+    "en": "Drag down (or tap) the plunger on the right to build power, then release to fire the steel ball into the pins!",
+    "zh": "向下拖动（或轻点）右侧拉杆蓄力，松手把钢珠发射进钉阵！"
+  },
+  "gameDanzhuRule4": {
+    "en": "If the ball lands in a lit prize hole, you win marbles equal to \"marbles in × multiplier\", and a lucky point card may drop out.",
+    "zh": "钢珠落进亮灯的奖孔，就能赢得“投入数 × 倍率”的弹珠，还有机会掉出幸运积分卡。"
+  },
+  "gameDanzhuRule5": {
+    "en": "Tap \"Cash out\" below at any time to see your winnings and star rating; progress is saved automatically if you leave.",
+    "zh": "随时可以点下方的“结算领奖”看看本次收获和星星评价，中途退出也会自动保存进度。"
+  }
+}

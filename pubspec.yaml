@@ -21,6 +21,10 @@ dependencies:
   # Local storage for settings, stars and best records.
   shared_preferences: ^2.2.0
 
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+
 dependency_overrides:
   # ohos forks from openharmony-sig — adds ohos platform support
   shared_preferences:
@@ -41,6 +45,7 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  generate: true
   assets:
     - assets/audio/
     - assets/audio/danzhu/

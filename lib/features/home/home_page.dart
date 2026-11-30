@@ -17,6 +17,7 @@ import '../../core/widgets/pressable.dart';
 import '../../core/widgets/sky_background.dart';
 import '../../dev/art_gallery_page.dart';
 import '../../games/catalog.dart';
+import '../../l10n/l10n.dart';
 import '../parents/parent_center_page.dart';
 import 'game_card.dart';
 
@@ -71,14 +72,14 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
         .push(FunRoute(builder: (_) => const ParentCenterPage()));
   }
 
-  String get _greeting {
+  String _greeting(AppLocalizations l10n) {
     final h = DateTime.now().hour;
-    if (h < 5) return '夜深啦，早点睡哦';
-    if (h < 11) return '早上好！今天玩什么呀？';
-    if (h < 13) return '中午好！记得午休哦';
-    if (h < 18) return '下午好！来挑战一下吧';
-    if (h < 22) return '晚上好！再玩一局？';
-    return '夜深啦，早点睡哦';
+    if (h < 5) return l10n.homeGreetingLateNight;
+    if (h < 11) return l10n.homeGreetingMorning;
+    if (h < 13) return l10n.homeGreetingNoon;
+    if (h < 18) return l10n.homeGreetingAfternoon;
+    if (h < 22) return l10n.homeGreetingEvening;
+    return l10n.homeGreetingLateNight;
   }
 
   int _columns(double width) {
@@ -166,6 +167,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   }
 
   Widget _rail() {
+    final l10n = AppLocalizations.of(context);
     final items = _categoryItems();
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(16, 12, 0, 24),
@@ -181,7 +183,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
           const SizedBox(height: 4),
           Center(child: _title()),
           const SizedBox(height: 4),
-          Text(_greeting,
+          Text(_greeting(l10n),
               textAlign: TextAlign.center,
               style: FunText.body(color: Palette.ink, size: 14)),
           const SizedBox(height: 12),
@@ -225,6 +227,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   }
 
   Widget _header() {
+    final l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
       child: Row(
@@ -241,7 +244,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                 _title(),
                 const SizedBox(height: 4),
                 Text(
-                  _greeting,
+                  _greeting(l10n),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: FunText.body(color: Palette.ink, size: 14),
@@ -259,12 +262,13 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   }
 
   Widget _title() {
+    final l10n = AppLocalizations.of(context);
     return GestureDetector(
       onLongPress: !kReleaseMode
           ? () => Navigator.of(context)
               .push(FunRoute(builder: (_) => const ArtGalleryPage()))
           : null,
-      child: const OutlinedText('趣玩岛', size: 34, textAlign: TextAlign.left),
+      child: OutlinedText(l10n.appTitle, size: 34, textAlign: TextAlign.left),
     );
   }
 
@@ -291,10 +295,14 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     );
   }
 
-  List<(GameCategory?, String, Candy)> _categoryItems() => [
-        (null, '全部', Candy.sun),
-        for (final c in GameCategory.values) (c, c.label, c.candy),
-      ];
+  List<(GameCategory?, String, Candy)> _categoryItems() {
+    final l10n = AppLocalizations.of(context);
+    return [
+      (null, l10n.homeCategoryAll, Candy.sun),
+      for (final c in GameCategory.values)
+        (c, gameCategoryLabel(l10n, c), c.candy),
+    ];
+  }
 
   Widget _categories() {
     final items = _categoryItems();

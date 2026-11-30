@@ -6,6 +6,7 @@ import 'package:funme/core/theme/fun_theme.dart';
 import 'package:funme/features/home/home_page.dart';
 import 'package:funme/games/catalog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:funme/l10n/l10n.dart';
 
 /// Logical sizes covering phones, foldables, tablets and desktop windows.
 const _sizes = <String, Size>{
@@ -20,6 +21,9 @@ const _sizes = <String, Size>{
 
 /// Mirrors FunmeApp's builder so the adaptive scale is exercised.
 Widget _app(Widget home) => MaterialApp(
+      locale: const Locale('zh'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: buildFunTheme(),
       debugShowCheckedModeBanner: false,
       builder: (context, child) =>

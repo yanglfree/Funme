@@ -17,6 +17,7 @@ import '../../core/widgets/sky_background.dart';
 import '../../features/records/game_records_page.dart';
 import '../catalog.dart';
 import 'merge2048_rules.dart';
+import '../../l10n/l10n.dart';
 
 class Merge2048Page extends StatefulWidget {
   const Merge2048Page({super.key});
@@ -45,8 +46,7 @@ class _Merge2048PageState extends State<Merge2048Page> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance
-        .addPostFrameCallback((_) => _checkSessionOrSetup());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _checkSessionOrSetup());
   }
 
   @override
@@ -286,7 +286,7 @@ class _Merge2048PageState extends State<Merge2048Page> {
       child: GameScaffold(
         title: '2048',
         scenery: Scenery.sunset,
-        rules: GameCatalog.merge2048.rules,
+        rules: GameCatalog.merge2048.copy(AppLocalizations.of(context)).rules,
         onRecords: _openRecords,
         onRestart: _openSetup,
         onConfirmRestart: _confirmRestart,

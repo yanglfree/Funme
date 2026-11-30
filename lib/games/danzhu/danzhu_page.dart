@@ -24,6 +24,7 @@ import 'danzhu_rules.dart';
 import 'danzhu_theme.dart';
 import 'danzhu_view_model.dart';
 import 'danzhu_widgets.dart';
+import '../../l10n/l10n.dart';
 
 enum RoundPhase { inserting, armed, launching, returning, payout, complete }
 
@@ -993,9 +994,8 @@ class _DanzhuPageState extends State<DanzhuPage>
       context,
       kind: stars > 0 ? ResultKind.win : ResultKind.lose,
       title: exhausted ? '弹珠用完啦' : '本次收获',
-      message: compactResult
-          ? null
-          : '一共赢了 $score 颗弹珠，收集 $cumulativeCards 张积分卡！',
+      message:
+          compactResult ? null : '一共赢了 $score 颗弹珠，收集 $cumulativeCards 张积分卡！',
       showStars: !compactResult,
       stars: stars,
       newRecord: outcome.newBestScore,
@@ -1066,8 +1066,8 @@ class _DanzhuPageState extends State<DanzhuPage>
     _audio.suspend();
     await showRulesSheet(
       context,
-      title: GameCatalog.danzhu.name,
-      rules: GameCatalog.danzhu.rules,
+      title: GameCatalog.danzhu.copy(AppLocalizations.of(context)).name,
+      rules: GameCatalog.danzhu.copy(AppLocalizations.of(context)).rules,
     );
     if (!mounted) return;
     _dialog = false;
@@ -1113,11 +1113,9 @@ class _DanzhuPageState extends State<DanzhuPage>
           launchFailed ? '力气小了一点，再往下拉多一些试试！' : '幸运倍率已锁定，向下拉动拉杆发射！',
         RoundPhase.launching => '弹珠冲出去啦！',
         RoundPhase.returning => '弹珠正在滑回发射槽…',
-        RoundPhase.payout =>
-          reward > 0 ? '太棒啦！赢得 $reward 颗弹珠！' : '差一点点，下次一定行！',
-        RoundPhase.complete => _inventory.canFundRound
-            ? '本轮完成，点“再来一局”继续玩！'
-            : '弹珠用完啦，点“结算领奖”看看成绩吧！',
+        RoundPhase.payout => reward > 0 ? '太棒啦！赢得 $reward 颗弹珠！' : '差一点点，下次一定行！',
+        RoundPhase.complete =>
+          _inventory.canFundRound ? '本轮完成，点“再来一局”继续玩！' : '弹珠用完啦，点“结算领奖”看看成绩吧！',
       };
 
   int get _shownStake => phase == RoundPhase.complete ? 0 : stake;
@@ -1167,7 +1165,7 @@ class _DanzhuPageState extends State<DanzhuPage>
     final canSettle = !_finishing &&
         (phase == RoundPhase.inserting || phase == RoundPhase.complete);
     return GameScaffold(
-      title: GameCatalog.danzhu.name,
+      title: GameCatalog.danzhu.copy(AppLocalizations.of(context)).name,
       scenery: Scenery.sunset,
       particles: _particles,
       actions: [

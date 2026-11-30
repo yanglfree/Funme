@@ -21,6 +21,7 @@ import '../../features/records/game_records_page.dart';
 import '../catalog.dart';
 import 'pusher_rules.dart';
 import 'pusher_painter.dart';
+import '../../l10n/l10n.dart';
 
 class PusherPage extends StatefulWidget {
   const PusherPage({super.key});
@@ -267,7 +268,8 @@ class _PusherPageState extends State<PusherPage>
     _ticker.stop();
     _roundWatch.stop();
     await showRulesSheet(context,
-        title: '推币机', rules: GameCatalog.pusher.rules);
+        title: GameCatalog.pusher.copy(AppLocalizations.of(context)).name,
+        rules: GameCatalog.pusher.copy(AppLocalizations.of(context)).rules);
     if (!mounted) return;
     _dialog = false;
     if (_running && !_paused) _roundWatch.start();

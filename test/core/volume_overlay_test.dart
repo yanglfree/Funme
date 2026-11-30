@@ -6,6 +6,7 @@ import 'package:funme/core/storage/app_store.dart';
 import 'package:funme/core/widgets/volume_overlay.dart';
 import 'package:funme/features/parents/parent_center_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:funme/l10n/l10n.dart';
 
 void main() {
   setUp(() async {
@@ -38,6 +39,9 @@ void main() {
   testWidgets('volume keys step the app volume and pop the panel',
       (tester) async {
     await tester.pumpWidget(const MaterialApp(
+      locale: Locale('zh'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: VolumeOverlay(child: SizedBox.expand()),
     ));
     expect(find.text('100'), findsNothing);
@@ -74,6 +78,9 @@ void main() {
     expect(AppStore.instance.volume, 1.0);
 
     await tester.pumpWidget(const MaterialApp(
+      locale: Locale('zh'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: VolumeOverlay(child: SizedBox.expand()),
     ));
 
@@ -113,6 +120,9 @@ void main() {
   testWidgets('overlay displays 15-step ohos volume and recovers at end-stop',
       (tester) async {
     await tester.pumpWidget(const MaterialApp(
+      locale: Locale('zh'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: VolumeOverlay(child: SizedBox.expand()),
     ));
 
@@ -166,6 +176,9 @@ void main() {
     AppStore.instance.soundOn = false;
     AppStore.instance.musicOn = false;
     await tester.pumpWidget(const MaterialApp(
+      locale: Locale('zh'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: VolumeOverlay(child: SizedBox.expand()),
     ));
 
@@ -184,6 +197,9 @@ void main() {
     AppStore.instance.soundOn = false;
 
     await tester.pumpWidget(const MaterialApp(
+      locale: Locale('zh'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: ParentCenterPage(),
     ));
     await tester.pump();

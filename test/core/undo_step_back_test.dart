@@ -10,12 +10,16 @@ import 'package:funme/games/gomoku/gomoku_page.dart';
 import 'package:funme/games/weiqi/weiqi_page.dart';
 import 'package:funme/games/xiangqi/xiangqi_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:funme/l10n/l10n.dart';
 
 Future<void> _openDuo(WidgetTester tester, Widget page) async {
   tester.view.physicalSize = const Size(780, 1600);
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(MaterialApp(
+    locale: const Locale('zh'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
     theme: buildFunTheme(),
     home: page,
   ));
@@ -218,6 +222,9 @@ void main() {
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(MaterialApp(
+      locale: const Locale('zh'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: buildFunTheme(),
       home: const CheckersPage(),
     ));

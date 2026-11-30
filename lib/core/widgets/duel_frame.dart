@@ -17,6 +17,7 @@ import 'particles.dart';
 import 'result_overlay.dart';
 import 'setup_sheet.dart';
 import 'sky_background.dart';
+import '../../l10n/l10n.dart';
 
 @immutable
 class DuelSide {
@@ -115,10 +116,11 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
   Future<void> _openSetup() async {
     if (!mounted) return;
     final initial = _savedSetup();
+    final l10n = AppLocalizations.of(context);
     final result = await showSetupSheet(
       context,
-      title: widget.info.name,
-      groups: widget.setupGroups ?? duelSetupGroups(),
+      title: widget.info.copy(l10n).name,
+      groups: widget.setupGroups ?? duelSetupGroups(l10n),
       initial: initial,
     );
     if (!mounted) return;
@@ -178,6 +180,7 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
 
   Future<void> _showResult(DuelOutcome outcome) async {
     _roundWatch.stop();
+    final l10n = AppLocalizations.of(context);
     final winner = outcome.winner;
     final vsAi = _c.vsAi;
     final humanWon = vsAi && winner == _c.humanSide;
@@ -193,8 +196,9 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
     };
     final moves = _c.moveCount;
     final elapsed = _roundWatch.elapsed.inSeconds;
-    final winnerText =
-        winner == null ? '平局' : '${widget.sides[winner].name}胜';
+    final winnerText = winner == null
+        ? l10n.commonDraw
+        : l10n.commonWinsSimple(widget.sides[winner].name);
     final submitOutcome = AppStore.instance.submit(
       widget.info.id,
       stars: stars,
@@ -204,8 +208,14 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
       outcome: resolvedOutcome,
       moves: moves,
       durationSeconds: elapsed > 0 ? elapsed : null,
-      mode: vsAi ? '人机·${_c.setup.level.label}' : '双人对战',
-      summary: reason.isEmpty ? winnerText : '$winnerText · $reason',
+      mode: vsAi
+          ? l10n.modeVsAiWithLevel(aiLevelLabel(l10n, _c.setup.level))
+          : l10n.modeDuo,
+      summary: winner == null
+          ? (reason.isEmpty ? winnerText : '$winnerText · $reason')
+          : (reason.isEmpty
+              ? winnerText
+              : l10n.commonWinsReason(widget.sides[winner].name, reason)),
       stats: {
         'vsAi': vsAi,
         'level': _c.setup.level.name,
@@ -213,12 +223,15 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
       },
     );
     final title = switch (kind) {
-      ResultKind.draw => '平局！',
-      ResultKind.win => vsAi ? '你赢啦！' : '${widget.sides[winner!].name}赢啦！',
-      ResultKind.lose => '差一点点！',
+      ResultKind.draw => l10n.commonDrawExclaim,
+      ResultKind.win =>
+        vsAi ? l10n.commonYouWin : l10n.commonWins(widget.sides[winner!].name),
+      ResultKind.lose => l10n.commonSoClose,
     };
     final message = kind == ResultKind.lose
-        ? '${reason.isEmpty ? '' : '$reason，'}再试一次吧～'
+        ? (reason.isEmpty
+            ? l10n.commonTryAgain
+            : l10n.commonTryAgainWithReason(reason))
         : (reason.isEmpty ? null : reason);
     final action = await showResultOverlay(
       context,
@@ -289,10 +302,12 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final copy = widget.info.copy(l10n);
     return GameScaffold(
-      title: widget.info.name,
+      title: copy.name,
       scenery: widget.scenery,
-      rules: widget.info.rules,
+      rules: copy.rules,
       onRecords: _openRecords,
       onRestart: _openSetup,
       onConfirmRestart: _confirmRestart,
@@ -319,7 +334,7 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 _footerButton(
-                  label: '悔棋',
+                  label: l10n.commonUndo,
                   icon: Icons.undo_rounded,
                   candy: Candy.ocean,
                   onTap: _c.canUndo
@@ -332,7 +347,7 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
                 if (widget.hintEnabled) ...[
                   const SizedBox(width: 14),
                   _footerButton(
-                    label: '提示',
+                    label: l10n.commonHint,
                     icon: Icons.lightbulb_rounded,
                     candy: Candy.sun,
                     onTap: _c.canHumanAct
@@ -352,7 +367,7 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
             runSpacing: 8,
             children: [
               _compactFooterButton(
-                label: '悔棋',
+                label: l10n.commonUndo,
                 icon: Icons.undo_rounded,
                 candy: Candy.ocean,
                 onTap: _c.canUndo
@@ -364,7 +379,7 @@ class _DuelGameFrameState<S, M> extends State<DuelGameFrame<S, M>> {
               ),
               if (widget.hintEnabled)
                 _compactFooterButton(
-                  label: '提示',
+                  label: l10n.commonHint,
                   icon: Icons.lightbulb_rounded,
                   candy: Candy.sun,
                   onTap: _c.canHumanAct
@@ -389,19 +404,21 @@ class _PlayersBar<S, M> extends StatelessWidget {
   final DuelController<S, M> controller;
   final List<DuelSide> sides;
 
-  String _role(int side) {
-    if (!controller.vsAi) return '玩家${side + 1}';
-    return controller.isAiSide(side) ? '电脑' : '你';
+  String _role(AppLocalizations l10n, int side) {
+    if (!controller.vsAi) return l10n.commonPlayer(side + 1);
+    return controller.isAiSide(side) ? l10n.commonComputer : l10n.commonYou;
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final active =
         controller.outcome == null && controller.started ? controller.turn : -1;
     final stacked = SidePanelScope.of(context);
     Widget badge(int i) => _PlayerBadge(
           side: sides[i],
-          role: _role(i),
+          role: _role(l10n, i),
+          isComputer: controller.isAiSide(i),
           active: active == i,
           thinking: active == i && controller.thinking,
         );
@@ -434,17 +451,20 @@ class _PlayerBadge extends StatelessWidget {
   const _PlayerBadge({
     required this.side,
     required this.role,
+    required this.isComputer,
     required this.active,
     required this.thinking,
   });
 
   final DuelSide side;
   final String role;
+  final bool isComputer;
   final bool active;
   final bool thinking;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return AnimatedScale(
       scale: active ? 1.0 : 0.92,
       duration: const Duration(milliseconds: 320),
@@ -475,8 +495,10 @@ class _PlayerBadge extends StatelessWidget {
                       overflow: TextOverflow.ellipsis),
                   Text(
                     thinking
-                        ? '$role 思考中…'
-                        : (active && role != '电脑' ? '$role · 该你啦' : role),
+                        ? l10n.commonThinkingRole(role)
+                        : (active && !isComputer
+                            ? l10n.commonTurnRole(role)
+                            : role),
                     style: FunText.caption(
                         size: 12, color: Palette.ink.withOpacity(0.7)),
                     maxLines: 1,

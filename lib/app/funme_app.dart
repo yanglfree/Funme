@@ -6,6 +6,7 @@ import '../core/theme/fun_theme.dart';
 import '../core/widgets/volume_overlay.dart';
 import '../features/home/home_page.dart';
 import '../features/parents/play_time_guard.dart';
+import '../l10n/l10n.dart';
 
 class FunmeApp extends StatelessWidget {
   const FunmeApp({super.key});
@@ -13,7 +14,9 @@ class FunmeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: '趣玩岛',
+      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       debugShowCheckedModeBanner: false,
       theme: buildFunTheme(),
       builder: (context, child) {

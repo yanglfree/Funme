@@ -10,6 +10,7 @@ import '../../core/widgets/candy_button.dart';
 import '../../core/widgets/candy_panel.dart';
 import '../../core/widgets/outlined_text.dart';
 import '../../core/widgets/parent_gate.dart';
+import '../../l10n/l10n.dart';
 
 /// Counts foreground play time and covers the whole app with an eye-rest
 /// screen once the parent-configured limit is reached.
@@ -91,7 +92,10 @@ class _PlayTimeGuardState extends State<PlayTimeGuard>
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(24),
                     child: _unlocking
-                        ? ParentGatePanel(reason: '继续游戏', onDone: _unlock)
+                        ? ParentGatePanel(
+                            reason: AppLocalizations.of(context)
+                                .parentGateReasonContinue,
+                            onDone: _unlock)
                         : _restCard(),
                   ),
                 ),
@@ -112,16 +116,17 @@ class _PlayTimeGuardState extends State<PlayTimeGuard>
           children: [
             const Mascot(mood: MascotMood.sleep, size: 120),
             const SizedBox(height: 8),
-            OutlinedText('休息一下眼睛吧', size: 26, color: Candy.sun.face),
+            OutlinedText(AppLocalizations.of(context).playTimeRestTitle,
+                size: 26, color: Candy.sun.face),
             const SizedBox(height: 10),
             Text(
-              '已经玩了 $minutes 分钟啦～\n看看远处，喝口水，伸个懒腰！',
+              AppLocalizations.of(context).playTimeRestMessage(minutes),
               textAlign: TextAlign.center,
               style: FunText.body(),
             ),
             const SizedBox(height: 18),
             CandyButton(
-              label: '家长解锁',
+              label: AppLocalizations.of(context).playTimeParentUnlock,
               icon: Icons.lock_open_rounded,
               candy: Candy.ocean,
               onTap: () => setState(() => _unlocking = true),

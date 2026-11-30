@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:funme/core/widgets/parent_gate.dart';
+import 'package:funme/l10n/l10n.dart';
 
 void main() {
   for (final size in const [Size(1000, 600), Size(800, 360), Size(360, 640)]) {
@@ -10,6 +11,9 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder: (context) => TextButton(
             onPressed: () => showParentGate(context),

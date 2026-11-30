@@ -19,6 +19,7 @@ import '../../core/widgets/sky_background.dart';
 import '../../features/records/game_records_page.dart';
 import '../catalog.dart';
 import 'sudoku_rules.dart';
+import '../../l10n/l10n.dart';
 
 class SudokuPage extends StatefulWidget {
   const SudokuPage({super.key});
@@ -58,8 +59,7 @@ class _SudokuPageState extends State<SudokuPage> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance
-        .addPostFrameCallback((_) => _checkSessionOrSetup());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _checkSessionOrSetup());
   }
 
   @override
@@ -407,7 +407,7 @@ class _SudokuPageState extends State<SudokuPage> {
       child: GameScaffold(
         title: '数独',
         scenery: Scenery.grape,
-        rules: GameCatalog.sudoku.rules,
+        rules: GameCatalog.sudoku.copy(AppLocalizations.of(context)).rules,
         onRecords: _openRecords,
         onRestart: _openSetup,
         onConfirmRestart: _confirmRestart,

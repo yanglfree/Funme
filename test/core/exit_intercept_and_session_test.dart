@@ -4,6 +4,7 @@ import 'package:funme/core/game/duel.dart';
 import 'package:funme/core/widgets/game_scaffold.dart';
 import 'package:funme/games/gomoku/gomoku_page.dart';
 import 'package:funme/games/tictactoe/tictactoe_page.dart';
+import 'package:funme/l10n/l10n.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -16,6 +17,9 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          locale: const Locale('zh'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: Builder(
               builder: (context) => ElevatedButton(
@@ -84,13 +88,17 @@ void main() {
   });
 
   group('GameScaffold restart confirmation', () {
-    testWidgets('shows confirmation dialog when active and honors cancel/confirm',
+    testWidgets(
+        'shows confirmation dialog when active and honors cancel/confirm',
         (tester) async {
       var restartCount = 0;
       var active = true;
 
       await tester.pumpWidget(
         MaterialApp(
+          locale: const Locale('zh'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: GameScaffold(
             title: '测试游戏',
             isGameActive: () => active,

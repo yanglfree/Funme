@@ -22,6 +22,7 @@ import '../../core/widgets/sky_background.dart';
 import '../../features/records/game_records_page.dart';
 import '../catalog.dart';
 import 'snake_rules.dart';
+import '../../l10n/l10n.dart';
 
 enum _Phase { idle, countdown, playing, paused, over }
 
@@ -229,9 +230,7 @@ class _SnakePageState extends State<SnakePage>
     final score = _game.score;
     final stars = SnakeGame.starsFor(score);
     final elapsed = _roundWatch.elapsed.inSeconds;
-    final speedLabel = _baseMs >= 240
-        ? '慢速'
-        : (_baseMs <= 160 ? '快速' : '标准');
+    final speedLabel = _baseMs >= 240 ? '慢速' : (_baseMs <= 160 ? '快速' : '标准');
     final modeLabel = _wrap ? '穿墙·$speedLabel' : '经典·$speedLabel';
     final outcome = AppStore.instance.submit(
       GameCatalog.snake.id,
@@ -303,7 +302,7 @@ class _SnakePageState extends State<SnakePage>
       child: GameScaffold(
         title: '贪吃蛇',
         scenery: Scenery.meadow,
-        rules: GameCatalog.snake.rules,
+        rules: GameCatalog.snake.copy(AppLocalizations.of(context)).rules,
         onRecords: _openRecords,
         onRestart: _openSetup,
         onConfirmRestart: () async {

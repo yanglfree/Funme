@@ -1,0 +1,533 @@
+{
+  "appTitle": {
+    "en": "Funme",
+    "zh": "趣玩岛",
+    "description": "Application name."
+  },
+  "homeGreetingLateNight": {
+    "en": "It's late. Time for bed!",
+    "zh": "夜深啦，早点睡哦",
+    "description": "Greeting shown on the home screen at night."
+  },
+  "homeGreetingMorning": {
+    "en": "Good morning! What shall we play?",
+    "zh": "早上好！今天玩什么呀？",
+    "description": "Morning greeting on the home screen."
+  },
+  "homeGreetingNoon": {
+    "en": "Lunchtime! Don't forget a nap.",
+    "zh": "中午好！记得午休哦",
+    "description": "Midday greeting on the home screen."
+  },
+  "homeGreetingAfternoon": {
+    "en": "Good afternoon! Ready for a challenge?",
+    "zh": "下午好！来挑战一下吧",
+    "description": "Afternoon greeting on the home screen."
+  },
+  "homeGreetingEvening": {
+    "en": "Good evening! One more round?",
+    "zh": "晚上好！再玩一局？",
+    "description": "Evening greeting on the home screen."
+  },
+  "homeCategoryAll": {
+    "en": "All",
+    "zh": "全部",
+    "description": "Category filter chip that shows every game."
+  },
+  "categoryBoard": {
+    "en": "Board",
+    "zh": "棋类对战",
+    "description": "Game category label."
+  },
+  "categoryPuzzle": {
+    "en": "Puzzle",
+    "zh": "益智烧脑",
+    "description": "Game category label."
+  },
+  "categoryArcade": {
+    "en": "Arcade",
+    "zh": "手速反应",
+    "description": "Game category label."
+  },
+  "commonStart": {
+    "en": "Start",
+    "zh": "开始游戏",
+    "description": "Primary button that starts a game."
+  },
+  "commonCancel": {
+    "en": "Cancel",
+    "zh": "取消",
+    "description": "Generic cancel button."
+  },
+  "commonGotIt": {
+    "en": "Got it",
+    "zh": "知道啦",
+    "description": "Dismiss button on the rules sheet."
+  },
+  "commonKeepPlaying": {
+    "en": "Keep playing",
+    "zh": "继续玩",
+    "description": "Button that dismisses the exit confirmation."
+  },
+  "commonExit": {
+    "en": "Quit",
+    "zh": "退出",
+    "description": "Button that confirms leaving a game."
+  },
+  "commonRestart": {
+    "en": "Restart",
+    "zh": "重新开始",
+    "description": "Button that confirms restarting a game."
+  },
+  "commonHome": {
+    "en": "Home",
+    "zh": "回首页",
+    "description": "Result screen button that returns home."
+  },
+  "commonPlayAgain": {
+    "en": "Play again",
+    "zh": "再来一局",
+    "description": "Result screen button that starts another round."
+  },
+  "commonUndo": {
+    "en": "Undo",
+    "zh": "悔棋",
+    "description": "Undo button in board games."
+  },
+  "commonHint": {
+    "en": "Hint",
+    "zh": "提示",
+    "description": "Hint button in board games."
+  },
+  "commonThinking": {
+    "en": "Thinking…",
+    "zh": "思考中…",
+    "description": "Placeholder while the computer thinks."
+  },
+  "commonComputer": {
+    "en": "Computer",
+    "zh": "电脑",
+    "description": "Name of the computer opponent."
+  },
+  "commonYou": {
+    "en": "You",
+    "zh": "你",
+    "description": "Name of the human player."
+  },
+  "commonPlayer": {
+    "en": "Player {n}",
+    "zh": "玩家{n}",
+    "description": "Default name for a human player seat.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "commonDraw": {
+    "en": "Draw",
+    "zh": "平局",
+    "description": "Outcome label for a tie."
+  },
+  "commonDrawExclaim": {
+    "en": "It's a draw!",
+    "zh": "平局！",
+    "description": "Result title for a tie."
+  },
+  "commonYouWin": {
+    "en": "You win!",
+    "zh": "你赢啦！",
+    "description": "Result title when the human wins."
+  },
+  "commonSoClose": {
+    "en": "So close!",
+    "zh": "差一点点！",
+    "description": "Result title when the human loses."
+  },
+  "commonTryAgain": {
+    "en": "Try again!",
+    "zh": "再试一次吧～",
+    "description": "Encouragement message after a loss."
+  },
+  "commonWins": {
+    "en": "{name} wins!",
+    "zh": "{name}赢啦！",
+    "description": "Result title when a named side wins.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commonWinsReason": {
+    "en": "{name} wins · {reason}",
+    "zh": "{name}获胜 · {reason}",
+    "description": "Result title with the winning reason.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "commonWinsSimple": {
+    "en": "{name} wins",
+    "zh": "{name}胜",
+    "description": "Compact status label for the winning side.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commonThinkingRole": {
+    "en": "{role} is thinking…",
+    "zh": "{role} 思考中…",
+    "description": "Seat badge while the computer thinks.",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "commonTurnRole": {
+    "en": "{role} · Your turn",
+    "zh": "{role} · 该你啦",
+    "description": "Seat badge prompting the human to move.",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "commonHowToPlay": {
+    "en": "{title} · How to play",
+    "zh": "{title} 怎么玩",
+    "description": "Title of the rules sheet.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "commonScoreLabel": {
+    "en": "Score",
+    "zh": "分数",
+    "description": "Stat chip label."
+  },
+  "commonBestLabel": {
+    "en": "Best",
+    "zh": "最高",
+    "description": "Stat chip label for the best score."
+  },
+  "commonTimeLabel": {
+    "en": "Time",
+    "zh": "用时",
+    "description": "Stat chip label for elapsed time."
+  },
+  "commonLevelLabel": {
+    "en": "Level",
+    "zh": "难度",
+    "description": "Stat chip label for difficulty."
+  },
+  "commonHintsLabel": {
+    "en": "Hints",
+    "zh": "提示",
+    "description": "Stat chip label for hint count."
+  },
+  "commonMovesLabel": {
+    "en": "Moves",
+    "zh": "步数",
+    "description": "Stat chip label for move count."
+  },
+  "commonStarsLabel": {
+    "en": "Stars",
+    "zh": "星星",
+    "description": "Stat chip label for star rating."
+  },
+  "commonPointsLabel": {
+    "en": "Points",
+    "zh": "积分",
+    "description": "Stat chip label for points."
+  },
+  "commonFruitLabel": {
+    "en": "Fruit",
+    "zh": "水果",
+    "description": "Stat chip label for fruit eaten."
+  },
+  "commonLengthLabel": {
+    "en": "Length",
+    "zh": "长度",
+    "description": "Stat chip label for snake length."
+  },
+  "commonMaxLabel": {
+    "en": "Max",
+    "zh": "最大",
+    "description": "Stat chip label for the biggest tile."
+  },
+  "commonResultWin": {
+    "en": "Win",
+    "zh": "胜利",
+    "description": "Record outcome label."
+  },
+  "commonResultDraw": {
+    "en": "Draw",
+    "zh": "平局",
+    "description": "Record outcome label."
+  },
+  "commonResultLose": {
+    "en": "Loss",
+    "zh": "惜败",
+    "description": "Record outcome label."
+  },
+  "commonChampion": {
+    "en": "Champion",
+    "zh": "冠军",
+    "description": "Leaderboard podium label."
+  },
+  "commonRunnerUp": {
+    "en": "Runner-up",
+    "zh": "亚军",
+    "description": "Leaderboard podium label."
+  },
+  "commonThirdPlace": {
+    "en": "Third place",
+    "zh": "季军",
+    "description": "Leaderboard podium label."
+  },
+  "exitGameTitle": {
+    "en": "Leave the game?",
+    "zh": "要退出游戏吗？",
+    "description": "Title of the quit confirmation dialog."
+  },
+  "exitGameMessage": {
+    "en": "Don't worry, your progress is saved automatically.\nCome back anytime to continue!",
+    "zh": "别担心，你的游戏进度已自动保存～\n下次进入时可以继续玩哦！",
+    "description": "Body of the quit confirmation dialog."
+  },
+  "restartGameTitle": {
+    "en": "Start over?",
+    "zh": "要重新开始吗？",
+    "description": "Title of the restart confirmation dialog."
+  },
+  "restartGameMessage": {
+    "en": "The current round will be reset.\nDo you want to start a new game?",
+    "zh": "当前对局进度将会重置，\n确定要重新开始一局吗？",
+    "description": "Body of the restart confirmation dialog."
+  },
+  "parentGateTitle": {
+    "en": "For grown-ups",
+    "zh": "请家长回答",
+    "description": "Title of the parent gate."
+  },
+  "parentGateReasonDefault": {
+    "en": "Enter Parent Center",
+    "zh": "进入家长中心",
+    "description": "Default reason shown in the parent gate."
+  },
+  "parentGateReasonContinue": {
+    "en": "Continue playing",
+    "zh": "继续游戏",
+    "description": "Reason shown when unlocking extra play time."
+  },
+  "volumeOff": {
+    "en": "Off",
+    "zh": "已关",
+    "description": "Volume overlay label when sound is muted."
+  },
+  "resultNewRecordChampion": {
+    "en": "New record · Champion!",
+    "zh": "新纪录 · 冠军！",
+    "description": "Result badge for a new best score at rank 1."
+  },
+  "resultChampion": {
+    "en": "Champion podium!",
+    "zh": "登上冠军奖台！",
+    "description": "Result badge for reaching rank 1."
+  },
+  "resultRunnerUp": {
+    "en": "Runner-up podium!",
+    "zh": "登上亚军奖台！",
+    "description": "Result badge for reaching rank 2."
+  },
+  "resultThird": {
+    "en": "Third-place podium!",
+    "zh": "登上季军奖台！",
+    "description": "Result badge for reaching rank 3."
+  },
+  "resultNewRecord": {
+    "en": "New record!",
+    "zh": "新纪录！",
+    "description": "Result badge for any other new record."
+  },
+  "setupModeTitle": {
+    "en": "Match mode",
+    "zh": "对战方式",
+    "description": "Setup sheet group title."
+  },
+  "setupVsAi": {
+    "en": "Vs computer",
+    "zh": "和电脑玩",
+    "description": "Setup choice."
+  },
+  "setupDuo": {
+    "en": "Two players",
+    "zh": "两人对战",
+    "description": "Setup choice."
+  },
+  "setupLevelTitle": {
+    "en": "Computer level",
+    "zh": "电脑难度",
+    "description": "Setup sheet group title."
+  },
+  "setupFirstTitle": {
+    "en": "Who goes first",
+    "zh": "谁先走",
+    "description": "Setup sheet group title."
+  },
+  "setupHumanFirst": {
+    "en": "Me first",
+    "zh": "我先走",
+    "description": "Setup choice."
+  },
+  "setupAiFirst": {
+    "en": "Computer first",
+    "zh": "电脑先走",
+    "description": "Setup choice."
+  },
+  "levelEasy": {
+    "en": "Easy ★",
+    "zh": "简单 ★",
+    "description": "Computer difficulty."
+  },
+  "levelNormal": {
+    "en": "Normal ★★",
+    "zh": "普通 ★★",
+    "description": "Computer difficulty."
+  },
+  "levelHard": {
+    "en": "Hard ★★★",
+    "zh": "困难 ★★★",
+    "description": "Computer difficulty."
+  },
+  "modeVsAi": {
+    "en": "Vs computer",
+    "zh": "人机对战",
+    "description": "Match mode name."
+  },
+  "modeDuo": {
+    "en": "Two players",
+    "zh": "双人对战",
+    "description": "Match mode name."
+  },
+  "modeVsAiWithLevel": {
+    "en": "Vs AI · {level}",
+    "zh": "人机·{level}",
+    "description": "Compact match mode label with AI difficulty.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "partySeatsTitle": {
+    "en": "How many players?",
+    "zh": "几个人玩",
+    "description": "Setup sheet group title."
+  },
+  "partyHumansTitle": {
+    "en": "Human players",
+    "zh": "其中真人玩家",
+    "description": "Setup sheet group title."
+  },
+  "partyPlayerCount": {
+    "en": "{n} players",
+    "zh": "{n} 人",
+    "description": "Setup choice for the number of seats.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "partySameScreen": {
+    "en": "{n} players · same screen",
+    "zh": "{n}人同屏",
+    "description": "Seat summary for a local multiplayer game.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "partyOnlyMe": {
+    "en": "Just me",
+    "zh": "只有我",
+    "description": "Setup choice for a single human."
+  },
+  "partyKidsCount": {
+    "en": "{n} kids",
+    "zh": "{n} 位小朋友",
+    "description": "Setup choice for several human players.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "partySeatsWithLevel": {
+    "en": "{n} players · {level}",
+    "zh": "{n}人·{level}",
+    "description": "Seat summary with AI difficulty.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "partyGotThereFirst": {
+    "en": "{name} got there first. Try again!",
+    "zh": "{name}抢先了一步，再试一次吧～",
+    "description": "Encouragement after losing a multiplayer game.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playTimeRestTitle": {
+    "en": "Time for an eye break",
+    "zh": "休息一下眼睛吧",
+    "description": "Title of the play-time break screen."
+  },
+  "playTimeRestMessage": {
+    "en": "You've played for {minutes} minutes.\nLook far away, drink some water and stretch!",
+    "zh": "已经玩了 {minutes} 分钟啦～\n看看远处，喝口水，伸个懒腰！",
+    "description": "Body of the play-time break screen.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "playTimeParentUnlock": {
+    "en": "Grown-up unlock",
+    "zh": "家长解锁",
+    "description": "Button that opens the parent gate for more play time."
+  },
+  "commonTryAgainWithReason": {
+    "en": "{reason} — try again!",
+    "zh": "{reason}，再试一次吧～",
+    "description": "Encouragement shown after a loss with the reason.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
+}

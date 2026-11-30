@@ -15,6 +15,7 @@ import '../../core/widgets/setup_sheet.dart';
 import '../../core/widgets/sky_background.dart';
 import '../catalog.dart';
 import 'weiqi_rules.dart';
+import '../../l10n/l10n.dart';
 
 class WeiqiController extends DuelController<WeiqiState, int> {
   int boardSize = 9;
@@ -106,9 +107,8 @@ class WeiqiController extends DuelController<WeiqiState, int> {
   @override
   Map<String, dynamic>? saveSession() {
     if (!started || outcome != null) return null;
-    final hist = history.length > 40
-        ? history.sublist(history.length - 40)
-        : history;
+    final hist =
+        history.length > 40 ? history.sublist(history.length - 40) : history;
     return {
       'setup': setup.toMap(),
       'boardSize': boardSize,
@@ -141,8 +141,7 @@ class WeiqiController extends DuelController<WeiqiState, int> {
     try {
       final setupRaw = data['setup'];
       if (setupRaw is! Map) return false;
-      final restoredSetup =
-          DuelSetup.fromMap(setupRaw.cast<String, dynamic>());
+      final restoredSetup = DuelSetup.fromMap(setupRaw.cast<String, dynamic>());
       boardSize = data['boardSize'] as int? ?? 9;
       _showLiberties = data['showLiberties'] as bool? ?? false;
       final cells = (data['cells'] as List).cast<int>();
@@ -249,7 +248,7 @@ class _WeiqiPageState extends State<WeiqiPage> {
         DuelSide('白棋', StoneToken(1), candy: Candy.cream),
       ],
       setupGroups: [
-        ...duelSetupGroups(),
+        ...duelSetupGroups(AppLocalizations.of(context)),
         const SetupGroup(
           key: 'size',
           title: '棋盘大小',
@@ -312,7 +311,8 @@ class _WeiqiPageState extends State<WeiqiPage> {
             const SizedBox(height: 8),
             Flexible(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 600, maxHeight: 600),
+                constraints:
+                    const BoxConstraints(maxWidth: 600, maxHeight: 600),
                 child: AspectRatio(
                   aspectRatio: 1,
                   child: Stack(
@@ -411,8 +411,7 @@ class _LibertiesToggle extends StatelessWidget {
               Text('气数', style: FunText.body(size: 13)),
               const SizedBox(width: 5),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                 decoration: BoxDecoration(
                   color: enabled ? Candy.mint.face : Candy.slate.light,
                   borderRadius: BorderRadius.circular(10),
@@ -668,13 +667,10 @@ class _WeiqiPainter extends CustomPainter {
         if (libs > 0) {
           final text = '$libs';
           final fontSize = radius *
-              (text.length == 1
-                  ? 1.05
-                  : (text.length == 2 ? 0.82 : 0.65));
+              (text.length == 1 ? 1.05 : (text.length == 2 ? 0.82 : 0.65));
           final Color textColor;
           if (libs == 1) {
-            textColor =
-                v == 0 ? const Color(0xFFFF6B70) : Candy.cherry.shade;
+            textColor = v == 0 ? const Color(0xFFFF6B70) : Candy.cherry.shade;
           } else if (libs == 2) {
             textColor = v == 0 ? Candy.sun.face : const Color(0xFFD97706);
           } else {
@@ -715,7 +711,8 @@ class _WeiqiPainter extends CustomPainter {
       final c = at(g);
       final legal = state.isLegal(g);
       final guide = Paint()
-        ..color = (legal ? Candy.ocean.face : Candy.cherry.face).withOpacity(0.5)
+        ..color =
+            (legal ? Candy.ocean.face : Candy.cherry.face).withOpacity(0.5)
         ..strokeWidth = 2.5;
       canvas.drawLine(
           Offset(margin, c.dy), Offset(size.width - margin, c.dy), guide);

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../art/mascot.dart';
 import '../theme/palette.dart';
+import '../../l10n/l10n.dart';
 import 'candy_button.dart';
 import 'candy_panel.dart';
 
@@ -35,6 +36,7 @@ class _RulesSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final maxHeight = MediaQuery.sizeOf(context).height * 0.8;
     return SafeArea(
       child: Padding(
@@ -51,7 +53,9 @@ class _RulesSheet extends StatelessWidget {
                   children: [
                     const Mascot(mood: MascotMood.happy, size: 56),
                     const SizedBox(width: 8),
-                    Expanded(child: Text('$title 怎么玩', style: FunText.title())),
+                    Expanded(
+                        child: Text(l10n.commonHowToPlay(title),
+                            style: FunText.title())),
                   ],
                 ),
                 const SizedBox(height: 8),
@@ -86,7 +90,7 @@ class _RulesSheet extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 CandyButton(
-                  label: '知道啦',
+                  label: l10n.commonGotIt,
                   candy: Candy.mint,
                   onTap: () => Navigator.of(context).pop(),
                 ),

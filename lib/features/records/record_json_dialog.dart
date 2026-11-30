@@ -11,6 +11,7 @@ import '../../core/widgets/candy_button.dart';
 import '../../core/widgets/candy_panel.dart';
 import '../../core/widgets/pressable.dart';
 import '../../games/catalog.dart';
+import '../../l10n/l10n.dart';
 
 /// Opens the JSON export dialog for either a single game ([game] != null, with
 /// an option to switch to all games) or all games ([game] == null).
@@ -36,9 +37,9 @@ Future<RecordImportResult?> showRecordImportDialog(
   );
 }
 
-String _gameName(String gameId) {
+String _gameName(AppLocalizations l10n, String gameId) {
   for (final g in GameCatalog.all) {
-    if (g.id == gameId) return g.name;
+    if (g.id == gameId) return g.copy(l10n).name;
   }
   return gameId;
 }
@@ -142,7 +143,8 @@ class _RecordExportDialogState extends State<_RecordExportDialog> {
                     children: [
                       Expanded(
                         child: _ScopePill(
-                          label: '仅 ${widget.game!.name}',
+                          label:
+                              '仅 ${widget.game!.copy(AppLocalizations.of(context)).name}',
                           selected: _singleGame,
                           candy: Candy.sun,
                           onTap: () => setState(() {
@@ -334,9 +336,8 @@ class _RecordImportDialogState extends State<_RecordImportDialog> {
         if (res.content != null) {
           _controller.text = res.content!;
           setState(() {
-            _sourceHint = res.fileName != null
-                ? '已读取文件：${res.fileName}'
-                : '已读取 JSON 文件';
+            _sourceHint =
+                res.fileName != null ? '已读取文件：${res.fileName}' : '已读取 JSON 文件';
           });
         }
       case FileTransferStatus.cancelled:
@@ -383,8 +384,7 @@ class _RecordImportDialogState extends State<_RecordImportDialog> {
   Widget build(BuildContext context) {
     final pkg = _parsed;
     final currentId = widget.game?.id;
-    final showCurrentToggle =
-        pkg != null &&
+    final showCurrentToggle = pkg != null &&
         currentId != null &&
         pkg.games.containsKey(currentId) &&
         pkg.games.length > 1;
@@ -481,8 +481,8 @@ class _RecordImportDialogState extends State<_RecordImportDialog> {
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(16),
-                            borderSide:
-                                const BorderSide(color: Palette.ink, width: 2.5),
+                            borderSide: const BorderSide(
+                                color: Palette.ink, width: 2.5),
                           ),
                         ),
                       ),
@@ -503,7 +503,8 @@ class _RecordImportDialogState extends State<_RecordImportDialog> {
                           children: [
                             Expanded(
                               child: _ScopePill(
-                                label: '仅导入 ${widget.game!.name}',
+                                label:
+                                    '仅导入 ${widget.game!.copy(AppLocalizations.of(context)).name}',
                                 selected: _onlyCurrentGame,
                                 candy: Candy.sun,
                                 onTap: () =>
@@ -533,8 +534,8 @@ class _RecordImportDialogState extends State<_RecordImportDialog> {
                               label: '合并去重（推荐）',
                               selected: _mode == RecordImportMode.merge,
                               candy: Candy.mint,
-                              onTap: () =>
-                                  setState(() => _mode = RecordImportMode.merge),
+                              onTap: () => setState(
+                                  () => _mode = RecordImportMode.merge),
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -581,9 +582,11 @@ class _ImportPreviewCard extends StatelessWidget {
     final targetMap = onlyGameId != null && pkg.games.containsKey(onlyGameId)
         ? {onlyGameId!: pkg.games[onlyGameId]!}
         : pkg.games;
-    final names = [for (final id in targetMap.keys) _gameName(id)];
-    final rounds =
-        targetMap.values.fold(0, (sum, g) => sum + g.history.length);
+    final names = [
+      for (final id in targetMap.keys)
+        _gameName(AppLocalizations.of(context), id)
+    ];
+    final rounds = targetMap.values.fold(0, (sum, g) => sum + g.history.length);
     final bests = targetMap.values.fold(0, (sum, g) => sum + g.best.length);
     final nameSummary = names.length <= 4
         ? names.join('、')

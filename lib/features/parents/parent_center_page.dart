@@ -10,6 +10,7 @@ import '../../core/widgets/game_scaffold.dart';
 import '../../core/widgets/pressable.dart';
 import '../../core/widgets/sky_background.dart';
 import '../records/record_json_dialog.dart';
+import '../../l10n/l10n.dart';
 
 class ParentCenterPage extends StatelessWidget {
   const ParentCenterPage({super.key});
@@ -259,7 +260,9 @@ class _PlayTimeSummary extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: Text(r.info.name, style: FunText.body(size: 15)),
+                      child: Text(
+                          r.info.copy(AppLocalizations.of(context)).name,
+                          style: FunText.body(size: 15)),
                     ),
                     Text(
                       '今天 ${formatPlayTime(r.today)} · 累计 ${formatPlayTime(r.total)}',

@@ -13,6 +13,7 @@ import '../../core/widgets/outlined_text.dart';
 import '../../core/widgets/pressable.dart';
 import '../../core/widgets/sky_background.dart';
 import 'record_json_dialog.dart';
+import '../../l10n/l10n.dart';
 
 /// Opens the dedicated records page for [info].
 Future<void> openGameRecords(BuildContext context, GameInfo info) {
@@ -78,7 +79,9 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: Palette.cream,
-        title: Text('清空 ${widget.info.name} 纪录？', style: FunText.title()),
+        title: Text(
+            '清空 ${widget.info.copy(AppLocalizations.of(context)).name} 纪录？',
+            style: FunText.title()),
         content: Text(
           '该游戏的最佳榜、每局纪录与星星都会被清空，建议先导出 JSON 备份。',
           style: FunText.body(size: 15),
@@ -105,7 +108,7 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
     final store = AppStore.instance;
     final policy = GameRecordPolicy.forGame(widget.info.id);
     return GameScaffold(
-      title: '${widget.info.name}纪录',
+      title: '${widget.info.copy(AppLocalizations.of(context)).name}纪录',
       scenery: _scenery,
       body: ListenableBuilder(
         listenable: store,
@@ -198,8 +201,7 @@ class _SummaryRibbon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final winLabel =
-        policy.kind == RecordMetricKind.higherScore ? '达标' : '胜场';
+    final winLabel = policy.kind == RecordMetricKind.higherScore ? '达标' : '胜场';
     return CandyPanel(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       child: Row(
@@ -438,8 +440,8 @@ class _BestLeaderboardView extends StatelessWidget {
       return _EmptyRecordsCard(
         title: '还没有最佳纪录哦',
         subtitle: policy.kind == RecordMetricKind.higherScore
-            ? '快去玩一局 ${info.name}，冲击冠亚季领奖台吧！'
-            : '赢下一局 ${info.name}，就能登上冠亚季领奖台！',
+            ? '快去玩一局 ${info.copy(AppLocalizations.of(context)).name}，冲击冠亚季领奖台吧！'
+            : '赢下一局 ${info.copy(AppLocalizations.of(context)).name}，就能登上冠亚季领奖台！',
       );
     }
 
@@ -699,9 +701,8 @@ class _PodiumColumn extends StatelessWidget {
             ),
             boxShadow: [
               BoxShadow(
-                color: rec != null
-                    ? candy.shade
-                    : Palette.ink.withOpacity(0.15),
+                color:
+                    rec != null ? candy.shade : Palette.ink.withOpacity(0.15),
                 offset: const Offset(0, 4),
               ),
             ],
@@ -713,15 +714,15 @@ class _PodiumColumn extends StatelessWidget {
                 '$rank',
                 size: isChampion ? 28 : 22,
                 strokeWidth: 4,
-                color: rec != null ? Colors.white : Colors.white.withOpacity(0.8),
+                color:
+                    rec != null ? Colors.white : Colors.white.withOpacity(0.8),
               ),
               Text(
                 title,
                 style: FunText.caption(
                   size: 12,
-                  color: rec != null
-                      ? Palette.ink
-                      : Palette.ink.withOpacity(0.45),
+                  color:
+                      rec != null ? Palette.ink : Palette.ink.withOpacity(0.45),
                 ),
               ),
               if (rec != null)
@@ -758,8 +759,7 @@ class _BestRankTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isTop3 = medalCandy != null;
-    final bgColor =
-        isTop3 ? medalCandy!.light.withOpacity(0.45) : Colors.white;
+    final bgColor = isTop3 ? medalCandy!.light.withOpacity(0.45) : Colors.white;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
@@ -777,7 +777,9 @@ class _BestRankTile extends StatelessWidget {
             height: 36,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: isTop3 ? medalCandy!.face : Candy.cream.shade.withOpacity(0.65),
+              color: isTop3
+                  ? medalCandy!.face
+                  : Candy.cream.shade.withOpacity(0.65),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: Palette.ink, width: 2),
             ),

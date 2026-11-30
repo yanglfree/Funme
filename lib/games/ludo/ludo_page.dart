@@ -19,6 +19,7 @@ import '../../core/widgets/setup_sheet.dart';
 import '../../core/widgets/sky_background.dart';
 import '../catalog.dart';
 import 'ludo_rules.dart';
+import '../../l10n/l10n.dart';
 
 const _posCandies = [Candy.cherry, Candy.sun, Candy.ocean, Candy.mint];
 const _posNames = ['红色', '黄色', '蓝色', '绿色'];
@@ -114,8 +115,7 @@ class LudoController extends PartyController<LudoState, LudoAction> {
       final restoredSetup = PartySetup.fromMap(setupMap);
       final ludoRaw = data['ludoState'];
       if (ludoRaw is! Map) return false;
-      final restoredState =
-          LudoState.fromJson(ludoRaw.cast<String, dynamic>());
+      final restoredState = LudoState.fromJson(ludoRaw.cast<String, dynamic>());
       restore(restoredSetup, restoredState);
       flash.show('已恢复上次游戏进度', candy: Candy.mint);
       return true;
@@ -310,7 +310,8 @@ class _LudoPageState extends State<LudoPage> {
       particles: _particles,
       seats: _seats,
       setupGroups: [
-        ...partySetupGroups(playerCounts: const [2, 3, 4], maxHumans: 4),
+        ...partySetupGroups(AppLocalizations.of(context),
+            playerCounts: const [2, 3, 4], maxHumans: 4),
         const SetupGroup(
           key: 'planes',
           title: '每人几架飞机',

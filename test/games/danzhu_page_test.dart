@@ -8,6 +8,7 @@ import 'package:funme/games/danzhu/danzhu_page.dart';
 import 'package:funme/games/danzhu/danzhu_rules.dart';
 import 'package:funme/games/danzhu/danzhu_widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:funme/l10n/l10n.dart';
 
 class _SilentChannel implements AudioChannel {
   @override
@@ -50,6 +51,9 @@ Future<void> _pumpDanzhu(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
+      locale: const Locale('zh'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: buildFunTheme(),
       home: DanzhuPage(
         debugController: controller,
