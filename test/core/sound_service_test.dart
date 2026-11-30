@@ -148,6 +148,15 @@ void main() {
     const globalChannel = MethodChannel('xyz.luan/audioplayers.global');
     final calls = <MethodCall>[];
 
+    /// The cue loads asynchronously; wait for the IPC instead of assuming a
+    /// fixed delay is enough on a loaded machine.
+    Future<void> waitForCalls(bool Function() done) async {
+      final deadline = DateTime.now().add(const Duration(seconds: 2));
+      while (!done() && DateTime.now().isBefore(deadline)) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+    }
+
     setUp(() async {
       calls.clear();
       SharedPreferences.setMockInitialValues({});
@@ -201,7 +210,7 @@ void main() {
       calls.clear();
 
       SoundService.instance.play(Sfx.tap, volume: 0.8);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
+      await waitForCalls(() => calls.any((c) => c.method == 'resume'));
 
       final methods = calls.map((c) => c.method).toList();
       final sourceIdx = methods.indexOf('setSourceUrl');
@@ -233,7 +242,7 @@ void main() {
       calls.clear();
       AppStore.instance.volume = 0.25;
       SoundService.instance.play(Sfx.tap, volume: 0.8);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
+      await waitForCalls(() => calls.any((c) => c.method == 'resume'));
 
       final replayMethods = calls.map((c) => c.method).toList();
       expect(replayMethods, isNot(contains('setSourceUrl')));
