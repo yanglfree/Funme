@@ -1,0 +1,1 @@
+kids,children,board games,puzzle,offline,no ads,tic tac toe,chess,sudoku,2048,snake,family

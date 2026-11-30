@@ -1,0 +1,7 @@
+First release.
+
+- 15 mini games for kids, including board games, puzzles and arcade games
+- Three computer difficulty levels and same-screen multiplayer
+- Parent Center with eye-break reminders and play-time limits
+- Full English, Simplified Chinese, Traditional Chinese, Japanese and Korean localization
+- Completely offline, with no ads, no in-app purchases and no data collection
