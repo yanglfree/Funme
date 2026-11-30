@@ -443,7 +443,7 @@
     "description": "Setup sheet group title."
   },
   "partyPlayerCount": {
-    "en": "{n} players",
+    "en": "{n, plural, =1{1 player} other{{n} players}}",
     "zh": "{n} 人",
     "description": "Setup choice for the number of seats.",
     "placeholders": {
@@ -506,7 +506,7 @@
     "description": "Title of the play-time break screen."
   },
   "playTimeRestMessage": {
-    "en": "You've played for {minutes} minutes.\nLook far away, drink some water and stretch!",
+    "en": "You have played for {minutes, plural, =1{1 minute} other{{minutes} minutes}}.\nLook far away, drink some water and stretch!",
     "zh": "已经玩了 {minutes} 分钟啦～\n看看远处，喝口水，伸个懒腰！",
     "description": "Body of the play-time break screen.",
     "placeholders": {

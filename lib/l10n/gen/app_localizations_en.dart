@@ -268,7 +268,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String partyPlayerCount(int n) {
-    return '$n players';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n players',
+      one: '1 player',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -299,7 +305,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String playTimeRestMessage(int minutes) {
-    return 'You\'ve played for $minutes minutes.\nLook far away, drink some water and stretch!';
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '1 minute',
+    );
+    return 'You have played for $_temp0.\nLook far away, drink some water and stretch!';
   }
 
   @override
@@ -1695,7 +1707,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String parentsRecordsSummary(int stars, int rounds) {
-    return 'So far $stars stars collected and $rounds rounds recorded.';
+    String _temp0 = intl.Intl.pluralLogic(
+      stars,
+      locale: localeName,
+      other: '$stars stars',
+      one: '1 star',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      rounds,
+      locale: localeName,
+      other: '$rounds rounds',
+      one: '1 round',
+    );
+    return 'So far $_temp0 collected and $_temp1 recorded.';
   }
 
   @override
@@ -1766,7 +1790,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String recordsImportDone(int games, int rounds) {
-    return 'Import complete: $games games, $rounds new rounds.';
+    String _temp0 = intl.Intl.pluralLogic(
+      games,
+      locale: localeName,
+      other: '$games games',
+      one: '1 game',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      rounds,
+      locale: localeName,
+      other: '$rounds new rounds',
+      one: '1 new round',
+    );
+    return 'Import complete: $_temp0, $_temp1.';
   }
 
   @override
@@ -1845,7 +1881,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String recordsHistoryCount(int n) {
-    return '$n rounds';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n rounds',
+      one: '1 round',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1871,17 +1913,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String recordsChipGames(int n) {
-    return '$n games';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n games',
+      one: '1 game',
+    );
+    return '$_temp0';
   }
 
   @override
   String recordsChipBest(int n) {
-    return '$n best';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n best records',
+      one: '1 best record',
+    );
+    return '$_temp0';
   }
 
   @override
   String recordsChipHistory(int n) {
-    return '$n rounds';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n rounds',
+      one: '1 round',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1967,7 +2027,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String recordsImportValidated(int games, int rounds, int bests) {
-    return 'Check passed · $games games, $rounds rounds, $bests best records';
+    String _temp0 = intl.Intl.pluralLogic(
+      games,
+      locale: localeName,
+      other: '$games games',
+      one: '1 game',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      rounds,
+      locale: localeName,
+      other: '$rounds rounds',
+      one: '1 round',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      bests,
+      locale: localeName,
+      other: '$bests best records',
+      one: '1 best record',
+    );
+    return 'Check passed · $_temp0, $_temp1, $_temp2';
   }
 
   @override
@@ -1977,7 +2055,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String recordsImportMoreGames(String list, int total) {
-    return '$list and $total games in total';
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total games',
+      one: '1 game',
+    );
+    return '$list and $_temp0 in total';
   }
 
   @override

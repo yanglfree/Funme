@@ -586,7 +586,7 @@ abstract class AppLocalizations {
   /// Setup choice for the number of seats.
   ///
   /// In en, this message translates to:
-  /// **'{n} players'**
+  /// **'{n, plural, =1{1 player} other{{n} players}}'**
   String partyPlayerCount(int n);
 
   /// Seat summary for a local multiplayer game.
@@ -628,7 +628,7 @@ abstract class AppLocalizations {
   /// Body of the play-time break screen.
   ///
   /// In en, this message translates to:
-  /// **'You\'ve played for {minutes} minutes.\nLook far away, drink some water and stretch!'**
+  /// **'You have played for {minutes, plural, =1{1 minute} other{{minutes} minutes}}.\nLook far away, drink some water and stretch!'**
   String playTimeRestMessage(int minutes);
 
   /// Button that opens the parent gate for more play time.
@@ -3058,7 +3058,7 @@ abstract class AppLocalizations {
   /// Summary line with total stars and recorded rounds.
   ///
   /// In en, this message translates to:
-  /// **'So far {stars} stars collected and {rounds} rounds recorded.'**
+  /// **'So far {stars, plural, =1{1 star} other{{stars} stars}} collected and {rounds, plural, =1{1 round} other{{rounds} rounds}} recorded.'**
   String parentsRecordsSummary(int stars, int rounds);
 
   /// Button that exports records as JSON.
@@ -3172,7 +3172,7 @@ abstract class AppLocalizations {
   /// Snackbar shown after importing records.
   ///
   /// In en, this message translates to:
-  /// **'Import complete: {games} games, {rounds} new rounds.'**
+  /// **'Import complete: {games, plural, =1{1 game} other{{games} games}}, {rounds, plural, =1{1 new round} other{{rounds} new rounds}}.'**
   String recordsImportDone(int games, int rounds);
 
   /// Title of the clear-game-records dialog.
@@ -3298,7 +3298,7 @@ abstract class AppLocalizations {
   /// Round count shown next to the history header.
   ///
   /// In en, this message translates to:
-  /// **'{n} rounds'**
+  /// **'{n, plural, =1{1 round} other{{n} rounds}}'**
   String recordsHistoryCount(int n);
 
   /// Chip label for a round inside the top ten.
@@ -3334,19 +3334,19 @@ abstract class AppLocalizations {
   /// Export summary chip with the game count.
   ///
   /// In en, this message translates to:
-  /// **'{n} games'**
+  /// **'{n, plural, =1{1 game} other{{n} games}}'**
   String recordsChipGames(int n);
 
   /// Export summary chip with the best record count.
   ///
   /// In en, this message translates to:
-  /// **'{n} best'**
+  /// **'{n, plural, =1{1 best record} other{{n} best records}}'**
   String recordsChipBest(int n);
 
   /// Export summary chip with the history count.
   ///
   /// In en, this message translates to:
-  /// **'{n} rounds'**
+  /// **'{n, plural, =1{1 round} other{{n} rounds}}'**
   String recordsChipHistory(int n);
 
   /// Export status when the file was written.
@@ -3490,7 +3490,7 @@ abstract class AppLocalizations {
   /// Validation summary of the parsed import file.
   ///
   /// In en, this message translates to:
-  /// **'Check passed · {games} games, {rounds} rounds, {bests} best records'**
+  /// **'Check passed · {games, plural, =1{1 game} other{{games} games}}, {rounds, plural, =1{1 round} other{{rounds} rounds}}, {bests, plural, =1{1 best record} other{{bests} best records}}'**
   String recordsImportValidated(int games, int rounds, int bests);
 
   /// Line listing the games inside the import file.
@@ -3502,7 +3502,7 @@ abstract class AppLocalizations {
   /// Truncated list of game names in the import file.
   ///
   /// In en, this message translates to:
-  /// **'{list} and {total} games in total'**
+  /// **'{list} and {total, plural, =1{1 game} other{{total} games}} in total'**
   String recordsImportMoreGames(String list, int total);
 
   /// Separator placed between game names.

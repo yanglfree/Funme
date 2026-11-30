@@ -363,7 +363,7 @@
   "@partyHumansTitle": {
     "description": "Setup sheet group title."
   },
-  "partyPlayerCount": "{n} players",
+  "partyPlayerCount": "{n, plural, =1{1 player} other{{n} players}}",
   "@partyPlayerCount": {
     "description": "Setup choice for the number of seats.",
     "placeholders": {
@@ -419,7 +419,7 @@
   "@playTimeRestTitle": {
     "description": "Title of the play-time break screen."
   },
-  "playTimeRestMessage": "You've played for {minutes} minutes.\nLook far away, drink some water and stretch!",
+  "playTimeRestMessage": "You have played for {minutes, plural, =1{1 minute} other{{minutes} minutes}}.\nLook far away, drink some water and stretch!",
   "@playTimeRestMessage": {
     "description": "Body of the play-time break screen.",
     "placeholders": {
@@ -1907,7 +1907,7 @@
   "@parentsRecordsTitle": {
     "description": "Parent center section title for record actions."
   },
-  "parentsRecordsSummary": "So far {stars} stars collected and {rounds} rounds recorded.",
+  "parentsRecordsSummary": "So far {stars, plural, =1{1 star} other{{stars} stars}} collected and {rounds, plural, =1{1 round} other{{rounds} rounds}} recorded.",
   "@parentsRecordsSummary": {
     "description": "Summary line with total stars and recorded rounds.",
     "placeholders": {
@@ -2022,7 +2022,7 @@
       }
     }
   },
-  "recordsImportDone": "Import complete: {games} games, {rounds} new rounds.",
+  "recordsImportDone": "Import complete: {games, plural, =1{1 game} other{{games} games}}, {rounds, plural, =1{1 new round} other{{rounds} new rounds}}.",
   "@recordsImportDone": {
     "description": "Snackbar shown after importing records.",
     "placeholders": {
@@ -2144,7 +2144,7 @@
   "@recordsHistoryTitle": {
     "description": "Header of the round history panel."
   },
-  "recordsHistoryCount": "{n} rounds",
+  "recordsHistoryCount": "{n, plural, =1{1 round} other{{n} rounds}}",
   "@recordsHistoryCount": {
     "description": "Round count shown next to the history header.",
     "placeholders": {
@@ -2188,7 +2188,7 @@
   "@recordsExportScopeAll": {
     "description": "Export scope pill for every game."
   },
-  "recordsChipGames": "{n} games",
+  "recordsChipGames": "{n, plural, =1{1 game} other{{n} games}}",
   "@recordsChipGames": {
     "description": "Export summary chip with the game count.",
     "placeholders": {
@@ -2197,7 +2197,7 @@
       }
     }
   },
-  "recordsChipBest": "{n} best",
+  "recordsChipBest": "{n, plural, =1{1 best record} other{{n} best records}}",
   "@recordsChipBest": {
     "description": "Export summary chip with the best record count.",
     "placeholders": {
@@ -2206,7 +2206,7 @@
       }
     }
   },
-  "recordsChipHistory": "{n} rounds",
+  "recordsChipHistory": "{n, plural, =1{1 round} other{{n} rounds}}",
   "@recordsChipHistory": {
     "description": "Export summary chip with the history count.",
     "placeholders": {
@@ -2327,7 +2327,7 @@
   "@recordsImportConfirm": {
     "description": "Confirm button of the import dialog."
   },
-  "recordsImportValidated": "Check passed · {games} games, {rounds} rounds, {bests} best records",
+  "recordsImportValidated": "Check passed · {games, plural, =1{1 game} other{{games} games}}, {rounds, plural, =1{1 round} other{{rounds} rounds}}, {bests, plural, =1{1 best record} other{{bests} best records}}",
   "@recordsImportValidated": {
     "description": "Validation summary of the parsed import file.",
     "placeholders": {
@@ -2351,7 +2351,7 @@
       }
     }
   },
-  "recordsImportMoreGames": "{list} and {total} games in total",
+  "recordsImportMoreGames": "{list} and {total, plural, =1{1 game} other{{total} games}} in total",
   "@recordsImportMoreGames": {
     "description": "Truncated list of game names in the import file.",
     "placeholders": {

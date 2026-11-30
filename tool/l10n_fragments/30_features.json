@@ -90,7 +90,7 @@
     "description": "Parent center section title for record actions."
   },
   "parentsRecordsSummary": {
-    "en": "So far {stars} stars collected and {rounds} rounds recorded.",
+    "en": "So far {stars, plural, =1{1 star} other{{stars} stars}} collected and {rounds, plural, =1{1 round} other{{rounds} rounds}} recorded.",
     "zh": "当前共获得 {stars} 颗星星，已记录 {rounds} 局对局。",
     "description": "Summary line with total stars and recorded rounds.",
     "placeholders": {
@@ -224,7 +224,7 @@
     }
   },
   "recordsImportDone": {
-    "en": "Import complete: {games} games, {rounds} new rounds.",
+    "en": "Import complete: {games, plural, =1{1 game} other{{games} games}}, {rounds, plural, =1{1 new round} other{{rounds} new rounds}}.",
     "zh": "导入完成：{games} 款游戏，新增 {rounds} 局纪录",
     "description": "Snackbar shown after importing records.",
     "placeholders": {
@@ -367,7 +367,7 @@
     "description": "Header of the round history panel."
   },
   "recordsHistoryCount": {
-    "en": "{n} rounds",
+    "en": "{n, plural, =1{1 round} other{{n} rounds}}",
     "zh": "共 {n} 局",
     "description": "Round count shown next to the history header.",
     "placeholders": {
@@ -417,7 +417,7 @@
     "description": "Export scope pill for every game."
   },
   "recordsChipGames": {
-    "en": "{n} games",
+    "en": "{n, plural, =1{1 game} other{{n} games}}",
     "zh": "{n} 款游戏",
     "description": "Export summary chip with the game count.",
     "placeholders": {
@@ -427,7 +427,7 @@
     }
   },
   "recordsChipBest": {
-    "en": "{n} best",
+    "en": "{n, plural, =1{1 best record} other{{n} best records}}",
     "zh": "{n} 条最佳",
     "description": "Export summary chip with the best record count.",
     "placeholders": {
@@ -437,7 +437,7 @@
     }
   },
   "recordsChipHistory": {
-    "en": "{n} rounds",
+    "en": "{n, plural, =1{1 round} other{{n} rounds}}",
     "zh": "{n} 局历史",
     "description": "Export summary chip with the history count.",
     "placeholders": {
@@ -582,7 +582,7 @@
     "description": "Confirm button of the import dialog."
   },
   "recordsImportValidated": {
-    "en": "Check passed · {games} games, {rounds} rounds, {bests} best records",
+    "en": "Check passed · {games, plural, =1{1 game} other{{games} games}}, {rounds, plural, =1{1 round} other{{rounds} rounds}}, {bests, plural, =1{1 best record} other{{bests} best records}}",
     "zh": "校验通过 · 共 {games} 款游戏，{rounds} 局历史，{bests} 条最佳",
     "description": "Validation summary of the parsed import file.",
     "placeholders": {
@@ -608,7 +608,7 @@
     }
   },
   "recordsImportMoreGames": {
-    "en": "{list} and {total} games in total",
+    "en": "{list} and {total, plural, =1{1 game} other{{total} games}} in total",
     "zh": "{list} 等 {total} 款游戏",
     "description": "Truncated list of game names in the import file.",
     "placeholders": {
