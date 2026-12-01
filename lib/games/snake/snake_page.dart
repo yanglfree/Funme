@@ -210,6 +210,13 @@ class _SnakePageState extends State<SnakePage>
     _frame.value++;
   }
 
+  /// How far the snake has moved into the next cell, from 0 to 1. Used by the
+  /// painter to slide the body instead of teleporting it cell by cell.
+  double _stepProgress() {
+    final step = _game.interval(_baseMs).inMicroseconds / 1e6;
+    return (_acc / step).clamp(0.0, 1.0);
+  }
+
   void _burst((int, int) cell, List<Color> colors) {
     final ctx = _boardKey.currentContext;
     if (ctx == null) return;
@@ -416,11 +423,12 @@ class _SnakePageState extends State<SnakePage>
                           child: CustomPaint(
                             painter: _SnakePainter(
                               game: _game,
-                              prev: _prev,
-                              progress: () => (_acc /
-                                      _game.interval(_baseMs).inMicroseconds *
-                                      1e6)
-                                  .clamp(0.0, 1.0),
+                              // Read through a getter: the painter is only
+                              // repainted between builds, so a captured list
+                              // snapshot would freeze the previous frame's
+                              // cells and make the snake flicker.
+                              prev: () => _prev,
+                              progress: _stepProgress,
                               clock: () => _clock,
                               frame: _frame,
                               dead: _phase == _Phase.over,
@@ -568,7 +576,11 @@ class _SnakePainter extends CustomPainter {
   }) : super(repaint: frame);
 
   final SnakeGame game;
-  final List<(int, int)> prev;
+
+  /// Cells of the previous step. It must be read on every paint: the notifier
+  /// only repaints the existing painter, so a captured snapshot would keep
+  /// showing the cells from the last rebuild.
+  final List<(int, int)> Function() prev;
   final double Function() progress;
   final double Function() clock;
   final bool dead;
@@ -605,7 +617,7 @@ class _SnakePainter extends CustomPainter {
           outlineWidth: c * 0.08);
       canvas.restore();
     }
-    _snake(canvas, c, progress(), time);
+    _snake(canvas, c, progress(), time, prev());
     canvas.restore();
     canvas.drawRRect(board, inkStroke(3));
   }
@@ -692,12 +704,15 @@ class _SnakePainter extends CustomPainter {
     var dx = (b.$1 - a.$1).toDouble();
     var dy = (b.$2 - a.$2).toDouble();
     // Wrap-around: slide toward the edge rather than across the board.
-    if (dx.abs() > 1) dx = -dx.sign;
-    if (dy.abs() > 1) dy = -dy.sign;
+    if (game.wrap) {
+      if (dx.abs() > 1) dx = -dx.sign;
+      if (dy.abs() > 1) dy = -dy.sign;
+    }
     return Offset((a.$1 + dx * t + 0.5) * c, (a.$2 + dy * t + 0.5) * c);
   }
 
-  void _snake(Canvas canvas, double c, double t, double time) {
+  void _snake(Canvas canvas, double c, double t, double time,
+      List<(int, int)> prev) {
     final body = game.body;
     final pts = <Offset>[];
     for (var i = 0; i < body.length; i++) {
