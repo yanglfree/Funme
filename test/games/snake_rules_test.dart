@@ -52,4 +52,21 @@ void main() {
     g.dir = SnakeDir.up;
     expect(g.step(), SnakeEvent.crash);
   });
+
+  test('face aims the parked snake in any direction, even backwards', () {
+    final g = SnakeGame(cols: 10, rows: 10, random: math.Random(5));
+    g.turn(SnakeDir.up); // buffered, then dropped by the first aim
+    g.face(SnakeDir.left);
+    expect(g.dir, SnakeDir.left);
+    // The head stays put and the body swings around behind it.
+    expect(g.body, [(5, 5), (6, 5), (7, 5)]);
+    expect(g.step(), SnakeEvent.none);
+    expect(g.body.first, (4, 5));
+    expect(g.dead, isFalse);
+
+    final side = SnakeGame(cols: 10, rows: 10, random: math.Random(6));
+    side.face(SnakeDir.down);
+    expect(side.step(), SnakeEvent.none);
+    expect(side.body.first, (5, 6));
+  });
 }

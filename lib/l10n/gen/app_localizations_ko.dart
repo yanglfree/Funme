@@ -582,7 +582,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gameSnakeAge => '5세 이상';
 
   @override
-  String get gameSnakeRule1 => '판 위에서 손가락을 밀거나 방향키를 눌러 뱀이 갈 곳을 알려 줘요.';
+  String get gameSnakeRule1 => '시작할 때 뱀이 기다려요. 판 위에서 손가락을 밀거나 방향키를 누르면 출발해요.';
 
   @override
   String get gameSnakeRule2 => '과일을 먹으면 뱀이 길어지고 10점을 받아요.';
@@ -1174,6 +1174,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get gameSnakeGo => '출발!';
+
+  @override
+  String get gameSnakeReadyHint => '방향키나 스와이프로 시작';
 
   @override
   String get gameMerge2048BoardTitle => '판';

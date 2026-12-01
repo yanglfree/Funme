@@ -572,7 +572,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get gameSnakeAge => '5歳〜';
 
   @override
-  String get gameSnakeRule1 => '盤面を指でスライドするか、矢印キーで、ヘビの進む向きを教えてあげます。';
+  String get gameSnakeRule1 => 'スタート時はヘビが待っています。盤面を指でスライドするか、矢印キーで出発します。';
 
   @override
   String get gameSnakeRule2 => 'フルーツを食べるとヘビが長くなって、10ポイントもらえます。';
@@ -1156,6 +1156,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get gameSnakeGo => 'スタート！';
+
+  @override
+  String get gameSnakeReadyHint => '方向キーかスワイプでスタート';
 
   @override
   String get gameMerge2048BoardTitle => '盤';

@@ -565,7 +565,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gameSnakeAge => '5岁+';
 
   @override
-  String get gameSnakeRule1 => '在棋盘上滑动手指，或者按方向键，告诉小蛇往哪里走。';
+  String get gameSnakeRule1 => '开始时小蛇会等你。在棋盘上滑动手指，或者按方向键，它才出发。';
 
   @override
   String get gameSnakeRule2 => '吃到水果小蛇会变长，还能得 10 分。';
@@ -1143,6 +1143,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get gameSnakeGo => '开始！';
+
+  @override
+  String get gameSnakeReadyHint => '按方向键或滑动开始';
 
   @override
   String get gameMerge2048BoardTitle => '棋盘';
@@ -2636,7 +2639,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get gameSnakeAge => '5歲+';
 
   @override
-  String get gameSnakeRule1 => '在棋盤上滑動手指，或者按方向鍵，告訴小蛇往哪裡走。';
+  String get gameSnakeRule1 => '開始時小蛇會等你。在棋盤上滑動手指，或者按方向鍵，牠才出發。';
 
   @override
   String get gameSnakeRule2 => '吃到水果小蛇會變長，還能得 10 分。';
@@ -3214,6 +3217,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get gameSnakeGo => '開始！';
+
+  @override
+  String get gameSnakeReadyHint => '按方向鍵或滑動開始';
 
   @override
   String get gameMerge2048BoardTitle => '棋盤';

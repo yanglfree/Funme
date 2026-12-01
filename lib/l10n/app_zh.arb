@@ -579,7 +579,7 @@
   },
   "gameSnakePlayers": "1人",
   "gameSnakeAge": "5岁+",
-  "gameSnakeRule1": "在棋盘上滑动手指，或者按方向键，告诉小蛇往哪里走。",
+  "gameSnakeRule1": "开始时小蛇会等你。在棋盘上滑动手指，或者按方向键，它才出发。",
   "gameSnakeRule2": "吃到水果小蛇会变长，还能得 10 分。",
   "gameSnakeRule3": "每吃 5 个水果会出现金色星星，赶快去吃能得 50 分！",
   "gameSnakeRule4": "小心别撞到墙（选了“可以穿墙”就不怕）和自己的身体。",
@@ -1237,6 +1237,10 @@
   "gameSnakeGo": "开始！",
   "@gameSnakeGo": {
     "description": "Countdown text when a snake round starts."
+  },
+  "gameSnakeReadyHint": "按方向键或滑动开始",
+  "@gameSnakeReadyHint": {
+    "description": "Overlay shown while a snake round waits for the first direction input."
   },
   "gameMerge2048BoardTitle": "棋盘",
   "@gameMerge2048BoardTitle": {

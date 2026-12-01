@@ -1150,7 +1150,7 @@ abstract class AppLocalizations {
   /// No description provided for @gameSnakeRule1.
   ///
   /// In en, this message translates to:
-  /// **'Slide your finger on the board, or press the arrow keys, to tell the snake where to go.'**
+  /// **'The snake waits for you at the start. Slide your finger on the board, or press the arrow keys, to set off.'**
   String get gameSnakeRule1;
 
   /// No description provided for @gameSnakeRule2.
@@ -2256,6 +2256,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go!'**
   String get gameSnakeGo;
+
+  /// Overlay shown while a snake round waits for the first direction input.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe or press an arrow to start'**
+  String get gameSnakeReadyHint;
 
   /// Setup sheet group title for the board size.
   ///

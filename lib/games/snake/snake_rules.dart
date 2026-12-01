@@ -58,6 +58,22 @@ class SnakeGame {
     _queue.add(next);
   }
 
+  /// Aims the snake before its first step of the round. Because it has not
+  /// moved yet, a full reversal swings the body around behind the head instead
+  /// of running the head into its own neck.
+  void face(SnakeDir next) {
+    _queue.clear();
+    if (next.isOpposite(dir)) {
+      final head = body.first;
+      body = [
+        for (var i = 0; i < body.length; i++)
+          (head.$1 - next.dx * i, head.$2 - next.dy * i),
+      ];
+      if (body.contains(food)) food = _freeCell();
+    }
+    dir = next;
+  }
+
   (int, int) _freeCell() {
     final taken = {...body, if (bonus != null) bonus!};
     while (true) {

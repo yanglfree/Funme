@@ -621,7 +621,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gameSnakeRule1 =>
-      'Slide your finger on the board, or press the arrow keys, to tell the snake where to go.';
+      'The snake waits for you at the start. Slide your finger on the board, or press the arrow keys, to set off.';
 
   @override
   String get gameSnakeRule2 =>
@@ -1237,6 +1237,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gameSnakeGo => 'Go!';
+
+  @override
+  String get gameSnakeReadyHint => 'Swipe or press an arrow to start';
 
   @override
   String get gameMerge2048BoardTitle => 'Board';

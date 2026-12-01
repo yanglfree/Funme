@@ -24,7 +24,7 @@ import '../catalog.dart';
 import 'snake_rules.dart';
 import '../../l10n/l10n.dart';
 
-enum _Phase { idle, countdown, playing, paused, over }
+enum _Phase { idle, countdown, ready, playing, paused, over }
 
 class SnakePage extends StatefulWidget {
   const SnakePage({super.key});
@@ -52,10 +52,15 @@ class _SnakePageState extends State<SnakePage>
     vsync: this,
     duration: const Duration(milliseconds: 420),
   );
+  late final AnimationController _hint = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  );
 
   SnakeGame _game = SnakeGame(cols: _cols, rows: _rows);
   List<(int, int)> _prev = const [];
-  Duration _last = Duration.zero;
+  /// Timestamp of the previous tick, or null right after a (re)start.
+  Duration? _last;
   double _acc = 0;
   _Phase _phase = _Phase.idle;
   bool _wrap = false;
@@ -65,6 +70,8 @@ class _SnakePageState extends State<SnakePage>
   Offset _drag = Offset.zero;
   final ValueNotifier<int> _frame = ValueNotifier(0);
   double _clock = 0;
+  /// Whether the player already aimed the snake during this round's countdown.
+  bool _hasInput = false;
 
   @override
   void initState() {
@@ -80,6 +87,7 @@ class _SnakePageState extends State<SnakePage>
     _ticker.dispose();
     _countdown.dispose();
     _shake.dispose();
+    _hint.dispose();
     _particles.dispose();
     _focus.dispose();
     _frame.dispose();
@@ -137,11 +145,14 @@ class _SnakePageState extends State<SnakePage>
 
   void _newGame() {
     _ticker.stop();
+    _hint.stop();
+    _hint.value = 0;
     _roundWatch.reset();
     setState(() {
       _game = SnakeGame(cols: _cols, rows: _rows, wrap: _wrap);
       _prev = List.of(_game.body);
       _acc = 0;
+      _hasInput = false;
       _phase = _Phase.countdown;
     });
     _focus.requestFocus();
@@ -155,14 +166,29 @@ class _SnakePageState extends State<SnakePage>
     _countdown.forward(from: 0).whenComplete(() {
       if (!mounted || _phase != _Phase.countdown) return;
       Fx.play(Sfx.go, buzz: Buzz.light);
-      _start();
+      // Already aimed during the countdown: go straight away. Otherwise park
+      // the snake and wait for the first direction, so nobody loses a round to
+      // the wall while still finding the controls.
+      if (_hasInput) {
+        _start();
+      } else {
+        _ready();
+      }
     });
   }
 
+  /// Round is set up but the snake holds still until the player steers it.
+  void _ready() {
+    setState(() => _phase = _Phase.ready);
+    _hint.repeat(reverse: true);
+  }
+
   void _start() {
+    _hint.stop();
+    _hint.value = 0;
     setState(() => _phase = _Phase.playing);
     _roundWatch.start();
-    _last = Duration.zero;
+    _last = null;
     if (!_ticker.isActive) _ticker.start();
   }
 
@@ -182,8 +208,8 @@ class _SnakePageState extends State<SnakePage>
   }
 
   void _tick(Duration elapsed) {
-    final dt =
-        _last == Duration.zero ? 0.016 : (elapsed - _last).inMicroseconds / 1e6;
+    final last = _last;
+    final dt = last == null ? 0.016 : (elapsed - last).inMicroseconds / 1e6;
     _last = elapsed;
     _clock += dt;
     final interval = _game.interval(_baseMs).inMicroseconds / 1e6;
@@ -287,8 +313,19 @@ class _SnakePageState extends State<SnakePage>
   }
 
   void _turn(SnakeDir d) {
+    // The snake has not taken a step yet: aim it, then let it go.
+    if (_phase == _Phase.countdown || _phase == _Phase.ready) {
+      setState(() {
+        _game.face(d);
+        _prev = List.of(_game.body);
+        _hasInput = true;
+      });
+      Fx.play(Sfx.tap, volume: 0.4);
+      if (_phase == _Phase.ready) _start();
+      return;
+    }
     if (_phase == _Phase.paused) _start();
-    if (_phase != _Phase.playing && _phase != _Phase.countdown) return;
+    if (_phase != _Phase.playing) return;
     _game.turn(d);
     Fx.play(Sfx.tap, volume: 0.4);
   }
@@ -340,6 +377,7 @@ class _SnakePageState extends State<SnakePage>
         isGameActive: () =>
             _phase == _Phase.playing ||
             _phase == _Phase.paused ||
+            _phase == _Phase.ready ||
             _phase == _Phase.countdown,
         onConfirmExit: () async {
           final wasPlaying = _phase == _Phase.playing;
@@ -354,13 +392,15 @@ class _SnakePageState extends State<SnakePage>
         },
         actions: [
           CandyIconButton(
-            icon: _phase == _Phase.paused
+            icon: _phase == _Phase.paused || _phase == _Phase.ready
                 ? Icons.play_arrow_rounded
                 : Icons.pause_rounded,
             candy: Candy.ocean,
             onTap: _phase == _Phase.playing
                 ? _pause
-                : (_phase == _Phase.paused ? _start : null),
+                : (_phase == _Phase.paused || _phase == _Phase.ready
+                    ? _start
+                    : null),
           ),
         ],
         header: ValueListenableBuilder<int>(
@@ -404,7 +444,9 @@ class _SnakePageState extends State<SnakePage>
                     _drag = Offset.zero;
                   },
                   onTap: () {
-                    if (_phase == _Phase.paused) _start();
+                    if (_phase == _Phase.paused || _phase == _Phase.ready) {
+                      _start();
+                    }
                   },
                   child: AnimatedBuilder(
                     animation: _shake,
@@ -437,6 +479,8 @@ class _SnakePageState extends State<SnakePage>
                         ),
                         if (_phase == _Phase.countdown)
                           Positioned.fill(child: _Countdown(_countdown)),
+                        if (_phase == _Phase.ready)
+                          Positioned.fill(child: _ReadyHint(_hint)),
                         if (_phase == _Phase.paused)
                           Positioned.fill(
                             child: ColoredBox(
@@ -487,6 +531,53 @@ class _Countdown extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// "Steer to start" pill shown while the snake waits for the first input.
+class _ReadyHint extends StatelessWidget {
+  const _ReadyHint(this.anim);
+
+  final Animation<double> anim;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return IgnorePointer(
+      child: Align(
+        alignment: const Alignment(0, 0.62),
+        child: AnimatedBuilder(
+          animation: anim,
+          builder: (context, child) => Transform.scale(
+            scale: 1 + anim.value * 0.05,
+            child: child,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            child: CandyPanel(
+              candy: Candy.cream,
+              padding: const EdgeInsets.fromLTRB(16, 9, 16, 9),
+              radius: 22,
+              lip: 4,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.touch_app_rounded,
+                      color: Palette.ink, size: 20),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      l10n.gameSnakeReadyHint,
+                      style: FunText.body(size: 16),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

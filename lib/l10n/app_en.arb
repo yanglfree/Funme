@@ -579,7 +579,7 @@
   },
   "gameSnakePlayers": "1 player",
   "gameSnakeAge": "5+",
-  "gameSnakeRule1": "Slide your finger on the board, or press the arrow keys, to tell the snake where to go.",
+  "gameSnakeRule1": "The snake waits for you at the start. Slide your finger on the board, or press the arrow keys, to set off.",
   "gameSnakeRule2": "Eating fruit makes the snake longer and gives you 10 points.",
   "gameSnakeRule3": "Every 5 fruits, a golden star appears — grab it for 50 points!",
   "gameSnakeRule4": "Don't hit the walls (unless you chose \"wrap around\") or your own body.",
@@ -1237,6 +1237,10 @@
   "gameSnakeGo": "Go!",
   "@gameSnakeGo": {
     "description": "Countdown text when a snake round starts."
+  },
+  "gameSnakeReadyHint": "Swipe or press an arrow to start",
+  "@gameSnakeReadyHint": {
+    "description": "Overlay shown while a snake round waits for the first direction input."
   },
   "gameMerge2048BoardTitle": "Board",
   "@gameMerge2048BoardTitle": {
