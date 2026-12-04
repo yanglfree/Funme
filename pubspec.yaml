@@ -49,3 +49,25 @@ flutter:
   assets:
     - assets/audio/
     - assets/audio/danzhu/
+
+  fonts:
+    # Subset of Noto Sans CJK SC (SIL OFL 1.1, see assets/fonts/OFL.txt) with
+    # only the glyphs the app renders. Used on Web only: CanvasKit has no
+    # system fonts and would otherwise download every CJK glyph from
+    # fonts.gstatic.com. Regenerate with tool/gen_cjk_font.py when copy changes.
+    - family: Funme Sans
+      fonts:
+        - asset: assets/fonts/FunmeSans-Regular.otf
+          weight: 400
+        - asset: assets/fonts/FunmeSans-Bold.otf
+          weight: 700
+    # Unstyled text (CustomPainter labels, bare TextSpans) resolves through
+    # CanvasKit's default family "Roboto". Alias the same files so those glyphs
+    # also come from the bundle instead of a network font. Same asset paths, so
+    # nothing is duplicated in the build.
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/FunmeSans-Regular.otf
+          weight: 400
+        - asset: assets/fonts/FunmeSans-Bold.otf
+          weight: 700

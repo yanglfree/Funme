@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 /// A candy color: the visible [face], the darker [shade] used for the 3D lip
@@ -57,9 +58,18 @@ abstract final class Palette {
 }
 
 abstract final class FunFonts {
+  /// Subset of Noto Sans CJK SC bundled for Web only.
+  static const String bundled = 'Funme Sans';
+
   /// Hook for a bundled cartoon font. `null` keeps the platform font
   /// (PingFang / HarmonyOS Sans / Roboto).
-  static const String? family = null;
+  ///
+  /// Web is the exception: CanvasKit has no access to system fonts, so every
+  /// glyph missing from the app's own fonts is fetched from fonts.gstatic.com
+  /// at runtime. Using the bundled subset keeps the UI (and its Chinese,
+  /// Japanese and Korean copy) readable on networks where that host is slow or
+  /// blocked.
+  static String? get family => kIsWeb ? bundled : null;
 }
 
 abstract final class FunText {
