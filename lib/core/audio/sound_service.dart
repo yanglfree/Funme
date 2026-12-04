@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../storage/app_store.dart';
@@ -84,6 +85,27 @@ class SoundService with WidgetsBindingObserver {
   bool _observerAdded = false;
   AppStore? _observedStore;
 
+  /// Web only: browsers refuse to start audio until the page has been touched,
+  /// so BGM waits for the first pointer down instead of failing at launch.
+  bool _webUnlocked = !kIsWeb;
+  void Function(PointerEvent)? _webPointerRoute;
+  bool _webAssetsWarmed = false;
+
+  /// Cues every screen can play. On Web the players are created lazily, so the
+  /// first use of a cue otherwise pays a network round-trip.
+  static const List<Sfx> _warmCues = [
+    Sfx.tap,
+    Sfx.select,
+    Sfx.place,
+    Sfx.move,
+    Sfx.pop,
+    Sfx.flip,
+    Sfx.win,
+    Sfx.lose,
+    Sfx.star,
+    Sfx.error,
+  ];
+
   static const AudioContext _audioContext = AudioContext(
     // Playback + mixWithOthers stays audible even when the hardware Silent
     // switch is engaged while mixing politely with other audio apps.
@@ -111,12 +133,16 @@ class SoundService with WidgetsBindingObserver {
   bool get _isOhos =>
       !kIsWeb && defaultTargetPlatform.toString() == 'TargetPlatform.ohos';
 
+  /// True while Web BGM is prepared but cannot play yet.
+  bool get _needsGesture => kIsWeb && !_webUnlocked;
+
   Future<void> init() async {
     if (!_observerAdded) {
       WidgetsBinding.instance.addObserver(this);
       _observerAdded = true;
     }
     _attachStoreListener();
+    _installWebUnlock();
 
     if (!_ready) {
       await _configureAudioContext(awaitOnNonOhos: true);
@@ -164,6 +190,69 @@ class SoundService with WidgetsBindingObserver {
       }
     } catch (error) {
       debugPrint('SoundService: audio context unavailable: $error');
+    }
+  }
+
+  /// Registers a one-shot pointer route that unlocks audio on Web.
+  ///
+  /// Chrome and Safari both refuse to start playback before the page has been
+  /// interacted with. Rather than logging a failed `play()` at launch, BGM is
+  /// prepared (source fetched and decoded) and resumed from inside the first
+  /// pointer down, where the browser allows it.
+  void _installWebUnlock() {
+    if (!kIsWeb || _webPointerRoute != null) return;
+    void route(PointerEvent event) {
+      if (event is! PointerDownEvent) return;
+      _handleWebUnlock();
+    }
+
+    _webPointerRoute = route;
+    WidgetsBinding.instance.pointerRouter.addGlobalRoute(route);
+  }
+
+  void _handleWebUnlock() {
+    _removeWebUnlock();
+    _webUnlocked = true;
+    _resumePreparedMusic();
+    _syncMusic();
+    unawaited(_warmWebAssets());
+  }
+
+  void _removeWebUnlock() {
+    final route = _webPointerRoute;
+    if (route == null) return;
+    WidgetsBinding.instance.pointerRouter.removeGlobalRoute(route);
+    _webPointerRoute = null;
+  }
+
+  void _resumePreparedMusic() {
+    final music = _music;
+    if (music == null || !_musicPrepared || _musicPlaying) return;
+    final store = AppStore.instance;
+    if (!store.musicOn || !_foreground || _musicSuppressed) return;
+    // Fire the play() call straight from the gesture: deferring it behind an
+    // await can lose the user activation that Safari requires.
+    unawaited(
+      music.resume().then((_) {
+        _musicPlaying = true;
+      }).catchError((Object error) {
+        debugPrint('SoundService: music unlock failed: $error');
+        _musicPlaying = false;
+      }),
+    );
+  }
+
+  /// Pulls the hot cues into the HTTP cache so the first tap on each screen is
+  /// audible immediately.
+  Future<void> _warmWebAssets() async {
+    if (!kIsWeb || _webAssetsWarmed) return;
+    _webAssetsWarmed = true;
+    for (final cue in _warmCues) {
+      try {
+        await rootBundle.load('assets/${cue.asset}');
+      } catch (error) {
+        debugPrint('SoundService: warm ${cue.name} failed: $error');
+      }
     }
   }
 
@@ -360,6 +449,10 @@ class SoundService with WidgetsBindingObserver {
             _musicPrepared = true;
           }
           await music.setVolume(targetVol);
+          // Preparing is allowed before any interaction; playing is not. The
+          // first pointer down ([_resumePreparedMusic]) starts it without
+          // re-downloading the track.
+          if (_needsGesture) continue;
           if (!_musicPlaying) {
             await music.resume();
             _musicPlaying = true;
@@ -367,10 +460,14 @@ class SoundService with WidgetsBindingObserver {
         } catch (error) {
           debugPrint('SoundService: music failed: $error');
           _musicPlaying = false;
-          _musicPrepared = false;
-          final broken = _music;
-          _music = null;
-          if (broken != null) unawaited(broken.dispose());
+          // Recreating the player would download bgm.wav again on Web; keep
+          // the prepared source and retry playing on the next sync instead.
+          if (!kIsWeb) {
+            _musicPrepared = false;
+            final broken = _music;
+            _music = null;
+            if (broken != null) unawaited(broken.dispose());
+          }
         }
       }
     } finally {
@@ -400,6 +497,9 @@ class SoundService with WidgetsBindingObserver {
     _musicPlaying = false;
     _musicPrepared = false;
     _musicDirty = false;
+    _removeWebUnlock();
+    _webUnlocked = !kIsWeb;
+    _webAssetsWarmed = false;
     for (final slot in _slots) {
       try {
         await slot.player.dispose();
