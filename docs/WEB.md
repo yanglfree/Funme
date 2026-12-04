@@ -22,6 +22,7 @@ cd build/web && python3 -m http.server 8099
 | 字体 | 系统字体（PingFang / HarmonyOS Sans） | CanvasKit 没有系统字体，缺字会逐片去 `fonts.gstatic.com` 下载 | 打包 1,807 字的 Noto Sans CJK 子集（`assets/fonts`），字号 299 KB/字重；同时别名成 `Roboto`，覆盖没有显式指定字体的 `CustomPainter` 文本 |
 | 渲染后端 | Skia | CanvasKit 默认从 `www.gstatic.com` 拉取 | `web/flutter_bootstrap.js` 把 `canvasKitBaseUrl` 指到构建产物里的 `canvaskit/` |
 | 音频启动 | 直接播放 | 浏览器禁止无交互播放，启动时报 `NotAllowedError` | 启动只准备音源，首次 `pointerdown` 在事件内 `resume()`；失败不重新下载 `bgm.wav` |
+| 困难档 AI | `compute()` 跑在 isolate | Web 上 `compute()` 不换线程，1.5 s 的搜索会冻结画面 | 规则/AI 代码额外编译成 `ai_worker.dart.js`（Web Worker），实测象棋困难档搜索 3.2 s 期间主线程最大帧间隔 17 ms；worker 缺失时自动退回 `compute` |
 | 音效延迟 | 本地文件 | 每个音效首次播放要发一次网络请求 | 首次点击后预热常用音效到 HTTP 缓存（Service Worker 也会预缓存全部资源） |
 | 记录导出/导入 | 原生文件选择器 | 无文件系统 | 条件导入 `record_file_transfer_web.dart`：Blob 下载 + `<input type=file>` |
 | 震动 | `HapticFeedback` | 不支持 | 静默降级 |
@@ -33,8 +34,8 @@ cd build/web && python3 -m http.server 8099
 1. **首屏体积**：`main.dart.js` 3.5 MB（gzip 1.07 MB）+ `canvaskit/chromium/canvaskit.wasm`
    5.7 MB。4G 首次进入约 4–8 s，之后由 Service Worker 离线缓存。可按游戏做 `deferred`
    拆分，或换 skwasm（需要先替换依赖 `dart:html` 的 `audioplayers_web`）。
-2. **困难档 AI 在主线程**：`compute()` 在 Web 上不做线程切换，象棋/围棋/五子棋等困难档
-   思考时（时间预算约 1.5 s）会卡住动画。计划把纯规则/AI 代码编译成 Web Worker。
+2. **Worker 体积**：`ai_worker.dart.js` 约 135 KB，`tool/build_web.sh` 会先生成它；
+   直接 `flutter build web` 不会，此时 AI 退回主线程（功能正常，困难档会掉帧）。
 3. **引擎的试探性字体请求**：即使字体已内嵌，引擎仍会尝试下载一个 Noto Sans SC 分片。
    被墙时只产生一条 console 警告，界面渲染不受影响（已在屏蔽 `fonts.gstatic.com` 的
    情况下验证过首页与对局页）。

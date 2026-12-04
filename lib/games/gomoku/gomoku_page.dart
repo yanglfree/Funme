@@ -5,6 +5,7 @@ import '../../core/art/shapes.dart';
 import '../../core/art/stones.dart';
 import '../../core/audio/sound_service.dart';
 import '../../core/feedback/fx.dart';
+import '../../core/game/ai_bridge.dart';
 import '../../core/game/duel.dart';
 import '../../core/theme/palette.dart';
 import '../../core/widgets/duel_frame.dart';
@@ -35,9 +36,12 @@ class GomokuController extends DuelController<GomokuState, int> {
   }
 
   @override
-  Future<int?> aiMove(GomokuState s, AiLevel level) => compute(
-        gomokuAiEntry,
-        (s.cells, s.size, s.turn, level.index, s.last, s.count),
+  Future<int?> aiMove(GomokuState s, AiLevel level) => runAiInt(
+        'gomoku',
+        [s.cells, s.size, s.turn, level.index, s.last, s.count],
+        () => compute(
+            gomokuAiEntry,
+            (s.cells, s.size, s.turn, level.index, s.last, s.count)),
       );
 
   @override

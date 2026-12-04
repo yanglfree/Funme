@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/game/ai_bridge.dart';
+
 import '../../core/audio/sound_service.dart';
 import '../../core/feedback/fx.dart';
 import '../../core/storage/app_store.dart';
@@ -173,8 +175,12 @@ class _SudokuPageState extends State<SudokuPage> {
     _timer?.cancel();
     setState(() => _loading = true);
     final seed = _seed++;
-    final out =
-        await compute(Sudoku.generateEntry, (seed, Sudoku.clueCounts[_level]!));
+    final out = await runAiInts(
+      'sudoku',
+      [seed, Sudoku.clueCounts[_level]!],
+      () => compute(Sudoku.generateEntry, (seed, Sudoku.clueCounts[_level]!)),
+    ) ??
+        Sudoku.generateEntry((seed, Sudoku.clueCounts[_level]!));
     if (!mounted) return;
     setState(() {
       _given = out.sublist(0, 81);

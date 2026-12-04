@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../core/art/shapes.dart';
 import '../../core/audio/sound_service.dart';
 import '../../core/feedback/fx.dart';
+import '../../core/game/ai_bridge.dart';
 import '../../core/game/duel.dart';
 import '../../core/game/party.dart';
 import '../../core/theme/palette.dart';
@@ -62,8 +63,13 @@ class CheckersController extends PartyController<CcState, CcMove> {
 
   @override
   Future<CcMove?> aiMove(CcState s, AiLevel level) async {
-    final path =
-        await compute(checkersAiEntry, (s.cells, s.camps, s.turn, level.index));
+    final path = await runAiInts(
+          'checkers',
+          [s.cells, s.camps, s.turn, level.index],
+          () => compute(
+              checkersAiEntry, (s.cells, s.camps, s.turn, level.index)),
+        ) ??
+        const <int>[];
     await Future<void>.delayed(const Duration(milliseconds: 250));
     return path.isEmpty ? null : CcMove(path);
   }

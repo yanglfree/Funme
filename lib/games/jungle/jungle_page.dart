@@ -7,6 +7,7 @@ import '../../core/art/cartoon_animal.dart';
 import '../../core/art/shapes.dart';
 import '../../core/audio/sound_service.dart';
 import '../../core/feedback/fx.dart';
+import '../../core/game/ai_bridge.dart';
 import '../../core/game/duel.dart';
 import '../../core/theme/palette.dart';
 import '../../core/widgets/duel_frame.dart';
@@ -73,7 +74,12 @@ class JungleController extends DuelController<JgState, JgMove> {
 
   @override
   Future<JgMove?> aiMove(JgState s, AiLevel level) async {
-    final code = await compute(jungleAiEntry, (s.board, s.turn, level.index));
+    final code = await runAiInt(
+          'jungle',
+          [s.board, s.turn, level.index],
+          () => compute(jungleAiEntry, (s.board, s.turn, level.index)),
+        ) ??
+        -1;
     return code < 0 ? null : JgMove(code >> 6, code & 63);
   }
 

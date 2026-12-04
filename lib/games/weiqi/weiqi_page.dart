@@ -5,6 +5,7 @@ import '../../core/art/shapes.dart';
 import '../../core/art/stones.dart';
 import '../../core/audio/sound_service.dart';
 import '../../core/feedback/fx.dart';
+import '../../core/game/ai_bridge.dart';
 import '../../core/game/duel.dart';
 import '../../core/storage/app_store.dart';
 import '../../core/theme/palette.dart';
@@ -52,9 +53,9 @@ class WeiqiController extends DuelController<WeiqiState, int> {
   }
 
   @override
-  Future<int?> aiMove(WeiqiState s, AiLevel level) => compute(
-        weiqiAiEntry,
-        (
+  Future<int?> aiMove(WeiqiState s, AiLevel level) => runAiInt(
+        'weiqi',
+        [
           s.cells,
           s.size,
           s.turn,
@@ -64,6 +65,20 @@ class WeiqiController extends DuelController<WeiqiState, int> {
           s.consecutivePasses,
           s.koPoint,
           s.moveNumber,
+        ],
+        () => compute(
+          weiqiAiEntry,
+          (
+            s.cells,
+            s.size,
+            s.turn,
+            level.index,
+            s.lastMove,
+            s.captures,
+            s.consecutivePasses,
+            s.koPoint,
+            s.moveNumber,
+          ),
         ),
       );
 

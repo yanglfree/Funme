@@ -11,6 +11,12 @@ cd "$(dirname "$0")/.."
 
 base_href="${1:-/}"
 
+# The rules/AI code is compiled a second time into a worker so the hard-level
+# search never blocks the UI thread (compute() does not spawn a thread on Web).
+# The output lives under web/ so the Flutter build copies it into build/web.
+echo "Compiling the AI worker..."
+dart compile js -O2 -o web/ai_worker.dart.js lib/ai/ai_worker.dart
+
 flutter build web --release --no-pub --base-href "$base_href"
 
 cat <<EOF

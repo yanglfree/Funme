@@ -7,6 +7,7 @@ import '../../core/art/shapes.dart';
 import '../../core/art/stones.dart';
 import '../../core/audio/sound_service.dart';
 import '../../core/feedback/fx.dart';
+import '../../core/game/ai_bridge.dart';
 import '../../core/game/duel.dart';
 import '../../core/theme/palette.dart';
 import '../../core/widgets/duel_frame.dart';
@@ -43,7 +44,12 @@ class ReversiController extends DuelController<RvState, int> {
 
   @override
   Future<int?> aiMove(RvState s, AiLevel level) async {
-    final m = await compute(reversiAiEntry, (s.cells, s.turn, level.index));
+    final m = await runAiInt(
+          'reversi',
+          [s.cells, s.turn, level.index],
+          () => compute(reversiAiEntry, (s.cells, s.turn, level.index)),
+        ) ??
+        -1;
     return m < 0 ? null : m;
   }
 

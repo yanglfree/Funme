@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../core/art/shapes.dart';
 import '../../core/audio/sound_service.dart';
 import '../../core/feedback/fx.dart';
+import '../../core/game/ai_bridge.dart';
 import '../../core/game/duel.dart';
 import '../../core/theme/palette.dart';
 import '../../core/widgets/duel_frame.dart';
@@ -59,8 +60,13 @@ class JunqiController extends DuelController<JqState, JqAction> {
 
   @override
   Future<JqAction?> aiMove(JqState s, AiLevel level) async {
-    final code = await compute(
-        junqiAiEntry, (s.board, s.ids, s.turn, s.colors, level.index));
+    final code = await runAiInt(
+          'junqi',
+          [s.board, s.ids, s.turn, s.colors, level.index],
+          () => compute(
+              junqiAiEntry, (s.board, s.ids, s.turn, s.colors, level.index)),
+        ) ??
+        -1;
     return code < 0 ? null : JqAction.decode(code);
   }
 

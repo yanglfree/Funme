@@ -5,6 +5,7 @@ import '../../core/art/game_icons.dart';
 import '../../core/art/shapes.dart';
 import '../../core/audio/sound_service.dart';
 import '../../core/feedback/fx.dart';
+import '../../core/game/ai_bridge.dart';
 import '../../core/game/duel.dart';
 import '../../core/theme/palette.dart';
 import '../../core/widgets/duel_frame.dart';
@@ -58,8 +59,13 @@ class XiangqiController extends DuelController<XqState, XqMove> {
 
   @override
   Future<XqMove?> aiMove(XqState s, AiLevel level) async {
-    final code = await compute(
-        xiangqiAiEntryWithHistory, (s.board, s.turn, level.index, s.history));
+    final code = await runAiInt(
+          'xiangqi',
+          [s.board, s.turn, level.index, s.history],
+          () => compute(xiangqiAiEntryWithHistory,
+              (s.board, s.turn, level.index, s.history)),
+        ) ??
+        -1;
     return code < 0 ? null : XqMove(code >> 7, code & 127);
   }
 

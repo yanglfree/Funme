@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../core/art/shapes.dart';
 import '../../core/audio/sound_service.dart';
 import '../../core/feedback/fx.dart';
+import '../../core/game/ai_bridge.dart';
 import '../../core/game/duel.dart';
 import '../../core/theme/palette.dart';
 import '../../core/widgets/duel_frame.dart';
@@ -34,7 +35,12 @@ class Connect4Controller extends DuelController<C4State, int> {
 
   @override
   Future<int?> aiMove(C4State s, AiLevel level) async {
-    final m = await compute(connect4AiEntry, (s.cells, s.turn, level.index));
+    final m = await runAiInt(
+          'connect4',
+          [s.cells, s.turn, level.index],
+          () => compute(connect4AiEntry, (s.cells, s.turn, level.index)),
+        ) ??
+        -1;
     return m < 0 ? null : m;
   }
 
