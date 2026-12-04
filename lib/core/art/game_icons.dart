@@ -40,7 +40,11 @@ abstract final class GameIcons {
       text: TextSpan(
           text: text,
           style: TextStyle(
-              fontSize: size, fontWeight: weight, color: color, height: 1)),
+              fontFamily: FunFonts.family,
+              fontSize: size,
+              fontWeight: weight,
+              color: color,
+              height: 1)),
       textDirection: TextDirection.ltr,
     )..layout();
     tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));
@@ -627,8 +631,7 @@ abstract final class GameIcons {
     final body = Rect.fromLTWH(s * 0.14, s * 0.1, s * 0.72, s * 0.8);
     _roundRect(canvas, body, s * 0.12, Candy.berry.face, s * 0.03);
     final glass = Rect.fromLTWH(s * 0.21, s * 0.17, s * 0.58, s * 0.52);
-    _roundRect(
-        canvas, glass, s * 0.08, const Color(0xFF2D376E), s * 0.025);
+    _roundRect(canvas, glass, s * 0.08, const Color(0xFF2D376E), s * 0.025);
     // Staggered pegs inside the glass.
     for (final p in const [
       (0.35, 0.31),

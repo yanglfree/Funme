@@ -176,10 +176,11 @@ class _SudokuPageState extends State<SudokuPage> {
     setState(() => _loading = true);
     final seed = _seed++;
     final out = await runAiInts(
-      'sudoku',
-      [seed, Sudoku.clueCounts[_level]!],
-      () => compute(Sudoku.generateEntry, (seed, Sudoku.clueCounts[_level]!)),
-    ) ??
+          'sudoku',
+          [seed, Sudoku.clueCounts[_level]!],
+          () =>
+              compute(Sudoku.generateEntry, (seed, Sudoku.clueCounts[_level]!)),
+        ) ??
         Sudoku.generateEntry((seed, Sudoku.clueCounts[_level]!));
     if (!mounted) return;
     setState(() {
@@ -630,7 +631,11 @@ class _SudokuPainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
           text: text,
-          style: TextStyle(color: color, fontSize: size, fontWeight: weight)),
+          style: TextStyle(
+              fontFamily: FunFonts.family,
+              color: color,
+              fontSize: size,
+              fontWeight: weight)),
       textDirection: TextDirection.ltr,
     )..layout();
     tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));

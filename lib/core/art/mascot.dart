@@ -282,6 +282,7 @@ class MascotPainter extends CustomPainter {
         text: TextSpan(
           text: 'z',
           style: TextStyle(
+            fontFamily: FunFonts.family,
             fontSize: s * (0.1 + k * 0.08),
             fontWeight: FontWeight.w900,
             color: Palette.ink.withOpacity(1 - k),

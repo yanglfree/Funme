@@ -61,6 +61,8 @@ flutter:
           weight: 400
         - asset: assets/fonts/FunmeSans-Bold.otf
           weight: 700
+        - asset: assets/fonts/FunmeSans-Bold.otf
+          weight: 900
     # Unstyled text (CustomPainter labels, bare TextSpans) resolves through
     # CanvasKit's default family "Roboto". Alias the same files so those glyphs
     # also come from the bundle instead of a network font. Same asset paths, so
@@ -71,3 +73,5 @@ flutter:
           weight: 400
         - asset: assets/fonts/FunmeSans-Bold.otf
           weight: 700
+        - asset: assets/fonts/FunmeSans-Bold.otf
+          weight: 900

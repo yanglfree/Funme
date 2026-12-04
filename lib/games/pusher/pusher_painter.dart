@@ -226,7 +226,10 @@ class PusherPainter extends CustomPainter {
         text: TextSpan(
             text: text,
             style: TextStyle(
-                fontSize: size, color: color, fontWeight: FontWeight.w800)),
+                fontFamily: FunFonts.family,
+                fontSize: size,
+                color: color,
+                fontWeight: FontWeight.w800)),
         textDirection: TextDirection.ltr)
       ..layout();
     painter.paint(

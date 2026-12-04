@@ -460,9 +460,7 @@ class _LibertiesToggle extends StatelessWidget {
                   border: Border.all(color: Palette.ink, width: 1.5),
                 ),
                 child: Text(
-                  enabled
-                      ? l10n.gameWeiqiSwitchOn
-                      : l10n.gameWeiqiSwitchOff,
+                  enabled ? l10n.gameWeiqiSwitchOn : l10n.gameWeiqiSwitchOff,
                   style: FunText.caption(size: 11, color: Palette.ink),
                 ),
               ),
@@ -535,11 +533,11 @@ class _WeiqiBoardState extends State<_WeiqiBoard>
     if (!_state.isLegal(i)) {
       Fx.error();
       if (i == _state.koPoint) {
-        widget.controller.flash.show(l10n.gameWeiqiKoWarning,
-            candy: Candy.cherry);
+        widget.controller.flash
+            .show(l10n.gameWeiqiKoWarning, candy: Candy.cherry);
       } else if (_state.cells[i] < 0) {
-        widget.controller.flash.show(l10n.gameWeiqiSuicideWarning,
-            candy: Candy.cherry);
+        widget.controller.flash
+            .show(l10n.gameWeiqiSuicideWarning, candy: Candy.cherry);
       }
       return;
     }
@@ -727,6 +725,7 @@ class _WeiqiPainter extends CustomPainter {
             text: TextSpan(
               text: text,
               style: TextStyle(
+                fontFamily: FunFonts.family,
                 fontSize: fontSize,
                 fontWeight: FontWeight.w900,
                 color: textColor,

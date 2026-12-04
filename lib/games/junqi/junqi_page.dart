@@ -132,8 +132,7 @@ class JunqiController extends DuelController<JqState, JqAction> {
     try {
       final setupRaw = data['setup'];
       if (setupRaw is! Map) return false;
-      final restoredSetup =
-          DuelSetup.fromMap(setupRaw.cast<String, dynamic>());
+      final restoredSetup = DuelSetup.fromMap(setupRaw.cast<String, dynamic>());
       final board = (data['board'] as List).cast<int>();
       final ids = (data['ids'] as List).cast<int>();
       final turn = data['turn'] as int;
@@ -264,7 +263,8 @@ class _JunqiBoardState extends State<_JunqiBoard> {
   }
 
   void _onState() {
-    if (!identical(_lastState, _c.state) || (_selected != null && !_c.canHumanAct)) {
+    if (!identical(_lastState, _c.state) ||
+        (_selected != null && !_c.canHumanAct)) {
       _lastState = _c.state;
       _selected = null;
       _targets = const {};
@@ -614,6 +614,7 @@ class _TilePainter extends CustomPainter {
       text: TextSpan(
         text: label,
         style: TextStyle(
+          fontFamily: FunFonts.family,
           fontSize: size.height * 0.46,
           fontWeight: FontWeight.w900,
           color: Colors.white,

@@ -19,7 +19,7 @@ cd build/web && python3 -m http.server 8099
 
 | 能力 | 原生端 | Web 端的坑 | 处理方式 |
 | --- | --- | --- | --- |
-| 字体 | 系统字体（PingFang / HarmonyOS Sans） | CanvasKit 没有系统字体，缺字会逐片去 `fonts.gstatic.com` 下载 | 打包 1,807 字的 Noto Sans CJK 子集（`assets/fonts`），字号 299 KB/字重；同时别名成 `Roboto`，覆盖没有显式指定字体的 `CustomPainter` 文本 |
+| 字体 | 系统字体（PingFang / HarmonyOS Sans） | CanvasKit 没有系统字体，缺字会逐片去 `fonts.gstatic.com` 下载 | 打包 1,807 字的 Noto Sans CJK 子集（`assets/fonts`，299 KB/字重），别名成 `Roboto`，并在启动前预注册。所有 `CustomPainter` 里的 `TextStyle` 必须显式写 `fontFamily: FunFonts.family`，否则引擎会把缺字回落到网络字体（曾因象棋图标里的「帥」触发，首页就发起一次 gstatic 请求） |
 | 渲染后端 | Skia | CanvasKit 默认从 `www.gstatic.com` 拉取 | `web/flutter_bootstrap.js` 把 `canvasKitBaseUrl` 指到构建产物里的 `canvaskit/` |
 | 音频启动 | 直接播放 | 浏览器禁止无交互播放，启动时报 `NotAllowedError` | 启动只准备音源，首次 `pointerdown` 在事件内 `resume()`；失败不重新下载 `bgm.wav` |
 | 困难档 AI | `compute()` 跑在 isolate | Web 上 `compute()` 不换线程，1.5 s 的搜索会冻结画面 | 规则/AI 代码额外编译成 `ai_worker.dart.js`（Web Worker），实测象棋困难档搜索 3.2 s 期间主线程最大帧间隔 17 ms；worker 缺失时自动退回 `compute` |
@@ -36,9 +36,9 @@ cd build/web && python3 -m http.server 8099
    拆分，或换 skwasm（需要先替换依赖 `dart:html` 的 `audioplayers_web`）。
 2. **Worker 体积**：`ai_worker.dart.js` 约 135 KB，`tool/build_web.sh` 会先生成它；
    直接 `flutter build web` 不会，此时 AI 退回主线程（功能正常，困难档会掉帧）。
-3. **引擎的试探性字体请求**：即使字体已内嵌，引擎仍会尝试下载一个 Noto Sans SC 分片。
-   被墙时只产生一条 console 警告，界面渲染不受影响（已在屏蔽 `fonts.gstatic.com` 的
-   情况下验证过首页与对局页）。
+3. **新增绘制文本时容易漏掉字体**：`CustomPainter` 里的 `TextStyle` 不会继承主题，
+   新增或修改这类文本时必须带上 `fontFamily: FunFonts.family`，否则会在运行时触发
+   gstatic 字体回落。字体覆盖测试只覆盖 ARB/源码字符，不覆盖“样式漏配”。
 4. **iOS Safari 真机**：手势解锁逻辑按 Safari 的 user-activation 规则编写，但尚未在
    真机验证；微信内置浏览器同理。
 
@@ -58,7 +58,7 @@ flutter analyze --no-pub
 flutter test --no-pub                      # 含字体覆盖测试
 tool/build_web.sh
 # 浏览器里确认：
-#  - 网络面板没有 fonts.gstatic.com / www.gstatic.com 的请求
+#  - 网络面板完全没有 fonts.gstatic.com / www.gstatic.com 的请求
 #  - 首页、对局页中文无豆腐块
 #  - 首次点击后 BGM 开始播放，console 无 NotAllowedError
 ```

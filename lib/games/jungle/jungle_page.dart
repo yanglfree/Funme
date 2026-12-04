@@ -124,7 +124,9 @@ class JungleController extends DuelController<JgState, JgMove> {
       'ids': state.ids,
       'turn': state.turn,
       'quiet': state.quiet,
-      'last': lastMove != null ? {'from': lastMove!.from, 'to': lastMove!.to} : null,
+      'last': lastMove != null
+          ? {'from': lastMove!.from, 'to': lastMove!.to}
+          : null,
     };
   }
 
@@ -133,8 +135,7 @@ class JungleController extends DuelController<JgState, JgMove> {
     try {
       final setupRaw = data['setup'];
       if (setupRaw is! Map) return false;
-      final restoredSetup =
-          DuelSetup.fromMap(setupRaw.cast<String, dynamic>());
+      final restoredSetup = DuelSetup.fromMap(setupRaw.cast<String, dynamic>());
       final board = (data['board'] as List).cast<int>();
       final ids = (data['ids'] as List).cast<int>();
       final turn = data['turn'] as int;
@@ -244,7 +245,8 @@ class _JungleBoardState extends State<_JungleBoard> {
   }
 
   void _onState() {
-    if (!identical(_lastState, _c.state) || (_selected != null && !_c.canHumanAct)) {
+    if (!identical(_lastState, _c.state) ||
+        (_selected != null && !_c.canHumanAct)) {
       _lastState = _c.state;
       _selected = null;
       _targets = const [];
@@ -463,6 +465,7 @@ class _TokenPainter extends CustomPainter {
       text: TextSpan(
         text: '${Jg.rank(value)}',
         style: TextStyle(
+            fontFamily: FunFonts.family,
             fontSize: s * 0.19,
             fontWeight: FontWeight.w900,
             color: Colors.white,

@@ -45,8 +45,8 @@ class XiangqiController extends DuelController<XqState, XqMove> {
   DuelOutcome? judge(XqState state) {
     if (state.legalMoves().isEmpty) {
       final mated = state.inCheck(state.turn);
-      return DuelOutcome.win(1 - state.turn,
-          mated ? reasonCheckmate : reasonStalemate);
+      return DuelOutcome.win(
+          1 - state.turn, mated ? reasonCheckmate : reasonStalemate);
     }
     if (state.repetitions >= 3) {
       return const DuelOutcome.draw(reasonRepetition);
@@ -96,9 +96,8 @@ class XiangqiController extends DuelController<XqState, XqMove> {
   @override
   Map<String, dynamic>? saveSession() {
     if (!started || outcome != null) return null;
-    final hist = history.length > 40
-        ? history.sublist(history.length - 40)
-        : history;
+    final hist =
+        history.length > 40 ? history.sublist(history.length - 40) : history;
     return {
       'setup': setup.toMap(),
       'board': state.board,
@@ -106,7 +105,9 @@ class XiangqiController extends DuelController<XqState, XqMove> {
       'turn': state.turn,
       'quiet': state.quiet,
       'history': state.history,
-      'last': lastMove != null ? {'from': lastMove!.from, 'to': lastMove!.to} : null,
+      'last': lastMove != null
+          ? {'from': lastMove!.from, 'to': lastMove!.to}
+          : null,
       'undoHistory': [
         for (final (s, m) in hist)
           {
@@ -126,8 +127,7 @@ class XiangqiController extends DuelController<XqState, XqMove> {
     try {
       final setupRaw = data['setup'];
       if (setupRaw is! Map) return false;
-      final restoredSetup =
-          DuelSetup.fromMap(setupRaw.cast<String, dynamic>());
+      final restoredSetup = DuelSetup.fromMap(setupRaw.cast<String, dynamic>());
       final board = (data['board'] as List).cast<int>();
       final ids = (data['ids'] as List).cast<int>();
       final turn = data['turn'] as int;
@@ -278,7 +278,8 @@ class _XiangqiBoardState extends State<_XiangqiBoard> {
   }
 
   void _onState() {
-    if (!identical(_lastState, _c.state) || (_selected != null && !_c.canHumanAct)) {
+    if (!identical(_lastState, _c.state) ||
+        (_selected != null && !_c.canHumanAct)) {
       _lastState = _c.state;
       _selected = null;
       _targets = const [];
@@ -627,6 +628,7 @@ class _XqBoardPainter extends CustomPainter {
       text: TextSpan(
         text: text,
         style: TextStyle(
+          fontFamily: FunFonts.family,
           fontSize: cell * 0.48,
           fontWeight: FontWeight.w900,
           color: const Color(0xFF8A5A2B).withOpacity(0.75),
