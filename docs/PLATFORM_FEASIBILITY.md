@@ -4,6 +4,9 @@
 评估日期：2026-12-03
 评估方式：代码结构统计 + `flutter analyze` / `flutter test` + 实际构建 Web 包并在 iPhone 视口下跑通主流程 + 浏览器运行时取证
 
+> **实现进展**：本文是可行性评估。Web 端的落地情况、构建方式与遗留问题见
+> [WEB.md](WEB.md)；音频解锁、CJK 字体本地化、CanvasKit 本地化、AI Web Worker 均已完成。
+
 ---
 
 ## 0. 结论
